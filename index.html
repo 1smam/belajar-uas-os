@@ -1,0 +1,1227 @@
+<title>Belajar UAS Sistem Operasi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: satu halaman panjang, navigasi topik menempel di atas, tiap topik = penjelasan + simulator + soal. */
+:root{
+  --bg:#f1f4f7; --surface:#ffffff; --surface2:#e8edf2; --ink:#0f1a25; --ink2:#43546a; --line:#cbd5df;
+  --accent:#0a6b6b; --accent-ink:#ffffff; --hi:#ffe56b; --hi-ink:#3b3100;
+  --ok:#17763f; --bad:#b83227; --warn:#9a6212;
+  --c1:#2f6fdb; --c2:#d4781e; --c3:#1f9a88; --c4:#8a55cf; --c5:#c0407a; --free:#dde4ea;
+  --head:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d141b; --surface:#151f29; --surface2:#1d2a36; --ink:#e6edf4; --ink2:#9db0c3; --line:#2b3a49;
+  --accent:#4cc9bd; --accent-ink:#04211e; --hi:#5a4a00; --hi-ink:#ffe98a;
+  --ok:#4bc58a; --bad:#ff7d6d; --warn:#e6b34d;
+  --c1:#6fa0ff; --c2:#f0a35a; --c3:#4cc9bd; --c4:#b790f0; --c5:#f07fae; --free:#25323e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d141b; --surface:#151f29; --surface2:#1d2a36; --ink:#e6edf4; --ink2:#9db0c3; --line:#2b3a49;
+  --accent:#4cc9bd; --accent-ink:#04211e; --hi:#5a4a00; --hi-ink:#ffe98a;
+  --ok:#4bc58a; --bad:#ff7d6d; --warn:#e6b34d;
+  --c1:#6fa0ff; --c2:#f0a35a; --c3:#4cc9bd; --c4:#b790f0; --c5:#f07fae; --free:#25323e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 60px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:1000px;margin:0 auto}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+nav.top .in{max-width:1000px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:thin}
+nav.top a{flex:none;font:600 13px var(--body);color:var(--ink2);text-decoration:none;padding:6px 11px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+nav.top a:hover,nav.top a.on{color:var(--ink);border-color:var(--line);background:var(--surface)}
+header.hero{padding-block:44px 28px}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(32px,6vw,54px)/1.05 var(--head);margin:10px 0 12px;text-wrap:balance;letter-spacing:-.02em}
+h2{font:700 clamp(26px,4vw,38px)/1.1 var(--head);margin:8px 0 10px;text-wrap:balance;letter-spacing:-.01em}
+h3{font:600 20px/1.25 var(--head);margin:0 0 6px;text-wrap:balance}
+h4{font:600 14px var(--head);margin:0 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+p{margin:0 0 10px;max-width:70ch}
+.lead{font-size:18px;color:var(--ink2);max-width:62ch}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:22px}
+.map a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.map a:hover{border-color:var(--accent)}
+.map b{font:600 16px var(--head);display:block}
+.map span{font-size:13px;color:var(--ink2)}
+section.sec{padding-block:50px 10px;border-top:1px solid var(--line);margin-top:34px;scroll-margin-top:60px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.tag{font:500 12px var(--mono);padding:3px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--ink2)}
+.tag.q{background:var(--hi);color:var(--hi-ink);border-color:transparent}
+.topic{margin-top:38px;scroll-margin-top:60px}
+.topic>h3 .n{font:600 13px var(--mono);color:var(--accent);margin-right:8px}
+.w{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:12px;min-width:0}
+.w .out{margin-top:14px;min-width:0}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.ctl label{display:grid;gap:4px;font:500 12px var(--body);color:var(--ink2)}
+input[type=number],input[type=text],select,textarea{font:14px var(--mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface2);color:var(--ink);min-width:0;max-width:100%}
+input[type=number]{width:120px}
+input[type=range]{accent-color:var(--accent);width:200px;max-width:100%}
+textarea{width:100%;font-family:var(--body);min-height:60px}
+button.b{font:600 13px var(--body);padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);cursor:pointer}
+button.b:hover{border-color:var(--accent)}
+button.b:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.b.pri,.segs button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+.segs{display:inline-flex;flex-wrap:wrap;gap:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.mono{font-family:var(--mono);font-size:.92em}
+.formula{font:14px/1.7 var(--mono);background:var(--surface2);padding:10px 12px;border-radius:8px;overflow-x:auto;margin:8px 0}
+.note{border-left:3px solid var(--accent);background:var(--surface2);padding:9px 13px;border-radius:0 8px 8px 0;margin:10px 0;max-width:74ch;font-size:15px}
+.note.warn{border-color:var(--warn)}
+mark{background:var(--hi);color:var(--hi-ink);padding:0 3px;border-radius:2px}
+.flag{font:600 11px var(--mono);background:var(--hi);color:var(--hi-ink);padding:2px 7px;border-radius:4px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.verdict{display:inline-block;font:600 14px var(--body);padding:5px 11px;border-radius:6px;border:1px solid}
+.verdict.ok{color:var(--ok);border-color:var(--ok)} .verdict.bad{color:var(--bad);border-color:var(--bad)} .verdict.warn{color:var(--warn);border-color:var(--warn)}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:13.5px}
+table.t th,table.t td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{font:600 12px var(--body);color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+table.t td.num,table.t th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.bar{position:relative;display:flex;height:34px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--free)}
+.bar>div{display:flex;align-items:center;justify-content:center;font:11px var(--mono);overflow:hidden;white-space:nowrap;border-right:1px solid var(--surface)}
+.blk{display:flex;align-items:center;justify-content:center;font:12px var(--mono);border:1px solid var(--line);background:var(--free);min-height:30px;padding:2px 6px;text-align:center}
+.blk.on{outline:2px solid var(--accent);outline-offset:-2px;font-weight:600}
+.c1{background:var(--c1);color:#fff;border-color:transparent}.c2{background:var(--c2);color:#111;border-color:transparent}.c3{background:var(--c3);color:#06201d;border-color:transparent}.c4{background:var(--c4);color:#fff;border-color:transparent}.c5{background:var(--c5);color:#fff;border-color:transparent}
+.cellrow{display:grid;gap:3px}
+.steps{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.steps li{padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--surface2);opacity:.55}
+.steps li.cur{opacity:1;border-color:var(--accent);background:var(--surface)}
+.steps li.done{opacity:.9}
+.steps li b{font-family:var(--mono);color:var(--accent);margin-right:6px}
+.q{border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-top:10px;background:var(--surface)}
+.q .qt{font-weight:600;margin-bottom:8px;max-width:none}
+.q .opts{display:grid;gap:6px}
+.q .opt{text-align:left;font:14px var(--body);padding:8px 11px;border-radius:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);cursor:pointer}
+.q .opt:hover:not(:disabled){border-color:var(--accent)}
+.q .opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--surface))}
+.q .opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--surface))}
+.q .exp{margin-top:8px;font-size:14px;color:var(--ink2)}
+.qhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.score{font:600 14px var(--mono)}
+.essay{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:16px;margin-top:14px}
+.essay .pts{font:600 12px var(--mono);color:var(--accent)}
+.essay pre,pre.code{font:13px/1.5 var(--mono);background:var(--surface2);padding:10px 12px;border-radius:8px;overflow-x:auto;margin:8px 0}
+.ans{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.ans li{margin-bottom:4px}
+svg text{font-family:var(--mono)}
+figure{margin:12px 0 0}figcaption{font-size:13px;color:var(--ink2);margin-top:6px}
+footer.foot{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.stackbox{display:grid;gap:4px;max-width:420px}
+.stackbox .blk{min-height:36px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">IF2230 Sistem Operasi · persiapan UAS K2</div>
+  <h1>Belajar UAS Sistem Operasi, satu topik satu simulator</h1>
+  <p class="lead">Enam topik materi UAS dari deck Pak Dody, disusun mengikuti rangkuman asisten dan soal-soal asli: Bundel Soal HMIF (UTS/UAS 2006–2026), Kuis Security &amp; Protection (6 soal), dan bank 75 soal Memory serta Virtual Memory. Setiap topik punya penjelasan singkat, simulator yang bisa diutak-atik, soal asli beserta jawaban model, dan soal latihan.</p>
+  <div class="map">
+    <a href="#mm"><b>1 · Memory Management</b><span>Base/limit, binding, fit, paging, TLB, page table, swapping · bank soal MM (36)</span></a>
+    <a href="#vm"><b>2 · Virtual Memory</b><span>Page fault, EAT, COW, page replacement, thrashing · bank soal VM (39)</span></a>
+    <a href="#fs"><b>3 · File System Interface</b><span>Open-file table, locking, akses, direktori, mounting, chmod</span></a>
+    <a href="#pr"><b>4 · Protection</b><span>Kuis Soal 4 (setuid), Soal 5 (access matrix), Soal 6 (revocation)</span></a>
+    <a href="#sc"><b>5 · Security</b><span>Kuis Soal 1 (CIA), Soal 2 (buffer overflow), Soal 3 (hash vs signature), RSA</span></a>
+    <a href="#vmm"><b>6 · Virtual Machine</b><span>Tipe hypervisor, trap-and-emulate, container, overcommit</span></a>
+    <a href="#rumus"><b>Lembar rumus</b><span>Semua rumus hitungan dalam satu tempat</span></a>
+  </div>
+  <div class="note" style="margin-top:18px">Catatan asisten: materi I/O tidak ada di sini (baca sendiri), dan mass storage tidak dibahas di K2. Bagian yang diberi <mark>stabilo kuning</mark> atau label <span class="flag">ditandai asisten</span> adalah yang disorot di rangkuman. Setiap topik berakhir dengan bagian <b>soal asli dari Bundel Soal HMIF</b> (UAS 2011/2012 sampai UAS 2025/2026 yang topiknya termasuk materi UAS ini, plus beberapa UTS bertopik memori). Soal bundel tentang scheduling, deadlock, sinkronisasi, disk, dan I/O sengaja tidak dimasukkan karena bukan materi UAS K2. Soal UAS 2015/2016 dan UAS 2019/2020 di bundel berupa foto scan, jadi saya mengetik ulang dari gambarnya.</div>
+</header>
+</div>
+
+<nav class="top" aria-label="Navigasi topik"><div class="in">
+  <a href="#mm">1 Memory</a><a href="#vm">2 Virtual Memory</a><a href="#fs">3 File System</a><a href="#pr">4 Protection</a><a href="#sc">5 Security</a><a href="#vmm">6 Virtual Machine</a><a href="#rumus">Rumus</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ===================== 1. MEMORY MANAGEMENT ===================== -->
+<section class="sec" id="mm">
+  <div class="eyebrow">Materi 1 · Chapter 8</div>
+  <h2>Memory Management</h2>
+  <p class="lead">Program harus ada di RAM agar jalan, dan OS harus mencegah proses saling mengakses memori. Rangkuman mengelompokkan caranya menjadi empat: <mark>proteksi</mark> (base &amp; limit, page protection), <mark>alokasi dan binding</mark> (address binding, strategi fit), <mark>efisiensi</mark> (paging), dan <mark>optimasi</mark> (TLB, multilevel paging).</p>
+
+  <div class="topic" id="mm-protect">
+    <h3><span class="n">1.1</span>Proteksi: base dan limit register</h3>
+    <p>Setiap proses punya rentang alamat dari <b>base</b> sampai <b>base + limit</b>. Setiap alamat yang dihasilkan di user mode dibandingkan dengan rentang itu. Kalau di luar, hardware men-trap ke OS dan proses dihentikan. Register base/limit hanya bisa diisi lewat <i>privileged instruction</i>, jadi proses user tidak bisa melebarkan pagarnya sendiri.</p>
+    <div class="w" id="w-baselimit"></div>
+  </div>
+
+  <div class="topic" id="mm-bind">
+    <h3><span class="n">1.2</span>Address binding dan MMU <span class="flag">mayoritas OS: execution time</span></h3>
+    <p>Binding memetakan alamat fungsi dan data program ke alamat fisik di RAM. Tiga waktu binding: <b>compile time</b> (lokasi sudah diketahui, kode absolut), <b>load time</b> (kode relocatable, alamat final ditentukan loader) dan <b>execution time</b> (ditunda sampai jalan, butuh hardware MMU). MMU menambahkan <i>relocation register</i> ke setiap alamat logis. Contoh rangkuman: register 14000 + logis 346 = fisik 14346.</p>
+    <div class="w" id="w-bind"></div>
+  </div>
+
+  <div class="topic" id="mm-fit">
+    <h3><span class="n">1.3</span>Contiguous allocation: first-fit, best-fit, worst-fit</h3>
+    <p>Satu proses disimpan dalam satu blok berurutan. Saat ada banyak hole, OS memilih salah satu: <b>first-fit</b> (hole pertama yang cukup), <b>best-fit</b> (hole terkecil yang cukup, harus menelusuri semua) dan <b>worst-fit</b> (hole terbesar). Simulasi menunjukkan first-fit dan best-fit lebih baik daripada worst-fit dalam kecepatan dan pemakaian memori. Jalankan ketiganya dengan data yang sama dan lihat siapa yang gagal menempatkan permintaan terakhir.</p>
+    <div class="w" id="w-fit"></div>
+  </div>
+
+  <div class="topic" id="mm-frag">
+    <h3><span class="n">1.4</span>Fragmentasi dan compaction</h3>
+    <p><b>Eksternal</b>: total hole cukup, tetapi terpisah-pisah sehingga permintaan gagal. <b>Internal</b>: blok yang dialokasikan lebih besar dari yang diminta. <b>Compaction</b> memadatkan semua hole menjadi satu blok, tetapi hanya bisa pada execution-time binding dan mahal karena banyak data disalin. Aturan 50 persen: dari N blok yang dialokasikan, 0,5 N hilang, sehingga sekitar 1/3 memori tak terpakai.</p>
+    <div class="w" id="w-frag"></div>
+  </div>
+
+  <div class="topic" id="mm-paging">
+    <h3><span class="n">1.5</span>Paging <span class="flag">efisiensi</span></h3>
+    <p>Memori fisik dibagi menjadi <b>frame</b> berukuran tetap, memori logis menjadi <b>page</b> berukuran sama. Page bisa ditaruh di frame mana pun, jadi <b>tidak ada fragmentasi eksternal</b> (hanya internal pada page terakhir). Alamat logis dipecah menjadi nomor page <i>p</i> dan offset <i>d</i>. Ukuran page selalu pangkat 2 supaya MMU cukup memotong bit, tanpa pembagian. Klik sebuah byte logis dan ikuti terjemahannya.</p>
+    <div class="w" id="w-paging"></div>
+    <h4 style="margin-top:22px">Fragmentasi internal dan ukuran page</h4>
+    <p>Contoh rangkuman: proses 72.766 byte, page 2.048 byte → 35 page penuh, sisa 1.086 byte, fragmentasi internal 2.048 − 1.086 = <b>962 byte</b>. Memperkecil page mengurangi fragmentasi internal tetapi page table membesar. Ukuran optimum <span class="mono">p = √(2·s·e)</span>.</p>
+    <div class="w" id="w-ifrag"></div>
+    <div class="note"><b>Proteksi dan sharing page.</b> Page table dilindungi bit <i>valid/invalid</i> dan bit R/W/X. Kode <mark>reentrant (read-only)</mark> cukup di-load sekali di memori fisik lalu dipetakan ke page table beberapa proses. Contoh: libc 2 MB dipakai 40 proses = 2 MB, bukan 80 MB. Perhatikan jebakan: valid bit tidak menangkap alamat di sisa page terakhir (fragmentasi internal).</div>
+  </div>
+
+  <div class="topic" id="mm-tlb">
+    <h3><span class="n">1.6</span>TLB dan Effective Access Time <span class="flag">rumus keluar</span></h3>
+    <p>Dengan paging, setiap akses data butuh <b>2 kali baca memori</b>: page table dulu, baru datanya. <b>TLB</b> (Translation Look-aside Buffer) adalah cache hardware yang sangat cepat berisi pasangan (page, frame). Jika ada (<i>hit</i>) tidak perlu membaca page table; jika tidak (<i>miss</i>) page table dibaca lalu hasilnya disimpan di TLB.</p>
+    <div class="formula">α = hit ratio, m = waktu akses memori, ε = waktu cari TLB<br>EAT = α(ε + m) + (1 − α)(ε + 2m)</div>
+    <div class="w" id="w-eat"></div>
+    <h4 style="margin-top:22px">Coba TLB 4 entri</h4>
+    <div class="w" id="w-tlb"></div>
+  </div>
+
+  <div class="topic" id="mm-pt">
+    <h3><span class="n">1.7</span>Struktur page table: hierarchical, hashed, inverted</h3>
+    <p>Pada ruang alamat 32/64-bit, page table datar bisa bengkak: 2<sup>32</sup> / 2<sup>10</sup> = 2<sup>22</sup> entri × 4 byte = 16 MB per proses. Solusinya tiga struktur.</p>
+    <div class="grid2">
+      <div class="note"><b>Hierarchical (two-level)</b><br>Page table dibagi bertingkat. Alamat dipecah p1 (outer), p2 (inner) dan d. Hanya tabel yang dipakai yang benar-benar ada.</div>
+      <div class="note"><b>Hashed</b><br>Nomor page di-hash ke tabel hash. Tiap slot menunjuk <i>linked list</i> berisi (page, frame, next). Cocok untuk ruang alamat besar.</div>
+      <div class="note"><b>Inverted</b><br>Satu <b>tabel global</b> dengan satu entri per frame fisik (isi: pid, page). Ukuran bergantung pada RAM, bukan ruang alamat virtual. Pencarian lebih lambat, dibantu hash dan TLB.</div>
+    </div>
+    <div class="w" id="w-pt"></div>
+  </div>
+
+  <div class="topic" id="mm-swap">
+    <h3><span class="n">1.8</span>Swapping <span class="flag">ditandai asisten</span></h3>
+    <p>Jika total kebutuhan memori melampaui RAM, OS memindahkan proses atau page ke <i>backing store</i> (disk). Konsekuensinya kecepatan turun: waktu swap dominan oleh waktu transfer. Sistem modern menukar <b>page</b>, bukan seluruh proses, dan hanya saat memori menipis. Ponsel tidak melakukan swap ke flash (kecil, tulis terbatas, throughput rendah): iOS meminta app melepas memori, Android mematikan app.</p>
+    <div class="w" id="w-swap"></div>
+  </div>
+
+  <div class="topic" id="mm-bundel">
+    <h3><span class="n">1.9</span>Soal asli dari Bundel Soal HMIF <span class="flag">soal ujian lama</span></h3>
+    <p>Soal UAS dan UTS lama yang topiknya masuk Memory Management. Simulator bagian 1.3 sudah memuat data UAS 2019/2020, UAS 2020/2021 dan UAS 2025/2026 (tombol di atas simulatornya). Tulis jawabanmu dulu, baru lihat jawaban model.</p>
+    <div id="b-m10"></div>
+    <h4 style="margin-top:22px">UAS 2019/2020 Soal 3: translasi alamat dan page fault</h4>
+    <div class="w" id="w-vaddr"></div><div id="b-m9"></div>
+    <h4 style="margin-top:22px">UTS 2010/2011 K2 Soal 5: page number dan offset</h4>
+    <div class="w" id="w-vpn"></div><div id="b-m5"></div>
+    <div id="b-m2"></div><div id="b-m3"></div><div id="b-m4"></div><div id="b-m1"></div><div id="b-m7"></div>
+  </div>
+
+  <div class="topic" id="mm-quiz">
+    <h3><span class="n">1.10</span>Latihan soal: Memory Management</h3>
+    <p>Dari bank soal “Who Wants to Be a Millionaire” (Week 9–10). Pilih tingkat, klik jawaban, baca pembahasannya.</p>
+    <div id="quiz-MM"></div>
+  </div>
+</section>
+
+<!-- ===================== 2. VIRTUAL MEMORY ===================== -->
+<section class="sec" id="vm">
+  <div class="eyebrow">Materi 2 · Chapter 9</div>
+  <h2>Virtual Memory</h2>
+  <p class="lead">Satu ide: memori yang lebih besar dari RAM. Program tidak harus seluruhnya di-load. Dengan <b>demand paging</b> (lazy loading), page baru diambil dari disk saat dibutuhkan. Ruang alamat logis bisa jauh lebih besar dari ruang fisik.</p>
+
+  <div class="topic" id="vm-pf">
+    <h3><span class="n">2.1</span>Demand paging dan page fault</h3>
+    <p>Setiap entri page table punya bit valid/invalid. Bit invalid berarti page belum ada di RAM. Mengaksesnya memicu <b>page fault</b>, ditangani OS dalam 6 langkah (versi rangkuman): (1) proses menunjuk page, (2) bit invalid → trap ke OS, (3) OS cek <i>inner table</i>: di luar address space → abort, atau hanya belum di memori, (4) ambil frame kosong dan baca page dari disk, (5) update page table (frame, valid = 1), (6) ulangi instruksi. Klik sebuah page; yang bertanda <span class="mono">i</span> akan memicu page fault.</p>
+    <div class="w" id="w-pf"></div>
+  </div>
+
+  <div class="topic" id="vm-eat">
+    <h3><span class="n">2.2</span>EAT dengan page fault <span class="flag">rumus keluar</span></h3>
+    <div class="formula">p = page fault rate (0 ≤ p ≤ 1)<br>EAT = (1 − p) × waktu akses memori + p × waktu penanganan page fault</div>
+    <p>Akses disk jauh lebih lambat daripada RAM, jadi <i>p</i> harus sangat kecil. Contoh slide: akses 200 ns, penanganan fault 8 ms, p = 1/1000 → EAT ≈ 8,2 µs, melambat 40 kali.</p>
+    <div class="w" id="w-vmeat"></div>
+  </div>
+
+  <div class="topic" id="vm-cow">
+    <h3><span class="n">2.3</span>Copy-on-Write (COW)</h3>
+    <p>Saat <span class="mono">fork()</span>, menyalin seluruh page parent itu boros. Dengan COW, parent dan child berbagi page yang sama (read-only). Page baru disalin hanya ketika salah satunya <b>menulis</b>. Efisien karena banyak child langsung memanggil <span class="mono">exec()</span>. <span class="mono">vfork()</span>: parent ditangguhkan dan child memakai address space parent langsung. Frame baru diisi nol dulu (zero-fill-on-demand) agar tidak membocorkan data proses lain.</p>
+    <div class="w" id="w-cow"></div>
+  </div>
+
+  <div class="topic" id="vm-repl">
+    <h3><span class="n">2.4</span>Page replacement <span class="flag">ini “beneran dirangkum”</span></h3>
+    <p>Saat page fault dan tidak ada frame kosong, OS memilih <b>victim</b>. Algoritma: <b>FIFO</b> (antrean), <b>OPT</b> (sempurna tetapi butuh melihat masa depan, jadi hanya patokan), <b>LRU</b> (paling lama tidak dipakai), <b>Second-chance/Clock</b> (LRU dengan dua kesempatan lewat reference bit) dan <b>LFU</b> (paling jarang dipakai). Dirty bit: hanya page yang dimodifikasi yang ditulis balik. FIFO bisa kena <b>Belady's anomaly</b>: frame bertambah, fault ikut bertambah.</p>
+    <div class="w" id="w-repl"></div>
+  </div>
+
+  <div class="topic" id="vm-thrash">
+    <h3><span class="n">2.5</span>Thrashing, working set, PFF, alokasi frame <span class="flag">ditandai asisten</span></h3>
+    <p>Kalau proses tidak punya cukup frame, ia terus page fault karena harus mengganti page yang segera dibutuhkan lagi. Utilisasi CPU turun, OS mengira CPU menganggur lalu menambah proses, dan lingkaran setan terjadi. Dua penanganan: <b>working-set model</b> (hitung D = Σ WSS; jika D &gt; m, suspend satu proses) dan <b>PFF</b> (batas atas/bawah page fault rate; terlalu tinggi tambah frame, terlalu rendah kurangi, frame habis → suspend).</p>
+    <div class="w" id="w-thrash"></div>
+    <h4 style="margin-top:22px">Working set dan PFF</h4>
+    <div class="grid2">
+      <div class="w" id="w-ws"></div>
+      <div class="w" id="w-pff"></div>
+    </div>
+    <h4 style="margin-top:22px">Alokasi frame <span class="flag">rumus keluar</span></h4>
+    <div class="formula">Equal: m / jumlah proses<br>Proporsional: aᵢ = (sᵢ / S) × m &nbsp; (sᵢ = ukuran proses i, S = total ukuran, m = jumlah frame)</div>
+    <div class="w" id="w-alloc"></div>
+  </div>
+
+  <div class="topic" id="vm-other">
+    <h3><span class="n">2.6</span>Hal lain yang sering jadi soal hitungan</h3>
+    <p>Memory-mapped file (file jadi akses memori biasa, <span class="mono">mmap()</span>), prepaging, TLB reach dan struktur program.</p>
+    <div class="w" id="w-misc"></div>
+  </div>
+
+  <div class="topic" id="vm-bundel">
+    <h3><span class="n">2.7</span>Soal asli dari Bundel Soal HMIF <span class="flag">soal ujian lama</span></h3>
+    <p>UAS 2013/2014 meminta jumlah page fault OPT, FIFO dan LRU untuk 1 sampai 7 frame. Tabel di bawah dihitung langsung oleh simulator. Tombol “UTS 2009/2010” dan “UAS 2020/2021” di simulator 2.4 memuat dua string soal lain.</p>
+    <div class="w" id="w-b1314"></div>
+    <div id="b-m8"></div><div id="b-m6"></div>
+    <h4 style="margin-top:22px">Pilihan ganda UAS 2020/2021</h4>
+    <div id="quiz-VMB"></div>
+  </div>
+
+  <div class="topic" id="vm-quiz">
+    <h3><span class="n">2.8</span>Latihan soal: Virtual Memory</h3>
+    <div id="quiz-VM"></div>
+  </div>
+</section>
+
+<!-- ===================== 3. FILE SYSTEM ===================== -->
+<section class="sec" id="fs">
+  <div class="eyebrow">Materi 3 · Lecture 11</div>
+  <h2>File System Interface</h2>
+  <p class="lead">Cara OS mengubah penyimpanan mentah menjadi file yang bernama, bisa dibagi, dan terlindungi. Rangkuman membaginya: konsep file dan open-file table, locking, metode akses, struktur direktori, mounting, sharing, dan proteksi.</p>
+
+  <div class="topic" id="fs-file">
+    <h3><span class="n">3.1</span>Konsep file dan open-file table</h3>
+    <p>File adalah <b>urutan byte</b> dengan atribut: nama (satu-satunya yang human-readable), identifier (misal inode), tipe, lokasi, ukuran, proteksi, dan timestamp (created, modified, last opened). Supaya OS tidak mencari lokasi file di disk setiap operasi, ia menyimpan <b>open-file table</b>: <i>file pointer</i> (posisi read/write terakhir, per proses), <i>open count</i>, lokasi di disk, dan hak akses. Menghapus file membebaskan ruang, bukan menghapus isinya.</p>
+    <div class="w" id="w-oft"></div>
+  </div>
+
+  <div class="topic" id="fs-lock">
+    <h3><span class="n">3.2</span>File locking: mandatory vs advisory</h3>
+    <p>Akses konkuren tanpa kontrol menyebabkan <i>race condition</i>. <b>Mandatory</b>: OS menolak proses lain yang melanggar kunci. <b>Advisory</b>: OS memasang kunci, tetapi aplikasi wajib mengecek sendiri; program yang tidak peduli tidak dihentikan paksa.</p>
+    <div class="w" id="w-lock"></div>
+  </div>
+
+  <div class="topic" id="fs-access">
+    <h3><span class="n">3.3</span>Metode akses file</h3>
+    <p><b>Sequential</b>: baca/tulis berurutan, pointer maju otomatis (editor, compiler). <b>Direct (relative)</b>: loncat langsung ke blok n (basis data). <b>Indexed (ISAM)</b>: indeks menyimpan pointer ke blok data; proses mencari di indeks lalu langsung ke record.</p>
+    <div class="w" id="w-access"></div>
+  </div>
+
+  <div class="topic" id="fs-dir">
+    <h3><span class="n">3.4</span>Evolusi struktur direktori</h3>
+    <p>Setiap struktur lahir untuk memperbaiki masalah struktur sebelumnya. Pilih tahap dan lihat masalah apa yang diselesaikan dan masalah baru yang muncul.</p>
+    <div class="w" id="w-dir"></div>
+  </div>
+
+  <div class="topic" id="fs-mount">
+    <h3><span class="n">3.5</span>Mounting, sharing, dan protection</h3>
+    <p>Volume harus di-<i>mount</i> pada <b>mount point</b> (sebuah direktori) agar bisa diakses. Isi asli direktori itu tersembunyi sampai <i>unmount</i>. Untuk berbagi file lintas mesin: <b>NFS</b> (UNIX) dan <b>CIFS/SMB</b> (Windows) memasang direktori mesin lain lewat jaringan. Server <i>stateful</i> menyimpan status klien (efisien, hilang saat crash); NFS <i>stateless</i>: tiap request membawa informasi lengkap sehingga pemulihan crash mudah.</p>
+    <div class="grid2">
+      <div class="w" id="w-mount"></div>
+      <div class="w" id="w-remote"></div>
+    </div>
+  </div>
+
+  <div class="topic" id="fs-chmod">
+    <h3><span class="n">3.6</span>Proteksi UNIX: owner, group, public dan chmod</h3>
+    <p>Tiga kelas pengguna (owner, group, public/other) × tiga hak (r=4, w=2, x=1) → tiga digit oktal. Contoh rangkuman: <span class="mono">chmod 761</span> menghasilkan <span class="mono">rwxrw---x</span>: 7 = rwx untuk owner, 6 = rw- untuk group, 1 = --x untuk public. Selain itu ada <b>ACL</b> untuk izin lebih rinci per pengguna atau grup.</p>
+    <div class="w" id="w-chmod"></div>
+  </div>
+
+  <div class="topic" id="fs-bundel">
+    <h3><span class="n">3.7</span>Soal asli dari Bundel Soal HMIF <span class="flag">soal ujian lama</span></h3>
+    <p>Dari UAS 2019/2020: hard link dan symbolic link (lanjutan dari acyclic graph di 3.4). Soal bundel lain tentang file system (inode, alokasi blok, bitmap) membahas implementasi, bukan antarmuka, jadi tidak termasuk materi K2.</p>
+    <div id="b-f1"></div>
+  </div>
+
+  <div class="topic" id="fs-quiz">
+    <h3><span class="n">3.8</span>Latihan soal: File System</h3>
+    <div class="note warn">Bank soal bundel tidak punya soal File System. Soal di bawah saya buat sendiri dari deck, jadi anggap sebagai latihan tambahan.</div>
+    <div id="quiz-FS"></div>
+  </div>
+</section>
+
+<!-- ===================== 4. PROTECTION ===================== -->
+<section class="sec" id="pr">
+  <div class="eyebrow">Materi 4 · Chapter 14</div>
+  <h2>Protection</h2>
+  <div class="tags"><span class="tag q">Kuis Soal 4 · setuid</span><span class="tag q">Kuis Soal 5 · access matrix</span><span class="tag q">Kuis Soal 6 · revocation</span></div>
+  <p class="lead">OS melindungi sumber daya dan data dari akses tidak sah dan dari program yang error. <b>Mechanism</b> menentukan <i>bagaimana</i> akses ditegakkan, <b>policy</b> menentukan <i>siapa</i> yang boleh. Dipisah supaya kebijakan bisa diubah tanpa membongkar sistem.</p>
+
+  <div class="topic" id="pr-lp">
+    <h3><span class="n">4.1</span>Principle of least privilege</h3>
+    <p>Setiap program, pengguna, dan sistem hanya diberi hak minimum yang dibutuhkan. Tujuannya bukan mencegah bug, tetapi membatasi kerusakan jika bug terjadi. Setiap kotak di bawah adalah sebuah sumber daya; merah berarti dikuasai penyerang setelah web server dieksploitasi.</p>
+    <div class="w" id="w-lp"></div>
+  </div>
+
+  <div class="topic" id="pr-setuid">
+    <h3><span class="n">4.2</span>Real UID, effective UID, dan setuid</h3>
+    <p>Di UNIX, <b>uid</b> (real) adalah siapa yang menjalankan program, <b>euid</b> (effective) adalah identitas yang dipakai saat memeriksa izin. Bit <b>setuid</b> pada file eksekusi membuat proses berjalan dengan euid = pemilik file. Domain UNIX berkaitan dengan user-ID, dan perpindahan domain terjadi lewat setuid/setgid.</p>
+    <div class="w" id="w-setuid"></div>
+    <div id="soal-4"></div>
+  </div>
+
+  <div class="topic" id="pr-domain">
+    <h3><span class="n">4.3</span>Domain proteksi dan ring Multics</h3>
+    <p><b>Domain</b> adalah kumpulan pasangan ⟨objek, hak akses⟩. Proses berjalan dalam satu domain pada satu waktu dan bisa berpindah domain. Pada <b>Multics</b>, domain disusun seperti cincin: ring bernomor kecil punya hak lebih besar (ring 0 paling tinggi, mirip kernel mode) dan merupakan superset hak dari ring di luarnya.</p>
+    <div class="w" id="w-ring"></div>
+  </div>
+
+  <div class="topic" id="pr-matrix">
+    <h3><span class="n">4.4</span>Access matrix</h3>
+    <p>Baris = domain, kolom = objek, tiap sel = hak akses (read, write, execute, print, switch). Empat hak khusus: <b>Copy</b> (menyalin hak ke domain lain, pada kolom objek yang sama), <b>Owner</b> (menambah/menghapus hak apa pun pada kolom objek miliknya), <b>Control</b> (berlaku pada baris domain: mencabut hak di baris domain lain) dan <b>Switch</b> (berpindah dari satu domain ke domain lain). Masalah <i>confinement</i> (informasi bocor diam-diam keluar domain) tidak sepenuhnya selesai oleh access matrix.</p>
+    <p>Matriks di bawah persis sama dengan Kuis Soal 5. Proses mulai di D1 dan ingin menulis ke F3. Coba jalankan sendiri.</p>
+    <div class="w" id="w-matrix"></div>
+    <div id="soal-5"></div>
+  </div>
+
+  <div class="topic" id="pr-acl">
+    <h3><span class="n">4.5</span>ACL vs capability list dan pencabutan hak <span class="flag">keluar di kuis K2</span></h3>
+    <p>Access matrix biasanya besar dan <i>sparse</i> (banyak sel kosong), sehingga disimpan terpecah. <b>ACL</b> menyimpan hak per <b>kolom</b>, menempel pada objek. <b>Capability list</b> menyimpan hak per <b>baris</b>, dipegang domain/proses (seperti tiket di saku; tersimpan di memori kernel sehingga tidak bisa dipalsukan). Mencabut hak jauh lebih mudah pada ACL; pada capability hak tersebar di banyak domain.</p>
+    <div class="w" id="w-aclcap"></div>
+    <div id="soal-6"></div>
+  </div>
+
+  <div class="topic" id="pr-bundel">
+    <h3><span class="n">4.6</span>Soal asli dari Bundel Soal HMIF <span class="flag">soal ujian lama</span></h3>
+    <p>Empat soal UAS yang memang sering muncul: access matrix dengan owner/copy/control/switch (UAS 2019/2020), otorisasi (UAS 2024/2025), serta izin UNIX dan ACL/capability (UAS 2025/2026).</p>
+    <div id="b-p1"></div>
+    <div id="b-p2"></div>
+    <h4 style="margin-top:22px">UAS 2025/2026 Soal 3: izin UNIX</h4>
+    <div class="w" id="w-perm"></div>
+    <div id="b-p3"></div><div id="b-p4"></div>
+  </div>
+
+  <div class="topic" id="pr-quiz">
+    <h3><span class="n">4.7</span>Latihan tambahan: Protection</h3>
+    <div class="note warn">Soal pilihan ganda di bawah dibuat dari deck sebagai tambahan di luar soal bundel.</div>
+    <div id="quiz-PR"></div>
+  </div>
+</section>
+
+<!-- ===================== 5. SECURITY ===================== -->
+<section class="sec" id="sc">
+  <div class="eyebrow">Materi 5 · Chapter 15</div>
+  <h2>Security</h2>
+  <div class="tags"><span class="tag q">Kuis Soal 1 · CIA</span><span class="tag q">Kuis Soal 2 · buffer overflow</span><span class="tag q">Kuis Soal 3 · hash vs signature</span><span class="tag q">RSA: pelajari cara hitungnya</span></div>
+  <p class="lead">Sistem aman bila sumber dayanya dipakai sesuai maksud dalam segala keadaan, dan itu mustahil dicapai penuh. Tujuan praktisnya membuat biaya penyerang cukup tinggi. Keamanan sekuat mata rantai terlemah, termasuk manusia (phishing, social engineering).</p>
+
+  <div class="topic" id="sc-cia">
+    <h3><span class="n">5.1</span>Segitiga CIA</h3>
+    <p><b>Confidentiality</b>: hanya pihak berwenang yang boleh <i>membaca</i> data. <b>Integrity</b>: hanya pihak berwenang yang boleh <i>mengubah</i> data. <b>Availability</b>: layanan harus dapat diakses saat dibutuhkan. Dua kategori pelanggaran lain: <i>theft of service</i> dan <i>denial of service</i>. Kerjakan Kuis Soal 1: pilih properti yang dilanggar untuk tiap insiden.</p>
+    <div class="w" id="w-cia"></div>
+    <div id="soal-1"></div>
+  </div>
+
+  <div class="topic" id="sc-attack">
+    <h3><span class="n">5.2</span>Metode serangan</h3>
+    <p>Lima metode dalam rangkuman. Pilih salah satu untuk melihat siapa berbicara dengan siapa.</p>
+    <div class="w" id="w-attack"></div>
+    <div class="note"><b>Ancaman lain (cukup tahu namanya).</b> Program: trojan horse, trap door, logic bomb, buffer overflow, virus (parasitic, boot, macro, polymorphic, dll). Jaringan: worm, port scanning (nmap), DoS/DDoS (SYN flood). Pertahanan berlapis: policy, vulnerability assessment, antivirus, auditing, intrusion detection, firewall, patching.</div>
+  </div>
+
+  <div class="topic" id="sc-bof">
+    <h3><span class="n">5.3</span>Buffer overflow</h3>
+    <p>Program Kuis Soal 2 mengalokasikan <span class="mono">buffer[256]</span> di stack lalu menyalin <span class="mono">argv[1]</span> dengan <span class="mono">strcpy</span>, yang menyalin sampai ketemu <span class="mono">\0</span> berapa pun panjangnya. Geser panjang input dan lihat apa yang tertimpa. Gambar ini konseptual: letak persis variabel dan saved frame pointer bergantung compiler dan arsitektur.</p>
+    <div class="w" id="w-bof"></div>
+    <div id="soal-2"></div>
+  </div>
+
+  <div class="topic" id="sc-crypto">
+    <h3><span class="n">5.4</span>Kriptografi, hash, signature</h3>
+    <p><b>Simetris</b>: satu kunci untuk enkripsi dan dekripsi (AES, DES), cepat tetapi sulit mendistribusikan kunci. <b>Asimetris</b>: public key untuk enkripsi, private key untuk dekripsi (RSA), jauh lebih berat sehingga dipakai untuk menukar kunci simetris (TLS). <b>Hash</b> (SHA-256) adalah sidik jari berukuran tetap dan tahan tabrakan, tetapi tidak berguna sebagai autentikator sendirian: kalau H dikenal, penyerang bisa mengubah m lalu menghitung ulang H(m′). <b>MAC</b> memakai kunci rahasia bersama. <b>Digital signature</b>: siapa pun bisa memverifikasi, hanya pemilik yang bisa menandatangani.</p>
+    <div class="formula">RSA: N = p·q, φ = (p−1)(q−1), kₑ·k_d mod φ = 1<br>Enkripsi: c = m^kₑ mod N &nbsp; Dekripsi: m = c^k_d mod N<br>Tanda tangan: s = H(m)^k_d mod N &nbsp; Verifikasi: s^kₑ mod N = H(m)</div>
+    <h4>Simulator RSA kecil <span class="flag">pelajari cara hitung</span></h4>
+    <div class="w" id="w-rsa"></div>
+    <h4 style="margin-top:22px">Update OS lewat mirror yang tidak tepercaya</h4>
+    <p>Ini Kuis Soal 3. Atur apa yang dilakukan penyerang di mirror, lalu bandingkan dua pertahanan.</p>
+    <div class="w" id="w-update"></div>
+    <div id="soal-3"></div>
+  </div>
+
+  <div class="topic" id="sc-auth">
+    <h3><span class="n">5.5</span>Autentikasi pengguna, sertifikat, TLS</h3>
+    <p>Password tidak disimpan polos, tetapi sebagai hash satu arah ditambah <b>salt</b> (di UNIX: <span class="mono">/etc/shadow</span>, hanya terbaca root). Salt membuat password yang sama menghasilkan hash berbeda, sehingga tabel precomputed (rainbow table) tidak berguna. Pertukaran kunci asimetris rentan <b>man-in-the-middle</b> kecuali public key disahkan <b>sertifikat digital</b> yang ditandatangani CA tepercaya. TLS: client hello → sertifikat → pertukaran kunci asimetris → sesi dengan kunci simetris.</p>
+    <div class="w" id="w-salt"></div>
+    <div class="w" id="w-tls"></div>
+  </div>
+
+  <div class="topic" id="sc-bundel">
+    <h3><span class="n">5.6</span>Soal asli dari Bundel Soal HMIF <span class="flag">soal ujian lama</span></h3>
+    <p>Soal security di UAS 2011/2012, 2013/2014, 2015/2016 dan pilihan ganda UAS 2020/2021. Pola yang berulang: tiga kriteria keamanan, public vs secret key, ACL vs capability, sertifikat dan tanda tangan digital, virus vs worm.</p>
+    <div id="b-c1"></div><div id="b-c2"></div><div id="b-c3"></div>
+    <h4 style="margin-top:22px">Pilihan ganda UAS 2020/2021 (Modul 4)</h4>
+    <div id="quiz-SCB"></div>
+  </div>
+
+  <div class="topic" id="sc-quiz">
+    <h3><span class="n">5.7</span>Latihan tambahan: Security</h3>
+    <div class="note warn">Soal pilihan ganda di bawah dibuat dari deck sebagai tambahan di luar soal bundel.</div>
+    <div id="quiz-SC"></div>
+  </div>
+</section>
+
+<!-- ===================== 6. VIRTUAL MACHINE ===================== -->
+<section class="sec" id="vmm">
+  <div class="eyebrow">Materi 6 · Chapter 16, bagian 1 dan 2</div>
+  <h2>Virtual Machine</h2>
+  <p class="lead"><b>VMM</b> (Virtual Machine Manager) atau <b>hypervisor</b> menyediakan antarmuka yang menyerupai hardware asli bagi setiap <b>guest</b> OS, sehingga beberapa OS berjalan terpisah dan aman di satu mesin (<b>host</b>). Syarat formal VMM: fidelity, performance, safety.</p>
+
+  <div class="topic" id="vmm-type">
+    <h3><span class="n">6.1</span>Tipe 0, 1, dan 2</h3>
+    <p><b>Tipe 0</b>: di firmware/hardware sebelum OS di-load (IBM LPAR, Oracle LDOM). <b>Tipe 1</b>: langsung di bare metal, lazim di cloud/data center (VMware ESXi, Xen, KVM, Hyper-V). <b>Tipe 2</b>: aplikasi di atas host OS (VirtualBox, VMware Workstation). Pilih tipe dan lihat tumpukannya.</p>
+    <div class="w" id="w-hyp"></div>
+  </div>
+
+  <div class="topic" id="vmm-blocks">
+    <h3><span class="n">6.2</span>Virtualization building blocks</h3>
+    <p><b>Trap-and-emulate</b>: kernel guest berjalan di user mode tetapi mengira kernel mode; instruksi privileged men-trap ke VMM yang meniru efeknya. <b>Binary translation</b>: untuk instruksi khusus yang gagal diam-diam tanpa trap (contoh x86: <span class="mono">popf</span>), VMM menulis ulang instruksinya dan men-cache hasil terjemahan. <b>Nested page tables (NPT)</b>: page table tambahan memetakan guest-physical ke host-physical. <b>Dukungan hardware</b> (Intel VT-x / AMD-V): mode host dan guest langsung di CPU. Jalankan potongan kode guest yang sama di tiga teknik.</p>
+    <div class="w" id="w-blocks"></div>
+  </div>
+
+  <div class="topic" id="vmm-cont">
+    <h3><span class="n">6.3</span>VM vs container</h3>
+    <p>Anggap VM sebagai komputer, container sebagai wadah di dalam komputer. VM lebih kuat tetapi lambat, container sebaliknya. Docker membatasi apa yang bisa <i>dilihat</i> (<b>namespaces</b>) dan apa yang bisa <i>dipakai</i> (<b>cgroups</b>).</p>
+    <div class="w" id="w-cont"></div>
+  </div>
+
+  <div class="topic" id="vmm-oc">
+    <h3><span class="n">6.4</span>Memory overcommit</h3>
+    <p>Total memori guest boleh melebihi RAM fisik. Tiga teknik: <b>double paging</b> (guest dan VMM sama-sama melakukan paging), <b>ballooning</b> (driver “balon” di dalam guest meminta memori dari guest OS, sehingga guest sendiri yang memilih page yang dibuang) dan <b>de-duplication</b> (page identik antar-VM dibagi, seperti COW).</p>
+    <div class="w" id="w-oc"></div>
+  </div>
+
+  <div class="topic" id="vmm-more">
+    <h3><span class="n">6.5</span>Live migration dan jenis lain</h3>
+    <p>VMM bisa memindahkan guest yang sedang berjalan ke server lain dengan <i>pre-copy</i>: salin memori berulang, tiap putaran hanya halaman yang berubah (dirty), lalu bekukan sebentar untuk salinan terakhir. Jenis lain: <b>paravirtualization</b> (guest dimodifikasi dan memanggil hypercall), <b>language VM</b> (JVM menjalankan bytecode), <b>emulation</b> (CPU guest berbeda, lambat sekitar 10×) dan <b>containment</b> (satu kernel bersama).</p>
+    <div class="w" id="w-mig"></div>
+  </div>
+
+  <div class="topic" id="vmm-quiz">
+    <h3><span class="n">6.6</span>Latihan tambahan: Virtual Machine</h3>
+    <div class="note warn">Bundel Soal HMIF tidak memuat soal Virtual Machine (materi ini baru ada di K2 tahun ini). Soal pilihan ganda di bawah dibuat dari deck.</div>
+    <div id="quiz-VMM"></div>
+  </div>
+</section>
+
+<!-- ===================== RUMUS ===================== -->
+<section class="sec" id="rumus">
+  <div class="eyebrow">Lembar rumus</div>
+  <h2>Semua hitungan dalam satu tempat</h2>
+  <div class="w scroll"><table class="t">
+    <tr><th>Topik</th><th>Rumus</th><th>Contoh</th></tr>
+    <tr><td>MMU (relocation)</td><td class="mono">fisik = logis + relocation register</td><td class="mono">346 + 14000 = 14346</td></tr>
+    <tr><td>Alamat paging</td><td class="mono">p = alamat ÷ page size, d = alamat mod page size, fisik = f × page size + d</td><td class="mono">13, page 4 → p=3, d=1</td></tr>
+    <tr><td>Fragmentasi internal</td><td class="mono">page size − (ukuran mod page size)</td><td class="mono">2048 − 1086 = 962 B</td></tr>
+    <tr><td>EAT dengan TLB</td><td class="mono">α(ε+m) + (1−α)(ε+2m)</td><td class="mono">α=0,8 m=10 ε=0 → 12 ns</td></tr>
+    <tr><td>EAT dengan page fault</td><td class="mono">(1−p)·m + p·T_fault</td><td class="mono">200 ns, 8 ms, p=1/1000 → 8,2 µs</td></tr>
+    <tr><td>Page table datar</td><td class="mono">2^(bit alamat − bit offset) × ukuran entri</td><td class="mono">2^22 × 4 B = 16 MB</td></tr>
+    <tr><td>Inverted page table</td><td class="mono">RAM ÷ page size entri</td><td class="mono">4 GB ÷ 4 KB = 1.048.576</td></tr>
+    <tr><td>Ukuran page optimum</td><td class="mono">p = √(2·s·e)</td><td class="mono">s=1 MB, e=8 B → 4 KB</td></tr>
+    <tr><td>TLB reach</td><td class="mono">jumlah entri × page size</td><td class="mono">64 × 4 KB = 256 KB</td></tr>
+    <tr><td>Waktu swap</td><td class="mono">(ukuran ÷ kecepatan disk) × 2 (out + in)</td><td class="mono">100 MB, 50 MB/s → 4 s</td></tr>
+    <tr><td>Alokasi proporsional</td><td class="mono">aᵢ = (sᵢ/S) × m</td><td class="mono">127/137 × 64 ≈ 59</td></tr>
+    <tr><td>Working set</td><td class="mono">D = Σ WSSᵢ; D &gt; m → thrashing</td><td class="mono">suspend satu proses</td></tr>
+    <tr><td>Fault OPT/LRU/FIFO (1 2 3 4 1 2 5 1 2 3 4 5)</td><td class="mono">4 frame: OPT 6, LRU 8, FIFO 10; FIFO 3 frame: 9</td><td class="mono">Belady's anomaly</td></tr>
+    <tr><td>chmod</td><td class="mono">r=4 w=2 x=1 per kelas (owner, group, public)</td><td class="mono">761 → rwxrw---x</td></tr>
+    <tr><td>RSA</td><td class="mono">N=pq, φ=(p−1)(q−1), e·d mod φ=1, c=m^e mod N</td><td class="mono">p=7 q=13 e=5 d=29, 69→62</td></tr>
+  </table></div>
+</section>
+
+<footer class="foot">Sumber: situs PPT OS K2 (kredit untuk Pak Dody Dharma), Rangkuman OS dari asisten, Kuis IF2230 Security dan Protection (24 Nov 2026), dan bank soal Millionaire IF2130 Week 9–10. Jawaban model untuk soal esai adalah tulisan saya berdasarkan deck, bukan kunci resmi dosen; cocokkan dengan pembahasan kelas bila ada.</footer>
+</div>
+<script>
+/* ===== algoritma murni (bisa diuji di node) ===== */
+function simulate(alg, refs, n){
+  const frames=[], steps=[]; let q=[], last={}, bits=[], hand=0, filled=0, faults=0;
+  for(let t=0;t<refs.length;t++){
+    const p=refs[t]; let fault=false, victim=null, slot=frames.indexOf(p);
+    if(slot>=0){
+      last[p]=t; if(alg==='clock') bits[slot]=1;
+    } else {
+      fault=true; faults++;
+      if(frames.length<n){
+        frames.push(p); slot=frames.length-1; bits[slot]=1; q.push(p);
+      } else {
+        if(alg==='fifo'){ victim=q.shift(); slot=frames.indexOf(victim); }
+        else if(alg==='lru'){
+          let best=Infinity; frames.forEach((f,i)=>{ if(last[f]<best){best=last[f];slot=i;} }); victim=frames[slot];
+        } else if(alg==='opt'){
+          let far=-1; frames.forEach((f,i)=>{
+            let nx=refs.indexOf(f,t+1); if(nx<0) nx=Infinity;
+            if(nx>far){far=nx;slot=i;}
+          }); victim=frames[slot];
+        } else { // clock / second chance
+          while(bits[hand]===1){ bits[hand]=0; hand=(hand+1)%n; }
+          slot=hand; victim=frames[slot]; bits[slot]=1; hand=(hand+1)%n;
+        }
+        frames[slot]=p; if(alg==='fifo') q.push(p);
+      }
+      last[p]=t;
+    }
+    steps.push({ref:p,frames:frames.slice(),fault,victim,slot,bits:bits.slice(),hand});
+  }
+  return {steps,faults};
+}
+function fitTrace(strategy, holes, reqs){
+  const h=holes.slice(), out=[]; let nxt=0;
+  for(const r of reqs){
+    let pick=-1;
+    if(strategy==='first') pick=h.findIndex(s=>s>=r);
+    else if(strategy==='next'){ for(let k=0;k<h.length;k++){ const i=(nxt+k)%h.length; if(h[i]>=r){pick=i;break;} } }
+    else h.forEach((s,i)=>{
+      if(s<r) return;
+      if(pick<0) pick=i;
+      else if(strategy==='best' && s<h[pick]) pick=i;
+      else if(strategy==='worst' && s>h[pick]) pick=i;
+    });
+    const before=h.slice();
+    if(pick>=0){ h[pick]-=r; nxt=pick; }
+    out.push({req:r,pick,before,after:h.slice()});
+  }
+  return out;
+}
+function modpow(b,e,m){ let r=1n; b=BigInt(b)%BigInt(m); e=BigInt(e); m=BigInt(m); while(e>0n){ if(e&1n) r=r*b%m; b=b*b%m; e>>=1n; } return Number(r); }
+function gcd(a,b){ while(b){ [a,b]=[b,a%b]; } return a; }
+function modinv(e,phi){ let [a,b,x0,x1]=[e,phi,1,0]; while(b){ const q=Math.floor(a/b); [a,b]=[b,a-q*b]; [x0,x1]=[x1,x0-q*x1]; } if(a!==1) return null; return ((x0%phi)+phi)%phi; }
+function isPrime(n){ if(n<2) return false; for(let i=2;i*i<=n;i++) if(n%i===0) return false; return true; }
+
+const BANK=[{"t":"MM","d":1,"q":"Selain register, media penyimpanan apa yang dapat diakses CPU secara langsung?","o":["Main memory (RAM)","Hard disk","Backing store","Magnetic tape"],"e":"Main memory dan register adalah satu-satunya penyimpanan yang bisa diakses CPU secara langsung. Program harus dibawa dari disk ke memori sebelum dijalankan."},{"t":"MM","d":1,"q":"Pasangan register apa yang membatasi ruang alamat sebuah proses pada skema proteksi dasar?","o":["Base dan limit","PTBR dan PTLR","PC dan SP","MAR dan MDR"],"e":"Register base menyimpan alamat fisik terkecil dan limit menyimpan rentang alamat. Setiap akses mode user dicek: base ≤ alamat < base + limit."},{"t":"MM","d":1,"q":"Perangkat keras yang memetakan alamat virtual ke alamat fisik saat runtime disebut…","o":["MMU (Memory-Management Unit)","DMA controller","CPU scheduler","Loader"],"e":"MMU menambahkan relocation register (atau memakai page table) pada setiap alamat yang dihasilkan CPU, saat runtime."},{"t":"MM","d":1,"q":"Alamat yang dihasilkan oleh CPU disebut…","o":["Alamat logis (virtual)","Alamat fisik","Alamat absolut di RAM","Alamat sektor"],"e":"CPU menghasilkan alamat logis/virtual. Alamat yang dilihat unit memori adalah alamat fisik."},{"t":"MM","d":1,"q":"Pada paging, blok memori FISIK berukuran tetap disebut…","o":["Frame","Page","Segment","Cluster"],"e":"Memori fisik dibagi menjadi frame; memori logis dibagi menjadi page dengan ukuran yang sama."},{"t":"MM","d":1,"q":"Jenis fragmentasi apa yang dihilangkan oleh paging?","o":["Fragmentasi eksternal","Fragmentasi internal","Internal dan eksternal","Tidak ada sama sekali"],"e":"Semua frame berukuran sama sehingga frame bebas mana pun cocok untuk page mana pun. Fragmentasi internal masih ada pada page terakhir."},{"t":"MM","d":1,"q":"Dalam alokasi partisi variabel, istilah 'hole' berarti…","o":["Blok memori bebas yang tersedia","Page yang ditandai invalid","Sektor disk yang rusak","Proses yang sudah selesai tetapi belum di-wait"],"e":"Hole adalah blok memori yang tersedia. Hole dengan berbagai ukuran tersebar di memori; proses baru mendapat memori dari hole yang cukup besar."},{"t":"MM","d":1,"q":"TLB adalah singkatan dari…","o":["Translation Look-aside Buffer","Table Lookup Bus","Transfer Logical Block","Translation Linked Bitmap"],"e":"TLB adalah cache asosiatif kecil yang cepat berisi pasangan page → frame, untuk menghindari akses tambahan ke page table di memori."},{"t":"MM","d":1,"q":"Agar sebuah kode aman dibagi (shared) oleh banyak proses, kode itu harus…","o":["Reentrant (tidak memodifikasi dirinya sendiri)","Self-modifying","Dijalankan di kernel mode","Di-compile dengan absolute address"],"e":"Reentrant code tidak berubah selama eksekusi. Tiap proses punya register dan data sendiri, sehingga banyak proses dapat menjalankan kode yang sama. OS menegakkan sifat read-only-nya."},{"t":"MM","d":1,"q":"Mengapa ponsel (iOS/Android) umumnya tidak melakukan swapping ke flash?","o":["Flash kecil, siklus tulis terbatas, dan throughput-nya rendah","Flash lebih cepat daripada RAM","OS mobile tidak memakai page table","Flash bersifat volatile"],"e":"Flash di perangkat mobile kapasitasnya kecil, cepat aus bila sering ditulis, dan throughput ke memori rendah. iOS meminta aplikasi melepas memori; Android menghentikan aplikasi."},{"t":"VM","d":1,"q":"Virtual memory pada dasarnya memisahkan…","o":["Memori logis dari memori fisik","Kernel dari user space","CPU dari perangkat I/O","Cache dari RAM"],"e":"Virtual memory memisahkan memori logis dari fisik, sehingga ruang alamat logis bisa jauh lebih besar dari RAM dan hanya sebagian program yang perlu ada di memori."},{"t":"VM","d":1,"q":"Pada demand paging, sebuah page dimuat ke memori ketika…","o":["Page itu pertama kali direferensikan","Proses dibuat (semua page sekaligus)","Terjadi context switch","Disk sedang idle"],"e":"Demand paging hanya membawa page ke memori saat dibutuhkan (direferensikan). Hasilnya I/O lebih sedikit, memori lebih hemat, respons lebih cepat."},{"t":"VM","d":1,"q":"Referensi ke page yang valid tetapi belum ada di memori (bit = i) menyebabkan…","o":["Page fault","Deadlock","TLB shootdown","Context switch sukarela"],"e":"Saat translasi menemukan bit valid-invalid = i, hardware men-trap ke OS: page fault. OS lalu membawa page dari backing store."},{"t":"VM","d":1,"q":"Algoritme penggantian page yang membuang page yang PALING LAMA berada di memori adalah…","o":["FIFO","LRU","OPT","MFU"],"e":"FIFO memilih page yang paling awal dimuat (seperti antrean), tanpa melihat kapan page itu terakhir dipakai."},{"t":"VM","d":1,"q":"Kondisi ketika proses lebih sibuk swap page in/out daripada bekerja disebut…","o":["Thrashing","Starvation","Deadlock","Belady's anomaly"],"e":"Thrashing: frame tidak cukup sehingga page-fault rate sangat tinggi dan utilisasi CPU anjlok."},{"t":"VM","d":1,"q":"Pada copy-on-write (COW), sebuah page benar-benar disalin ketika…","o":["Parent atau child menulis ke page itu","fork() dipanggil","exec() dipanggil","Page itu dibaca pertama kali"],"e":"Parent dan child awalnya berbagi page yang sama. Page baru disalin saat salah satu proses memodifikasinya, sehingga fork() jauh lebih efisien."},{"t":"VM","d":1,"q":"Apa fungsi dirty (modify) bit pada page replacement?","o":["Hanya page yang dimodifikasi yang perlu ditulis balik ke disk","Menandai page invalid","Menandai page sedang ada di TLB","Menandai page milik kernel"],"e":"Hardware men-set dirty bit saat page ditulis. Page bersih (clean) tidak perlu ditulis ulang saat dibuang, sehingga overhead berkurang."},{"t":"VM","d":1,"q":"Prinsip 'locality of reference' menyatakan bahwa program…","o":["Cenderung mengakses alamat yang berdekatan dan yang baru saja dipakai","Mengakses semua page dengan peluang sama","Selalu mengakses page secara berurutan dari awal","Tidak pernah mengakses page yang sama dua kali"],"e":"Lokalitas membuat demand paging efektif: dalam satu fase, proses hanya aktif memakai sekumpulan kecil page."},{"t":"VM","d":1,"q":"Dengan memory-mapped file, operasi baca/tulis file menjadi…","o":["Akses memori biasa","System call read() untuk setiap byte","Transfer DMA langsung ke register CPU","Operasi pada tabel FAT"],"e":"Blok file dipetakan ke page. Setelah dimuat lewat demand paging, baca/tulis file cukup berupa akses memori (contoh: mmap(), MappedByteBuffer di Java)."},{"t":"MM","d":2,"q":"Pada tahap binding mana alamat logis BERBEDA dengan alamat fisik?","o":["Execution time","Compile time","Load time","Link time"],"e":"Pada compile time dan load time, alamat final sudah tertulis di program sehingga logis = fisik. Hanya execution-time binding yang menaruh MMU di antara CPU dan memori."},{"t":"MM","d":2,"q":"Mengapa instruksi untuk memuat register base dan limit harus privileged?","o":["Agar proses user tidak bisa memperlebar 'pagar' memorinya sendiri","Agar instruksi itu berjalan lebih cepat","Karena register itu ada di disk","Agar compiler dapat mengoptimalkannya"],"e":"Jika kode user bisa memuat base/limit, ia bisa menjangkau memori OS atau proses lain. Instruksi privileged hanya jalan di kernel mode."},{"t":"MM","d":2,"q":"Dynamic linking juga dikenal dengan istilah…","o":["Shared libraries","Static relocation","Overlay","Compaction"],"e":"Pada dynamic linking, sebuah stub mencari rutin yang sudah ada di memori lalu menggantikan dirinya dengan alamat rutin itu. Berguna untuk patch library; perlu versioning."},{"t":"MM","d":2,"q":"Menurut simulasi, strategi alokasi mana yang paling buruk dari sisi kecepatan DAN utilisasi memori?","o":["Worst-fit","First-fit","Best-fit","Next-fit"],"e":"First-fit dan best-fit lebih baik daripada worst-fit dalam kecepatan dan utilisasi penyimpanan."},{"t":"MM","d":2,"q":"Menurut 50-percent rule (first-fit), jika N blok dialokasikan, berapa yang hilang akibat fragmentasi?","o":["0,5 N (sekitar 1/3 memori tak terpakai)","N (1/2 memori tak terpakai)","0,25 N","Tidak ada"],"e":"0,5N hilang dari total 1,5N, jadi 0,5N ÷ 1,5N = 1/3 memori bisa tidak terpakai."},{"t":"MM","d":2,"q":"Compaction hanya mungkin dilakukan jika…","o":["Relokasi bersifat dinamis (execution-time binding)","Program di-compile dengan alamat absolut","Memakai load-time binding","Tidak ada proses yang berjalan"],"e":"Compaction memindahkan proses. Itu hanya bisa jika alamat diterjemahkan saat runtime, cukup dengan mengganti relocation register."},{"t":"MM","d":2,"q":"Page size 4 byte. Alamat logis 13 dipecah menjadi page number p dan offset d…","o":["p = 3, d = 1","p = 1, d = 3","p = 4, d = 1","p = 3, d = 4"],"e":"13 = 1101₂. Dua bit bawah (offset) = 01 = 1, bit atas (page) = 11 = 3. Atau 13 ÷ 4 = 3 sisa 1."},{"t":"MM","d":2,"q":"Mengapa ukuran page selalu pangkat 2?","o":["Pemisahan page number dan offset cukup memotong bit, tanpa pembagian","Agar page table selalu muat di register","Karena disk hanya bisa membaca blok ganjil","Agar tidak ada fragmentasi internal"],"e":"Bit atas = page number, bit bawah = offset. MMU cukup 'membelah kabel'. Page size 3 akan butuh operasi div dan mod di setiap akses memori."},{"t":"MM","d":2,"q":"Apa fungsi PTLR (page-table length register)?","o":["Menyimpan ukuran page table untuk menolak page number yang tidak valid","Menunjuk alamat awal page table","Menyimpan alamat TLB","Menghitung jumlah page fault"],"e":"PTBR menjawab 'di mana' tabelnya, PTLR menjawab 'berapa banyak' entrinya. Page number ≥ PTLR → trap."},{"t":"MM","d":2,"q":"Tanpa TLB, berapa akses memori yang dibutuhkan untuk setiap pengambilan data/instruksi pada paging?","o":["2","1","3","4"],"e":"Akses pertama membaca entri page table di memori, akses kedua membaca data/instruksi itu sendiri."},{"t":"MM","d":2,"q":"Apa keuntungan TLB yang entrinya diberi ASID (address-space identifier)?","o":["TLB tidak perlu di-flush pada setiap context switch","TLB menjadi lebih besar","Page table tidak lagi diperlukan","Tidak pernah terjadi TLB miss"],"e":"ASID menandai setiap entri dengan proses pemiliknya, sehingga entri beberapa proses bisa hidup bersama di TLB."},{"t":"MM","d":2,"q":"Page size 2.048 B dan ukuran proses 72.766 B. Berapa fragmentasi internalnya?","o":["962 B","1.086 B","2.048 B","0 B"],"e":"72.766 ÷ 2.048 = 35 page + 1.086 B. Frame ke-36 terisi 1.086 B, sisa 2.048 − 1.086 = 962 B terbuang."},{"t":"MM","d":2,"q":"Alamat 14-bit, page 2 KB, program berakhir di 10468, page 0–5 valid. Apakah akses ke alamat 12000 men-trap?","o":["Tidak, 12000 masih di page 5 yang valid","Ya, karena melewati akhir program","Ya, karena page 5 invalid","Tidak, karena semua page valid"],"e":"Page 5 mencakup 10240–12287 dan bertanda valid. Hanya 12288–16383 yang trap. Ini fragmentasi internal yang tak tertangkap valid bit."},{"t":"MM","d":2,"q":"Library libc 2 MB dipakai 40 proses. Berapa memori yang terpakai bila library di-share?","o":["2 MB","80 MB","40 MB","42 MB"],"e":"Dengan shared pages, kode read-only dimuat sekali dan dipetakan ke semua proses. Tanpa sharing: 40 × 2 MB = 80 MB."},{"t":"MM","d":2,"q":"Proses 100 MB di-swap ke HDD 50 MB/s, lalu proses lain berukuran sama di-swap in. Berapa total waktunya?","o":["4 detik","2 detik","1 detik","8 detik"],"e":"Swap out 100 ÷ 50 = 2 s, swap in 2 s, total 4 s. Karena itu swapping membuat context switch sangat lambat."},{"t":"MM","d":2,"q":"Ukuran inverted page table bergantung pada…","o":["Besarnya memori fisik","Besarnya ruang alamat virtual","Jumlah proses","Ukuran TLB"],"e":"Inverted page table punya satu entri per frame fisik (berisi pid dan page). Hemat memori, tapi pencarian lebih lama; dibantu hash table dan TLB."},{"t":"VM","d":2,"q":"Akses memori 200 ns, page-fault service 8 ms, p = 1/1000. Effective access time ≈ …","o":["8,2 µs","200 ns","8 ms","1 µs"],"e":"EAT = 200 + p × 7.999.800 ≈ 200 + 7.999,8 ≈ 8.200 ns = 8,2 µs. Melambat sekitar 40 kali."},{"t":"VM","d":2,"q":"FIFO dengan 3 frame pada reference string 1 2 3 4 1 2 5 1 2 3 4 5 menghasilkan berapa page fault?","o":["9","10","8","12"],"e":"Dengan 3 frame FIFO menghasilkan 9 fault. Dengan 4 frame justru 10 fault: itulah Belady's anomaly."},{"t":"VM","d":2,"q":"Belady's anomaly (frame bertambah, fault ikut bertambah) dapat terjadi pada algoritme…","o":["FIFO","LRU","OPT","Semua algoritme stack"],"e":"LRU dan OPT adalah stack algorithm sehingga tidak mengalami Belady's anomaly. FIFO bisa mengalaminya."},{"t":"VM","d":2,"q":"Mengapa algoritme optimal (OPT) tidak bisa dipakai di OS sungguhan?","o":["Butuh mengetahui referensi page di masa depan","Terlalu banyak memakan memori","Hanya bekerja pada FIFO","Butuh hardware khusus berupa reference bit"],"e":"OPT mengganti page yang paling lama tidak akan dipakai. OS tak bisa melihat masa depan, jadi OPT dipakai sebagai patokan (benchmark)."},{"t":"VM","d":2,"q":"Pada second-chance (clock), apa yang terjadi bila jarum menemukan page dengan reference bit = 1?","o":["Bit di-set 0, page dibiarkan, jarum maju","Page langsung dibuang","Bit dibiarkan 1 dan jarum berhenti","Page dipindah ke TLB"],"e":"Page dengan bit 1 mendapat 'kesempatan kedua': bitnya dinolkan dan jarum maju. Jarum berhenti di page pertama yang bitnya 0."},{"t":"VM","d":2,"q":"Apa ciri vfork() dibanding fork()?","o":["Parent ditangguhkan dan child memakai address space parent secara langsung","Child mendapat salinan penuh semua page","Child selalu berjalan di kernel mode","vfork() tidak membuat proses baru"],"e":"vfork() tidak memakai COW. Ia dirancang untuk child yang segera memanggil exec(). Sangat efisien, tapi child tidak boleh mengubah data parent."},{"t":"VM","d":2,"q":"Equal allocation: 100 frame dibagi untuk 5 proses. Tiap proses mendapat…","o":["20 frame","5 frame","100 frame","25 frame"],"e":"100 ÷ 5 = 20 frame per proses, tanpa memandang ukuran proses."},{"t":"VM","d":2,"q":"Pada global replacement…","o":["Sebuah proses boleh mengambil frame milik proses lain","Proses hanya boleh mengganti frame miliknya sendiri","Hanya kernel yang boleh mengganti page","Semua frame dikunci"],"e":"Global: korban dipilih dari seluruh frame. Local: hanya dari frame yang dialokasikan untuk proses itu."},{"t":"VM","d":2,"q":"Mengapa frame diisi nol (zero-fill-on-demand) sebelum diberikan ke proses?","o":["Frame bisa masih berisi data proses lain; nol mencegah kebocoran data","Agar akses memori lebih cepat","Agar dirty bit otomatis 0","Agar TLB tidak perlu di-flush"],"e":"Mengisi nol mencegah proses membaca sisa data milik proses lain yang sebelumnya memakai frame itu."},{"t":"VM","d":2,"q":"TLB memiliki 64 entri dan page size 4 KB. Berapa TLB reach-nya?","o":["256 KB","64 KB","4 MB","16 KB"],"e":"TLB reach = jumlah entri × page size = 64 × 4 KB = 256 KB."},{"t":"VM","d":2,"q":"Dalam working-set model, jika D = Σ WSSᵢ > m (total frame), kebijakan yang dianjurkan adalah…","o":["Suspend salah satu proses","Tambah proses baru","Perbesar Δ","Matikan TLB"],"e":"D > m berarti permintaan frame melebihi yang tersedia → thrashing. Kurangi derajat multiprogramming dengan men-suspend proses."},{"t":"VM","d":2,"q":"Pada skema page-fault frequency (PFF), jika page-fault rate sebuah proses terlalu TINGGI, maka…","o":["Proses diberi frame tambahan","Proses kehilangan satu frame","Proses langsung dihentikan","Tidak ada perubahan"],"e":"Rate terlalu tinggi → beri frame. Rate terlalu rendah → ambil satu frame darinya."},{"t":"MM","d":3,"q":"Ruang alamat logis 2³², page 1 KB, entri page table 4 byte. Berapa ukuran page table datar per proses?","o":["16 MB","4 MB","4 KB","1 GB"],"e":"Jumlah entri = 2³² ÷ 2¹⁰ = 2²². Dikali 4 B = 2²⁴ B = 16 MB, hanya untuk page table satu proses."},{"t":"MM","d":3,"q":"Hierarchical paging dua level pada mesin 32-bit dengan page 1 KB. Pembagian bit p1 / p2 / d adalah…","o":["12 / 10 / 10","10 / 10 / 12","16 / 6 / 10","11 / 11 / 10"],"e":"Offset 1 KB = 2¹⁰ → 10 bit. Sisa 22 bit page number dibagi: p1 = 12 bit untuk outer page table, p2 = 10 bit untuk halaman page table. Disebut juga forward-mapped page table."},{"t":"MM","d":3,"q":"Paging x86-64 dengan page 4 KB memakai…","o":["Alamat 48-bit, 4 level × 9 bit, offset 12 bit","Alamat 64-bit penuh, 2 level","Alamat 32-bit, 2 level × 10 bit","Alamat 48-bit, 3 level × 12 bit"],"e":"PML4 → PDPT → PD → PT, masing-masing 9 bit (512 entri), offset 12 bit. Jangkauan 2⁴⁸ = 256 TB."},{"t":"MM","d":3,"q":"Sistem dengan RAM 4 GB dan page 4 KB memakai inverted page table. Berapa jumlah entrinya?","o":["1.048.576","4.096","2⁴² entri","65.536"],"e":"Entri = RAM ÷ page size = 2³² ÷ 2¹² = 2²⁰ = 1.048.576. Ukuran tidak bergantung pada ruang alamat virtual 64-bit."},{"t":"MM","d":3,"q":"Akses memori 10 ns, TLB hit ratio 80%, waktu lookup TLB diabaikan. Effective access time-nya?","o":["12 ns","10 ns","20 ns","18 ns"],"e":"EAT = 0,8 × 10 + 0,2 × 20 = 8 + 4 = 12 ns. Hit butuh 1 akses memori, miss butuh 2."},{"t":"MM","d":3,"q":"Dengan TLB hit ratio 99% dan akses memori 10 ns, EAT-nya menjadi…","o":["10,1 ns","11 ns","10,01 ns","19,9 ns"],"e":"EAT = 0,99 × 10 + 0,01 × 20 = 9,9 + 0,2 = 10,1 ns. Hit ratio tinggi menyembunyikan akses kedua."},{"t":"MM","d":3,"q":"Ukuran page optimal p = √(2se), dengan s = 1 MB (ukuran proses) dan e = 8 B (per entri). Hasilnya…","o":["4 KB","1 KB","8 KB","64 KB"],"e":"2 × 2²⁰ × 2³ = 2²⁴, akarnya 2¹² = 4.096 B = 4 KB. Pemborosan = se/p (tabel) + p/2 (page terakhir)."},{"t":"MM","d":3,"q":"Compaction memori 16 GB pada mesin yang menyalin 8 byte per 8 ns (≈1 GB/s) memakan waktu sekitar…","o":["16 detik","1,6 detik","160 ms","2 menit"],"e":"T = M ÷ B = 16 GB ÷ 1 GB/s ≈ 16 detik. Proses dihentikan selama dipindah, karena itu compaction jarang dilakukan."},{"t":"MM","d":3,"q":"Paging 2 level 32-bit (page 4 KB). Proses memakai 12 MB (4 MB text, 4 MB data, 4 MB stack). Berapa page table yang benar-benar perlu ada?","o":["4 (1 top-level + 3 second-level)","1.024","3","1.048.576"],"e":"Hanya tabel yang dipakai yang dibuat: top-level ditambah tabel untuk text, data, dan stack. Entri top-level lain ditandai not present."},{"t":"MM","d":3,"q":"Bitmap pelacak memori dengan unit alokasi 4 byte memakan berapa bagian dari memori?","o":["1/32","1/8","1/4","1/64"],"e":"Satu bit per 4 byte = 1 bit per 32 bit, jadi bitmap memakan 1/32 memori."},{"t":"MM","d":3,"q":"Menurut Tanenbaum, mengapa best-fit justru membuang lebih banyak memori daripada first-fit?","o":["Best-fit memenuhi memori dengan hole-hole kecil yang tak berguna","Best-fit selalu memilih hole terbesar","Best-fit tidak menggabungkan hole","Best-fit butuh compaction setiap saat"],"e":"Best-fit menyisakan potongan paling kecil yang sering terlalu kecil untuk dipakai. First-fit menyisakan hole yang rata-rata lebih besar."},{"t":"MM","d":3,"q":"Pada TLB miss, 'hard miss' berarti…","o":["Page yang dirujuk tidak ada di memori (harus diambil dari disk)","Page ada di memori, hanya TLB perlu diperbarui","TLB rusak secara fisik","Page table berada di register"],"e":"Soft miss: page ada di memori, cukup isi TLB (10–20 instruksi). Hard miss: page di disk, sekitar sejuta kali lebih lambat."},{"t":"VM","d":3,"q":"Akses memori 200 ns, page-fault service 8 ms. Agar slowdown < 10%, page-fault rate p harus…","o":["< 0,0000025 (1 per 400.000 akses)","< 0,001","< 0,1","< 0,00025"],"e":"220 > 200 + 7.999.800p → 20 > 7.999.800p → p < 0,0000025."},{"t":"VM","d":3,"q":"FIFO dengan 4 frame pada 1 2 3 4 1 2 5 1 2 3 4 5 menghasilkan berapa page fault?","o":["10","9","8","6"],"e":"Dengan 4 frame FIFO menghasilkan 10 fault, lebih banyak dari 3 frame (9 fault). Ini Belady's anomaly."},{"t":"VM","d":3,"q":"LRU dengan 4 frame pada 1 2 3 4 1 2 5 1 2 3 4 5 menghasilkan berapa page fault?","o":["8","10","6","9"],"e":"LRU 4 frame = 8 fault. Lebih baik dari FIFO (10) tapi lebih buruk dari OPT (6)."},{"t":"VM","d":3,"q":"OPT dengan 4 frame pada 1 2 3 4 1 2 5 1 2 3 4 5 menghasilkan berapa page fault?","o":["6","8","4","7"],"e":"OPT 4 frame = 6 fault: 4 fault awal, lalu 5 menggantikan 4 (dipakai paling lambat di masa depan), lalu 4 masuk lagi menggantikan salah satu dari 1/2/3."},{"t":"VM","d":3,"q":"Latihan 10.9: reference string 7,2,3,1,2,5,3,4,6,7,7,1,0,5,4,6,2,3,0,1 dengan 3 frame. Page fault LRU?","o":["18","17","13","15"],"e":"Simulasi LRU 3 frame menghasilkan 18 fault (FIFO 17, OPT 13). String ini lokalitasnya buruk sehingga LRU tidak unggul."},{"t":"VM","d":3,"q":"Latihan 10.9 (string yang sama, 3 frame). Page fault untuk OPT?","o":["13","11","18","17"],"e":"OPT 3 frame = 13 fault, batas bawah untuk algoritme apa pun dengan 3 frame pada string ini."},{"t":"VM","d":3,"q":"Proportional allocation: m = 64 frame, s₁ = 10, s₂ = 127. Berapa frame untuk proses 2?","o":["≈ 59","≈ 5","32","≈ 64"],"e":"a₂ = 127/137 × 64 ≈ 59,3 ≈ 59. Proses 1 mendapat 10/137 × 64 ≈ 5."},{"t":"VM","d":3,"q":"int data[128][128]; satu baris = satu page, frame < 128. Loop j luar, i dalam (data[i][j] = 0) menghasilkan berapa page fault?","o":["16.384","128","256","1"],"e":"Akses kolom demi kolom melompat ke page berbeda di setiap iterasi: 128 × 128 = 16.384 fault. Urutan baris demi baris hanya 128 fault."},{"t":"VM","d":3,"q":"Latihan 10.2: reference string panjang p berisi n page berbeda, m frame. Batas bawah dan batas atas jumlah page fault adalah…","o":["n dan p","m dan n","0 dan p","n dan m × p"],"e":"Setiap page berbeda pasti fault minimal sekali (≥ n). Paling buruk setiap referensi fault (≤ p)."},{"t":"VM","d":3,"q":"Latihan 10.13: multiprogramming 4, CPU 13%, disk paging 97%. Apa yang terjadi dan tindakannya?","o":["Thrashing; turunkan derajat multiprogramming","Sistem ideal; naikkan multiprogramming","CPU-bound; ganti scheduler","Disk rusak; ganti disk"],"e":"CPU rendah dengan disk paging sangat sibuk adalah tanda thrashing. Menambah proses justru memperparah."},{"t":"VM","d":3,"q":"Latihan 10.5: alamat 12-bit, page 256 B, page 9 → frame 0. Alamat virtual 0x9EF menjadi alamat fisik…","o":["0x0EF","0x9EF","0xEF0","0x90E"],"e":"Page 256 B = 8 bit offset. 0x9EF → page 0x9, offset 0xEF. Frame 0 → 0x0EF."},{"t":"VM","d":3,"q":"Latihan 10.5 (tabel yang sama): page 1 → frame 2. Alamat virtual 0x111 menjadi…","o":["0x211","0x111","0x112","0x121"],"e":"Page 0x1, offset 0x11. Ganti page dengan frame 2: 0x211."},{"t":"VM","d":3,"q":"Implementasi LRU dengan stack (doubly linked list): saat page direferensikan dan dipindah ke atas, berapa pointer yang diubah?","o":["6","2","4","1"],"e":"Melepas node dari tengah dan memasangnya di kepala menyentuh 6 field prev/next. Keuntungannya: korban selalu di dasar, tanpa pencarian."},{"t":"VM","d":3,"q":"Instruksi SS MOVE IBM 370 (6 byte) membutuhkan minimal berapa frame?","o":["6","2","3","4"],"e":"Instruksi bisa melintasi 2 page, sumber (from) 2 page, tujuan (to) 2 page: total 6."},{"t":"VM","d":3,"q":"Working set diaproksimasi dengan timer tiap 5.000 unit dan 2 bit per page (Δ = 10.000). Mengapa tidak sepenuhnya akurat?","o":["Bit hanya menyatakan page dipakai dalam interval, bukan kapan tepatnya","Timer tidak bisa men-trigger interrupt","Reference bit tidak pernah di-reset","Δ terlalu besar"],"e":"Kita tahu page dipakai suatu saat dalam 5.000 unit, tapi tidak tahu kapan. Perbaikan: 10 bit dan interrupt tiap 1.000 unit."},{"t":"VM","d":3,"q":"Prepaging s page dengan fraksi α yang benar-benar dipakai. Prepaging merugi jika…","o":["α mendekati 0","α mendekati 1","s sangat kecil","Page size besar"],"e":"Hemat s × α fault, buang s × (1 − α) page. Jika α ≈ 0, hampir semua I/O dan memori prepaging terbuang."}];/* ===== soal tambahan (dibuat dari deck; o[0] = jawaban benar) ===== */
+const EXTRA={
+FS:[
+{q:'Mana yang BUKAN isi open-file table menurut rangkuman?',o:['Isi lengkap file','File pointer','Open count','Hak akses mode buka'],e:'Open-file table menyimpan file pointer, open count, lokasi di disk, dan hak akses. Isi file tetap di disk.'},
+{q:'File pointer pada open-file table bersifat…',o:['Per proses','Satu untuk seluruh sistem','Per direktori','Per user'],e:'Posisi read/write terakhir dicatat per proses yang membuka file; open count dihitung untuk seluruh sistem.'},
+{q:'Pada advisory locking, apa yang terjadi jika sebuah program tidak mengecek kunci?',o:['OS tidak menghentikannya secara paksa','OS selalu menolak aksesnya','File otomatis terhapus','Proses di-suspend'],e:'Advisory: OS hanya memasang kunci, aplikasi yang wajib mengecek. Mandatory yang ditegakkan OS.'},
+{q:'Akses file yang cocok untuk sistem basis data (loncat ke blok n) adalah…',o:['Direct (relative)','Sequential','Single-level','Stateless'],e:'Direct access membaca/menulis langsung blok nomor n. Sequential dipakai editor dan compiler.'},
+{q:'Masalah baru pada direktori acyclic graph adalah…',o:['Aliasing dan dangling pointer','Nama file harus unik untuk semua file','Tidak ada working directory','Tidak bisa berbagi file'],e:'Acyclic graph memungkinkan sharing lewat link, tetapi satu file punya banyak nama (aliasing) dan link bisa menunjuk file yang sudah terhapus (dangling pointer). Solusi: back-pointer atau reference count.'},
+{q:'chmod 761 menghasilkan izin…',o:['rwxrw---x','rwxr-xr--','rw-rwx--x','rwx--xrw-'],e:'7=rwx (owner), 6=rw- (group), 1=--x (public).'},
+{q:'Mengapa NFS dirancang stateless?',o:['Setiap request membawa info lengkap sehingga pemulihan setelah crash mudah','Supaya lebih aman dari serangan','Supaya server menyimpan status klien','Supaya file tidak bisa dikunci'],e:'Server stateful efisien tetapi status hilang saat crash. Stateless: pemulihan mudah, tetapi kurang aman.'},
+{q:'Saat sebuah volume di-mount pada /users, isi asli direktori /users…',o:['Tersembunyi sampai volume di-unmount','Terhapus permanen','Digabung dengan isi volume','Pindah ke root'],e:'Mount point biasanya direktori kosong; isi aslinya muncul kembali setelah unmount.'}
+],
+PR:[
+{q:'Pemisahan mechanism dan policy bertujuan…',o:['Kebijakan bisa diubah tanpa membongkar seluruh sistem','Mempercepat CPU','Menghilangkan kebutuhan domain','Mencegah semua bug'],e:'Mechanism = bagaimana akses ditegakkan, policy = siapa yang boleh. Dipisah agar fleksibel.'},
+{q:'Pada UNIX, perpindahan domain terjadi lewat…',o:['setuid atau setgid','chmod 777','mount','fork saja'],e:'Domain UNIX berkaitan dengan user-ID; file dengan bit setuid membuat proses berjalan dengan euid pemilik file.'},
+{q:'Pada ring Multics, ring bernomor kecil…',o:['Punya hak lebih besar dan merupakan superset ring di luarnya','Punya hak lebih kecil','Tidak punya hak apa pun','Sama dengan user mode'],e:'Ring 0 paling berkuasa (mirip kernel mode). Jika j < i maka Dᵢ ⊆ Dⱼ.'},
+{q:'Hak “control” pada access matrix berlaku pada…',o:['Baris domain: mencabut hak di baris domain lain','Kolom objek: menyalin hak','Printer saja','Hanya root'],e:'Copy dan owner mengubah kolom (siapa boleh memakai suatu objek); control mengubah baris (apa yang boleh dilakukan domain lain).'},
+{q:'Capability list menyimpan hak…',o:['Per baris, dipegang oleh domain atau proses','Per kolom, menempel pada objek','Hanya per file','Hanya untuk root'],e:'ACL = kolom (bersama objek). Capability list = baris (dipegang domain).'},
+{q:'Mengapa mencabut hak lebih mudah pada ACL?',o:['Cukup menghapus entri pada objek','Karena capability tidak bisa dicabut','Karena ACL disimpan di user space','Karena ACL terenkripsi'],e:'Hak tersimpan di satu tempat (objek). Pada capability hak tersebar di banyak domain.'},
+{q:'Empat pendekatan mencabut capability adalah…',o:['Reacquisition, back-pointers, indirection, keys','Copy, owner, control, switch','Read, write, execute, print','Mount, bind, link, lock'],e:'Reacquisition (mudah, berlaku di putaran berikutnya), back-pointers (selektif, mahal), indirection (cepat, semua pemegang sekaligus), keys (semua kunci lama gagal sekaligus).'}
+],
+SC:[
+{q:'Sniffing password di Wi-Fi terbuka melanggar…',o:['Confidentiality','Integrity','Availability','Non-repudiation'],e:'Data dibaca pihak tak berwenang tanpa diubah.'},
+{q:'Evil twin (wifi publik bernama mirip) termasuk metode…',o:['Man-in-the-middle','Replay attack','Privilege escalation','Session hijacking'],e:'Penyerang menyadap di tengah aliran data. Beda dengan masquerade: fokusnya di menyadap.'},
+{q:'Penyebab utama buffer overflow pada program C adalah…',o:['Tidak ada pengecekan batas saat menyalin ke array','Terlalu banyak thread','RAM kurang','Kompilator lama'],e:'strcpy menyalin sampai \\0. Perbaikan: strncpy atau cek strlen dulu.'},
+{q:'NX bit (non-executable) membantu menahan serangan code injection karena…',o:['CPU menolak mengeksekusi kode dari page bertanda non-executable','Mengenkripsi stack','Menghapus return address','Menutup port'],e:'Tetapi masih ada eksploit seperti return-oriented programming yang memakai kode yang sudah ada di memori.'},
+{q:'Mengapa hash SHA-256 saja tidak cukup sebagai autentikator?',o:['Penyerang bisa mengubah pesan lalu menghitung ulang hash-nya','SHA-256 mudah ditabrakkan','Hash tidak bisa dihitung ulang','Hash harus rahasia'],e:'H(m) harus diautentikasi, misalnya dengan MAC atau tanda tangan digital.'},
+{q:'Pada tanda tangan RSA, penandatanganan memakai…',o:['Private key penanda tangan','Public key penerima','Kunci simetris bersama','Password pengguna'],e:'S = H(m)^kd mod N dengan kunci privat; verifikasi memakai kunci publik.'},
+{q:'Fungsi salt pada penyimpanan password adalah…',o:['Membuat password sama menghasilkan hash berbeda','Mempercepat login','Mengenkripsi password agar bisa didekripsi','Mengganti hash dengan MAC'],e:'Salt menggagalkan tabel hash precomputed (rainbow table).'},
+{q:'Siapa yang membuat public key sebuah situs dipercaya browser?',o:['Certificate Authority yang menandatangani sertifikatnya','Router lokal','Pengguna lain','Firewall'],e:'Sertifikat = public key yang ditandatangani pihak tepercaya; kunci root CA datang bersama browser.'}
+],
+VMM:[
+{q:'VirtualBox di laptop adalah hypervisor…',o:['Tipe 2','Tipe 0','Tipe 1','Bukan hypervisor'],e:'Berjalan sebagai aplikasi di atas host OS.'},
+{q:'KVM dan Hyper-V termasuk…',o:['Tipe 1 (OS umum yang juga menyediakan fungsi VMM)','Tipe 0','Tipe 2','Container'],e:'Tipe 1 berjalan di bare metal; ESXi dan XenServer adalah tipe 1 khusus, KVM/Hyper-V tipe 1 pada OS umum.'},
+{q:'Mengapa popf pada x86 lama menyulitkan trap-and-emulate?',o:['Di user mode instruksi itu tidak men-trap, hanya sebagian flag yang diganti','Terlalu lambat','Tidak ada di x86','Selalu men-trap ke OS host'],e:'Instruksi khusus ini gagal diam-diam. Solusi: binary translation, lalu dukungan hardware VT-x/AMD-V.'},
+{q:'Fungsi nested page table adalah…',o:['Memetakan alamat guest-physical ke host-physical','Menyimpan hash page','Mempercepat disk','Mengenkripsi memori guest'],e:'Guest mengira ia mengatur page table-nya; VMM menjaga tabel tambahan per guest.'},
+{q:'Perbedaan mendasar container dan VM adalah…',o:['Container berbagi satu kernel host','Container punya kernel sendiri','VM tidak punya guest OS','Container butuh hypervisor tipe 1'],e:'VM kuat tetapi lambat; container ringan. Isolasi container lewat namespaces (apa yang dilihat) dan cgroups (apa yang dipakai).'},
+{q:'Pada ballooning, siapa yang memilih page yang dibuang?',o:['Guest OS sendiri','VMM','Host CPU','Disk controller'],e:'Driver balon meminta memori dari guest OS, sehingga guest yang paling tahu page mana yang kurang berguna.'},
+{q:'De-duplication memori bekerja mirip dengan…',o:['Copy-on-write','FIFO','Compaction','Swapping penuh'],e:'Page identik antar-VM dibagi; jika ada yang menulis, dibuat salinan pribadi.'},
+{q:'Emulasi berbeda dengan virtualisasi karena…',o:['CPU guest dan host boleh berbeda, tetapi lebih lambat','Selalu lebih cepat','Tidak butuh program','Hanya untuk container'],e:'Setiap instruksi guest diterjemahkan ke instruksi host; sekitar satu orde besaran lebih lambat.'}
+]};
+
+/* ===== soal esai Kuis IF2230 Security & Protection ===== */
+const ESSAY={
+1:{pts:15,title:'Soal 1 · Tiga insiden',text:'Untuk setiap insiden: sebutkan properti keamanan yang dilanggar, jelaskan alasannya, dan sebutkan satu mekanisme yang dapat mencegah atau mengurangi dampaknya.<ol><li>Penyerang menyadap Wi-Fi terbuka di kampus dan memperoleh password mahasiswa.</li><li>Seorang mahasiswa mengubah nilainya sendiri di sistem akademik tanpa izin.</li><li>Ransomware mengenkripsi seluruh file server sehingga dosen tidak dapat membuka data nilai.</li></ol>',
+ ans:`<ol><li><b>Confidentiality.</b> Password terbaca pihak yang tidak berwenang, datanya tidak berubah dan masih ada. Mekanisme: enkripsi lalu lintas (HTTPS/TLS, WPA2/3, VPN); untuk mengurangi dampak, autentikasi multi-faktor.</li><li><b>Integrity.</b> Data nilai berubah oleh pihak tanpa otorisasi, sehingga tidak lagi dapat dipercaya. Mekanisme: kontrol akses (hak tulis hanya dosen), audit log, dan hash/MAC/digital signature untuk mendeteksi perubahan.</li><li><b>Availability.</b> Data tetap ada tetapi tidak bisa diakses oleh pengguna sah. Mekanisme: backup terpisah/offline yang diuji, redundansi, antivirus dan patch, serta least privilege agar penyebarannya terbatas.</li></ol>`},
+2:{pts:20,title:'Soal 2 · Program C dengan strcpy',text:'Perhatikan program C berikut.<pre>#include &lt;stdio.h&gt;\n#include &lt;string.h&gt;\n#define BUFFER_SIZE 256\n\nint main(int argc, char *argv[])\n{\n    char buffer[BUFFER_SIZE];\n    if (argc &lt; 2)\n        return -1;\n    strcpy(buffer, argv[1]);\n    return 0;\n}</pre><ol><li>Jelaskan apa yang terjadi di memori ketika program dijalankan dengan argv[1] sepanjang 400 karakter.</li><li>Jelaskan bagaimana penyerang dapat memanfaatkan kondisi tersebut untuk menjalankan kode miliknya sendiri.</li></ol>',
+ ans:`<ol><li><span class="mono">buffer</span> hanya 256 byte di stack, tetapi <span class="mono">strcpy</span> menyalin sampai menemukan <span class="mono">\\0</span> tanpa cek batas. Sekitar 144 byte berlebih menimpa memori di atas buffer: variabel lain, saved frame pointer, dan <b>return address</b> fungsi. Akibatnya program crash (segmentation fault) saat <span class="mono">main</span> return ke alamat yang sudah rusak, atau alurnya dibelokkan (buffer overflow).</li><li>Penyerang menyusun input: <b>NOP sled + shellcode + padding + alamat di dalam buffer</b> yang menimpa return address. Saat fungsi return, eksekusi melompat ke sled lalu meluncur ke shellcode, yang berjalan dengan hak akses pemilik proses (mis. membuka shell). Pertahanan: <span class="mono">strncpy</span> atau cek <span class="mono">strlen</span>, stack non-executable (NX bit), bahasa yang memeriksa batas array, dan code review.</li></ol>`},
+3:{pts:20,title:'Soal 3 · Update OS lewat mirror publik',text:'Vendor OS mendistribusikan file update melalui server mirror publik yang <i>untrusted</i>. Isi update tidak rahasia, tetapi setiap PC harus yakin bahwa update benar-benar dibuat oleh vendor dan belum diubah.<ol><li>Apakah menaruh nilai hash SHA-256 dari update di mirror yang sama cukup? Bagaimana mekanismenya?</li><li>Apakah digital signature menyelesaikan masalah ini? Bagaimana langkah penandatanganan dan verifikasinya?</li></ol>',
+ ans:`<ol><li><b>Tidak cukup.</b> Mekanismenya: PC mengunduh update, menghitung SHA-256-nya, dan membandingkan dengan nilai yang dipublikasikan; sama berarti isi tidak berubah. Tetapi hash dan file ada di server yang sama dan SHA-256 adalah algoritma publik tanpa kunci rahasia. Penyerang yang menguasai mirror cukup mengganti file <i>dan</i> menghitung ulang hash-nya, dan PC tidak bisa membedakan. Hash hanya mendeteksi korupsi tidak sengaja, kecuali nilai hash didapat lewat jalur lain yang tepercaya.</li><li><b>Ya</b> (integritas dan keaslian; kerahasiaan memang tidak dibutuhkan). <u>Penandatanganan oleh vendor:</u> hitung h = SHA-256(update), lalu tandatangani dengan kunci privat: s = h<sup>kd</sup> mod N; publikasikan update + s. <u>Verifikasi di PC:</u> hitung h′ = SHA-256(file yang diunduh), hitung h″ = s<sup>ke</sup> mod N dengan kunci publik vendor, terima hanya bila h′ = h″. Penyerang tidak bisa membuat s yang valid tanpa kunci privat, dan mengubah file membuat h′ berbeda. Syarat: kunci publik vendor harus tepercaya (tertanam di OS atau lewat sertifikat CA), kalau tidak, penyerang bisa menukar kunci publik juga.</li></ol>`},
+4:{pts:20,title:'Soal 4 · passwd dan setuid',text:'Pada sistem UNIX, <span class="mono">/usr/bin/passwd</span> dimiliki root dan bit setuid-nya aktif. File <span class="mono">/etc/shadow</span> hanya dapat ditulis oleh root. Pengguna alice menjalankan passwd untuk mengganti password-nya.<ol><li>Berapa nilai uid dan euid proses passwd tersebut, dan nilai mana yang dipakai sistem untuk memeriksa hak akses?</li><li>Dari sudut pandang principle of least privilege, mengapa cara ini lebih baik daripada memberi alice password root? Sebutkan juga satu risikonya.</li></ol>',
+ ans:`<ol><li><b>uid = alice</b> (real UID, siapa yang menjalankan) dan <b>euid = root</b> (0, pemilik file karena setuid aktif). Yang dipakai untuk pemeriksaan hak akses adalah <b>euid</b>, sehingga proses boleh menulis <span class="mono">/etc/shadow</span>.</li><li>Alice hanya memegang hak root sementara, selama program passwd berjalan, dan hanya untuk satu fungsi sempit (mengubah password-nya sendiri). Jika alice diberi password root, ia berkuasa atas seluruh sistem tanpa batas waktu dan bisa menyalahgunakannya, serta kebocoran password itu menyerahkan seluruh mesin. <u>Risiko:</u> program setuid-root yang punya bug (misalnya buffer overflow) bisa dieksploitasi untuk privilege escalation menjadi root. Karena itu program setuid harus kecil dan diaudit.</li></ol>`},
+5:{pts:15,title:'Soal 5 · Access matrix',text:'Baris adalah domain, kolom adalah objek, tanda – berarti tidak ada hak. Sebuah proses berjalan di D1 dan perlu menulis ke F3. Apakah hal itu dapat dilakukan? Tunjukkan urutan langkahnya dan sel matriks yang dipakai pada setiap langkah.<div class="scroll"><table class="t"><tr><th>Domain</th><th>F1</th><th>F2</th><th>F3</th><th>printer</th><th>D1</th><th>D2</th><th>D3</th><th>D4</th></tr><tr><td>D1</td><td>read</td><td>–</td><td>read</td><td>–</td><td>–</td><td>switch</td><td>–</td><td>–</td></tr><tr><td>D2</td><td>–</td><td>–</td><td>–</td><td>print</td><td>–</td><td>–</td><td>switch</td><td>switch</td></tr><tr><td>D3</td><td>–</td><td>read</td><td>execute</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>D4</td><td>read, write</td><td>–</td><td>read, write</td><td>–</td><td>switch</td><td>–</td><td>–</td><td>–</td></tr></table></div>',
+ ans:`<p><b>Bisa, lewat perpindahan domain.</b></p><ol><li>Langsung dari D1 tidak bisa: sel (D1, F3) hanya <span class="mono">read</span>.</li><li>Sel (D1, D2) = <span class="mono">switch</span> → proses pindah ke <b>D2</b>.</li><li>Sel (D2, D4) = <span class="mono">switch</span> → proses pindah ke <b>D4</b>. (D2 → D3 tidak berguna: sel (D3, F3) hanya <span class="mono">execute</span>.)</li><li>Di D4, sel (D4, F3) = <span class="mono">read, write</span> → <b>write F3 diizinkan</b>.</li></ol><p>Urutan: D1 –switch→ D2 –switch→ D4, lalu write F3.</p>`},
+6:{pts:10,title:'Soal 6 · Pencabutan hak',text:'Hak read milik bob atas <span class="mono">grades.txt</span> harus dicabut, dan pencabutan harus berlaku saat itu juga. Dalam konteks pencabutan hak ini, pendekatan mana yang lebih mudah dilakukan menggunakan ACL atau capability list? Jelaskan mengapa.',
+ ans:`<p><b>ACL lebih mudah.</b> ACL disimpan bersama objek (kolom matriks), jadi cukup menghapus entri “bob: read” pada ACL <span class="mono">grades.txt</span>. Setiap akses berikutnya diperiksa terhadap ACL itu, sehingga pencabutan berlaku seketika.</p><p>Pada capability list, hak dipegang di baris domain/proses dan bisa tersebar di banyak tempat (salinan, proses yang sedang berjalan). Capability harus dicari dulu sebelum dicabut, dan bisa terlambat. Jika terpaksa memakai capability: reacquisition (berlaku di putaran berikutnya, tidak seketika), back-pointers (selektif tetapi mahal), indirection (seketika untuk semua pemegang) atau keys (ganti master key, semua kunci lama gagal).</p>`}
+};
+/* ===== helper ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const N=n=>Number(n).toLocaleString('id-ID',{maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const CC=['c1','c2','c3','c4','c5'];
+function W(id,html,init){const el=document.getElementById(id); if(!el) return null; el.innerHTML=html; if(init) init(el); return el;}
+function seg(root,cb){const bs=$$('button[data-v]',root);const set=v=>bs.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===String(v))));
+  bs.forEach(b=>b.addEventListener('click',()=>{set(b.dataset.v);cb(b.dataset.v);}));return set;}
+const segs=(items)=>'<span class="segs">'+items.map(([v,l])=>`<button class="b" data-v="${v}" aria-pressed="false">${l}</button>`).join('')+'</span>';
+const verdict=(ok,t)=>`<span class="verdict ${ok===true?'ok':ok===false?'bad':'warn'}">${t}</span>`;
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
+
+/* ===== kuis pilihan ganda ===== */
+function quiz(id,items,levels){
+  const root=document.getElementById(id); if(!root) return;
+  let lvl='all', answered={}, correct={};
+  items=items.map((it,i)=>{const r=rng(hashStr(it.q)+i);const idx=it.o.map((_,k)=>k);
+    for(let k=idx.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[idx[k],idx[j]]=[idx[j],idx[k]];}
+    return {...it,i,order:idx};});
+  function draw(){
+    const list=items.filter(it=>lvl==='all'||String(it.d)===lvl);
+    const done=list.filter(it=>answered[it.i]!==undefined).length, ok=list.filter(it=>correct[it.i]).length;
+    root.innerHTML=`<div class="qhead">${levels?'<span class="segs">'+[['all','Semua'],['1','Mudah'],['2','Sedang'],['3','Sulit']].map(([v,l])=>`<button class="b" data-lv="${v}" aria-pressed="${lvl===v}">${l}</button>`).join('')+'</span>':'<span></span>'}<span class="score">Benar ${ok} / dijawab ${done} / total ${list.length}</span></div>`+
+    list.map((it,n)=>`<div class="q"><p class="qt">${n+1}. ${esc(it.q)}</p><div class="opts">${it.order.map(k=>{
+      const a=answered[it.i];let cl='';if(a!==undefined){if(k===0)cl=' ok';else if(a===k)cl=' bad';}
+      return `<button class="opt${cl}" data-q="${it.i}" data-k="${k}" ${a!==undefined?'disabled':''}>${esc(it.o[k])}</button>`;}).join('')}</div>${answered[it.i]!==undefined?`<p class="exp">${esc(it.e)}</p>`:''}</div>`).join('');
+    $$('[data-lv]',root).forEach(b=>b.onclick=()=>{lvl=b.dataset.lv;draw();});
+    $$('.opt',root).forEach(b=>b.onclick=()=>{const q=+b.dataset.q,k=+b.dataset.k;answered[q]=k;correct[q]=(k===0);draw();});
+  }
+  draw();
+}
+function essay(id,key){
+  const el=document.getElementById(id),e=ESSAY[key]; if(!el||!e) return;
+  el.innerHTML=`<div class="essay"><div class="pts">${e.src||"KUIS IF2230"}${e.pts?" · "+e.pts+" poin":""}</div><h3 style="margin-top:4px">${e.title}</h3><div>${e.text}</div>
+  <label style="display:block;margin-top:10px;font-size:13px;color:var(--ink2)" for="ta-${key}">Tulis jawabanmu dulu (tidak disimpan)</label><textarea id="ta-${key}" placeholder="2–4 kalimat per butir"></textarea>
+  <button class="b pri" style="margin-top:8px" id="rv-${key}">Lihat jawaban model</button><div class="ans" id="an-${key}" hidden>${e.ans}</div></div>`;
+  $('#rv-'+key).onclick=()=>{const a=$('#an-'+key);a.hidden=!a.hidden;$('#rv-'+key).textContent=a.hidden?'Lihat jawaban model':'Sembunyikan jawaban';};
+}
+
+/* ===== 1.1 base & limit ===== */
+W('w-baselimit',`<div class="ctl"><label>base<input id="bl-b" type="number" value="300040"></label><label>limit<input id="bl-l" type="number" value="120900"></label><label>alamat yang diakses proses<input id="bl-a" type="number" value="350000"></label>
+<span class="segs"><button class="b" data-a="350000">di dalam</button><button class="b" data-a="420940">tepat di base+limit</button><button class="b" data-a="256500">menyentuh proses lain</button><button class="b" data-a="100">menyentuh OS</button></span></div><div class="out" id="bl-out"></div>`,el=>{
+  const parts=[['OS',0,256000,'c4'],['proses A',256000,300040,'c3'],['proses ini',300040,420940,'c1'],['proses C',420940,880000,'c3'],['bebas',880000,1024000,'']];
+  function upd(){const b=+$('#bl-b').value,l=+$('#bl-l').value,a=+$('#bl-a').value,max=1024000;
+    const c1=a>=b,c2=a<b+l,ok=c1&&c2;
+    $('#bl-out').innerHTML=`<div class="bar" role="img" aria-label="Peta memori 0 sampai 1.024.000">${parts.map(p=>`<div class="${p[3]}" style="width:${(p[2]-p[1])/max*100}%">${p[0]}</div>`).join('')}</div>
+    <div style="position:relative;height:30px"><div style="position:absolute;left:${Math.min(100,Math.max(0,a/max*100))}%;top:0;transform:translateX(-50%);text-align:center;font:12px var(--mono)"><div style="width:2px;height:12px;background:var(--ink);margin:0 auto"></div>${N(a)}</div></div>
+    <table class="t"><tr><th>Cek 1: alamat ≥ base</th><td class="mono">${N(a)} ≥ ${N(b)} → ${c1?'ya':'tidak'}</td></tr><tr><th>Cek 2: alamat &lt; base + limit</th><td class="mono">${N(a)} &lt; ${N(b+l)} → ${c2?'ya':'tidak'}</td></tr></table>
+    <p style="margin-top:10px">${ok?verdict(true,'Diizinkan, akses ke memori'):verdict(false,'Trap ke OS: addressing error, proses dihentikan')}</p>`;}
+  $$('input',el).forEach(i=>i.oninput=upd);$$('[data-a]',el).forEach(b=>b.onclick=()=>{$('#bl-a').value=b.dataset.a;upd();});upd();});
+
+/* ===== 1.2 binding ===== */
+W('w-bind',`<div class="ctl"><span>${segs([['c','Compile time'],['l','Load time'],['e','Execution time']])}</span><label>alamat logis<input id="bd-l" type="number" value="346"></label><label>relocation / lokasi load<input id="bd-r" type="number" value="14000"></label><label>pindahkan proses ke<input id="bd-n" type="number" value="20000"></label></div><div class="out" id="bd-out"></div>`,el=>{
+  let mode='e';
+  const set=seg(el,v=>{mode=v;upd();});set('e');
+  function upd(){const L=+$('#bd-l').value,R=+$('#bd-r').value,R2=+$('#bd-n').value,phys=L+R,phys2=L+R2;
+    const info={c:['Compiler menulis alamat final langsung di kode','CPU menghasilkan '+N(phys),'tidak ada MMU, memori melihat '+N(phys),'logis = fisik','Harus <b>compile ulang</b> agar alamatnya jadi '+N(phys2)+'.'],
+      l:['Loader menambahkan lokasi load ke semua alamat sebelum program jalan','CPU menghasilkan '+N(phys),'tidak ada MMU, memori melihat '+N(phys),'logis = fisik','Harus <b>di-load ulang</b> (relokasi lagi). Tidak bisa dipindah saat berjalan.'],
+      e:['Kode memakai alamat relatif terhadap 0','CPU menghasilkan '+N(L),'MMU menambah relocation register '+N(R)+' → memori melihat '+N(phys),'logis ≠ fisik','Cukup <b>ganti relocation register</b> menjadi '+N(R2)+'; alamat logis '+N(L)+' kini menjadi '+N(phys2)+'. Proses bisa berpindah saat berjalan.']}[mode];
+    $('#bd-out').innerHTML=`<div class="grid2"><div class="note"><b>1. Kode</b><br>${info[0]}</div><div class="note"><b>2. Di jalur CPU → memori</b><br>${info[1]}<br>${info[2]}</div><div class="note"><b>3. Hasil</b><br><span class="mono">${info[3]}</span><br>${mode==='e'?'Dipakai mayoritas OS modern, butuh hardware MMU.':'Tidak butuh hardware khusus.'}</div></div><p style="margin-top:10px"><b>Jika proses dipindahkan:</b> ${info[4]}</p>`;}
+  $$('input',el).forEach(i=>i.oninput=upd);upd();});
+
+/* ===== 1.4 fragmentasi ===== */
+W('w-frag',`<div class="ctl"><label>permintaan proses baru (KB)<input id="fg-r" type="number" value="70"></label><button class="b pri" id="fg-c">Lakukan compaction</button><button class="b" id="fg-x">Kembalikan</button></div><div class="out" id="fg-out"></div>`,el=>{
+  let compact=false;const before=[['hole',30],['P1',60],['hole',40],['P2',40],['hole',30]];
+  function upd(){const req=+$('#fg-r').value;const blocks=compact?[['P1',60],['P2',40],['hole',100]]:before;const free=blocks.filter(b=>b[0]==='hole').map(b=>b[1]);const mx=Math.max(...free),tot=free.reduce((a,b)=>a+b,0);
+    $('#fg-out').innerHTML=`<div class="bar" style="height:44px">${blocks.map(b=>`<div class="${b[0]==='hole'?'':b[0]==='P1'?'c1':'c2'}" style="width:${b[1]/200*100}%">${b[0]==='hole'?'hole '+b[1]:b[0]+' '+b[1]}</div>`).join('')}</div>
+    <p class="mono" style="margin-top:10px">total hole = ${tot} KB · hole terbesar = ${mx} KB · permintaan = ${req} KB</p>
+    <p>${req<=mx?verdict(true,'Permintaan terpenuhi'):req<=tot?verdict(false,'Fragmentasi eksternal: total cukup ('+tot+' KB) tetapi tidak ada satu hole sebesar '+req+' KB'):verdict(false,'Memang tidak cukup')}</p>
+    ${compact?'<p class="note">Compaction butuh execution-time binding (proses dipindah), proses berhenti saat disalin, dan proses dengan I/O tertunda tidak bisa dipindah. Biayanya T = M ÷ B: memindahkan 16 GB dengan 1 GB/s kira-kira 16 detik.</p>':''}`;}
+  $('#fg-c').onclick=()=>{compact=true;upd();};$('#fg-x').onclick=()=>{compact=false;upd();};$('#fg-r').oninput=upd;upd();});
+
+/* ===== 1.5 paging ===== */
+W('w-paging',`<div class="ctl"><label>alamat logis (0–15)<input id="pg-a" type="range" min="0" max="15" value="13"></label><span class="mono" id="pg-v"></span></div><div class="out" id="pg-out"></div>`,el=>{
+  const PT=[5,6,1,2],ps=4,letters='abcdefghijklmnop';
+  function upd(){const a=+$('#pg-a').value,p=a>>2,d=a&3,f=PT[p],ph=f*ps+d;
+    $('#pg-v').textContent='alamat '+a;
+    const lcell=i=>`<div class="blk ${(i>>2)===p?'c1':''} ${i===a?'on':''}" data-i="${i}" style="cursor:pointer" title="alamat ${i}">${letters[i]}<small style="margin-left:4px;opacity:.7">${i}</small></div>`;
+    const pcell=i=>`<div class="blk ${i===ph?'c2 on':(i>>2)===f?'c2':''}">${(i>>2)===PT.indexOf(i>>2)&&0?'':PT.indexOf(i>>2)>=0?letters[PT.indexOf(i>>2)*4+(i&3)]:''}<small style="margin-left:4px;opacity:.7">${i}</small></div>`;
+    $('#pg-out').innerHTML=`<div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div><h4>Memori logis (16 B, 4 page)</h4><div class="cellrow" style="grid-template-columns:repeat(4,1fr)">${Array.from({length:16},(_,i)=>lcell(i)).join('')}</div></div>
+    <div><h4>Page table</h4><table class="t"><tr><th>page</th><th>frame</th></tr>${PT.map((f2,i)=>`<tr style="${i===p?'background:var(--surface2);font-weight:600':''}"><td class="num">${i}</td><td class="num">${f2}</td></tr>`).join('')}</table></div>
+    <div><h4>Memori fisik (32 B, 8 frame)</h4><div class="cellrow" style="grid-template-columns:repeat(4,1fr)">${Array.from({length:32},(_,i)=>pcell(i)).join('')}</div></div></div>
+    <div class="formula">${a} = ${a.toString(2).padStart(4,'0')}₂ → p = ${a.toString(2).padStart(4,'0').slice(0,2)}₂ = ${p}, d = ${a.toString(2).padStart(4,'0').slice(2)}₂ = ${d}<br>page table[${p}] = frame ${f} → fisik = ${f} × ${ps} + ${d} = <b>${ph}</b></div>
+    <p class="mono" style="font-size:13px">Page size 4 = 2², jadi 2 bit atas = nomor page, 2 bit bawah = offset. MMU cukup memotong bit, tanpa pembagian.</p>`;
+    $$('#pg-out [data-i]').forEach(c=>c.onclick=()=>{$('#pg-a').value=c.dataset.i;upd();});}
+  $('#pg-a').oninput=upd;upd();});
+
+W('w-ifrag',`<div class="ctl"><label>ukuran proses (byte)<input id="if-s" type="number" value="72766"></label><label>page size<select id="if-p">${[512,1024,2048,4096,8192].map(x=>`<option ${x===2048?'selected':''}>${x}</option>`).join('')}</select></label><label>s (MB) untuk optimum<input id="if-s2" type="number" value="1"></label><label>e (byte/entri)<input id="if-e" type="number" value="8"></label></div><div class="out" id="if-out"></div>`,el=>{
+  function upd(){const s=+$('#if-s').value,p=+$('#if-p').value,full=Math.floor(s/p),rem=s%p,frag=rem?p-rem:0;
+    const S=(+$('#if-s2').value)*1048576,e=+$('#if-e').value,opt=Math.sqrt(2*S*e);
+    $('#if-out').innerHTML=`<table class="t"><tr><th>Page penuh</th><td class="mono">${N(s)} ÷ ${N(p)} = ${N(full)} page</td></tr><tr><th>Sisa di page terakhir</th><td class="mono">${N(rem)} byte</td></tr><tr><th>Fragmentasi internal</th><td class="mono"><b>${N(p)} − ${N(rem)} = ${N(frag)} byte</b></td></tr><tr><th>Rata-rata / terburuk</th><td class="mono">±${N(p/2)} byte / ${N(p-1)} byte</td></tr><tr><th>Page size optimum p = √(2·s·e)</th><td class="mono">√(2 × ${N(S)} × ${e}) = ${N(Math.round(opt))} byte (${N(Math.round(opt)/1024)} KB)</td></tr></table>`;}
+  $$('input,select',el).forEach(i=>i.oninput=upd);upd();});
+
+/* ===== 1.6 EAT TLB ===== */
+W('w-eat',`<div class="ctl"><label>hit ratio α: <b id="ea-av"></b><input id="ea-a" type="range" min="0" max="100" value="80"></label><label>m (ns)<input id="ea-m" type="number" value="10"></label><label>ε (ns)<input id="ea-e" type="number" value="0"></label><span class="segs"><button class="b" data-p="80">α 80%</button><button class="b" data-p="99">α 99%</button></span></div><div class="out" id="ea-out"></div>`,el=>{
+  function upd(){const a=+$('#ea-a').value/100,m=+$('#ea-m').value,e=+$('#ea-e').value,eat=a*(e+m)+(1-a)*(e+2*m);$('#ea-av').textContent=(a*100).toFixed(0)+'%';
+    $('#ea-out').innerHTML=`<div class="formula">EAT = ${a}(${e} + ${m}) + ${N(1-a)}(${e} + 2×${m}) = ${N(a*(e+m))} + ${N((1-a)*(e+2*m))} = <b>${N(eat)} ns</b></div>
+    <div style="display:grid;gap:6px"><div style="display:flex;gap:8px;align-items:center"><span class="mono" style="width:110px">hit: 1 akses</span><div class="bar" style="height:22px;flex:1"><div class="c3" style="width:${(e+m)/(e+2*m)*100}%">${N(e+m)} ns</div></div></div><div style="display:flex;gap:8px;align-items:center"><span class="mono" style="width:110px">miss: 2 akses</span><div class="bar" style="height:22px;flex:1"><div class="c2" style="width:100%">${N(e+2*m)} ns</div></div></div><div style="display:flex;gap:8px;align-items:center"><span class="mono" style="width:110px">rata-rata</span><div class="bar" style="height:22px;flex:1"><div class="c1" style="width:${eat/(e+2*m)*100}%">${N(eat)} ns</div></div></div></div>
+    <p class="mono" style="font-size:13px;margin-top:8px">Hit ratio tinggi menyembunyikan akses kedua. Tanpa TLB setiap akses = 2m = ${N(2*m)} ns.</p>`;}
+  $$('input',el).forEach(i=>i.oninput=upd);$$('[data-p]',el).forEach(b=>b.onclick=()=>{$('#ea-a').value=b.dataset.p;upd();});upd();});
+
+W('w-tlb',`<p class="mono" style="font-size:13px">Page table di memori: page 0–7. TLB berisi 4 entri, pengganti LRU. Klik page untuk mengakses.</p><div class="ctl"><span class="segs">${[0,1,2,3,4,5,6,7].map(i=>`<button class="b" data-p="${i}">page ${i}</button>`).join('')}</span><button class="b" id="tl-r">Reset</button></div><div class="out" id="tl-out"></div>`,el=>{
+  let tlb=[],h=0,m=0,msg='Belum ada akses.',t=0;
+  function upd(){$('#tl-out').innerHTML=`<p>${msg}</p><table class="t"><tr><th>TLB (entri)</th><th class="num">page</th><th class="num">frame</th><th class="num">terakhir dipakai</th></tr>${Array.from({length:4},(_,i)=>tlb[i]?`<tr><td>${i+1}</td><td class="num">${tlb[i].p}</td><td class="num">${tlb[i].f}</td><td class="num">${tlb[i].u}</td></tr>`:`<tr><td>${i+1}</td><td colspan="3" style="color:var(--ink2)">kosong</td></tr>`).join('')}</table><p class="mono">hit ${h} · miss ${m} · hit ratio ${h+m?N(h/(h+m)*100):0}%</p>`;}
+  $$('[data-p]',el).forEach(b=>b.onclick=()=>{const p=+b.dataset.p;t++;const e=tlb.find(x=>x.p===p);
+    if(e){h++;e.u=t;msg=verdict(true,'TLB hit')+` page ${p} → frame ${e.f} tanpa membaca page table: 1 akses memori.`;}
+    else{m++;const f=(p*3+2)%8;if(tlb.length>=4){tlb.sort((a,b)=>a.u-b.u);const v=tlb.shift();msg=verdict(false,'TLB miss')+` page table dibaca (akses ke-2), TLB penuh, entri LRU (page ${v.p}) diganti.`;}else msg=verdict(false,'TLB miss')+` page table dibaca di memori (total 2 akses), hasil disimpan di TLB.`;tlb.push({p,f,u:t});}upd();});
+  $('#tl-r').onclick=()=>{tlb=[];h=m=t=0;msg='Belum ada akses.';upd();};upd();});
+
+/* ===== 1.7 page table calc ===== */
+W('w-pt',`<div class="ctl"><label>bit alamat logis<select id="pt-b"><option>32</option><option>48</option></select></label><label>page size<select id="pt-p"><option value="10">1 KB</option><option value="12">4 KB</option></select></label><label>entri (byte)<input id="pt-e" type="number" value="4"></label><label>bit p2 (inner)<input id="pt-p2" type="number" value="10"></label><label>ukuran proses (MB)<input id="pt-s" type="number" value="12"></label><label>RAM (GB)<input id="pt-r" type="number" value="4"></label></div><div class="out" id="pt-out"></div>`,el=>{
+  function upd(){const b=+$('#pt-b').value,n=+$('#pt-p').value,e=+$('#pt-e').value,p2=+$('#pt-p2').value,s=+$('#pt-s').value*1048576,r=+$('#pt-r').value*2**30;
+    const ent=2**(b-n),size=ent*e,p1=b-n-p2,per=2**(n+p2),tabs=Math.ceil(s/per),ram=r/2**n;
+    $('#pt-out').innerHTML=`<table class="t"><tr><th>Page table datar</th><td class="mono">2^${b-n} = ${N(ent)} entri × ${e} B = <b>${size>=2**20?N(size/2**20)+' MB':N(size/1024)+' KB'}</b> per proses</td></tr>
+    <tr><th>Two-level: p1 / p2 / d</th><td class="mono"><b>${p1} / ${p2} / ${n}</b> bit ${p1<=0?'(p1 tidak valid)':''}</td></tr>
+    <tr><th>Satu tabel inner memetakan</th><td class="mono">2^${p2} page × ${N(2**n)} B = ${per>=2**20?N(per/2**20)+' MB':N(per/1024)+' KB'}</td></tr>
+    <tr><th>Tabel yang benar-benar ada untuk proses ${N(s/1048576)} MB</th><td class="mono"><b>${tabs+1}</b> = 1 top-level + ${tabs} inner (tabel lain “not present”)</td></tr>
+    <tr><th>Inverted page table</th><td class="mono">${N(r/2**30)} GB ÷ ${N(2**n/1024)} KB = <b>${N(ram)}</b> entri, tak bergantung pada ruang alamat virtual</td></tr></table>
+    <p class="mono" style="font-size:13px">x86-64 (48 bit, 4 KB): 4 level × 9 bit + offset 12 bit → jangkauan 256 TB.</p>`;}
+  $$('input,select',el).forEach(i=>i.oninput=upd);upd();});
+
+/* ===== 1.8 swap ===== */
+W('w-swap',`<div class="ctl"><label>ukuran proses (MB)<input id="sw-s" type="number" value="100"></label><label>kecepatan disk (MB/s)<input id="sw-d" type="number" value="50"></label></div><div class="out" id="sw-out"></div>`,el=>{
+  function upd(){const s=+$('#sw-s').value,d=+$('#sw-d').value,t=s/d;$('#sw-out').innerHTML=`<div class="bar" style="height:40px"><div class="c2" style="width:50%">swap out ${N(t)} s</div><div class="c1" style="width:50%">swap in ${N(t)} s</div></div><div class="formula">${N(s)} MB ÷ ${N(d)} MB/s = ${N(t)} s per arah → total context switch = <b>${N(2*t)} detik</b></div><p class="mono" style="font-size:13px">Karena itu swapping seluruh proses membuat context switch sangat lambat.</p>`;}
+  $$('input',el).forEach(i=>i.oninput=upd);upd();});
+
+/* ===== 2.1 page fault ===== */
+W('w-pf',`<div class="ctl"><span class="segs">${'ABCDEFGH'.split('').map(l=>`<button class="b" data-l="${l}">akses ${l}</button>`).join('')}</span><button class="b" id="pf-r">Reset</button></div><div class="out" id="pf-out"></div>`,el=>{
+  let pt,frames,fault,step,msg;
+  const init=()=>{pt={A:4,C:6,F:9};frames={4:'A',6:'C',9:'F'};fault=null;step=0;msg='Pilih page. A, C, F sudah valid; yang lain invalid.';};
+  const S=['Proses menunjuk sebuah page.','Bit invalid → masuk trap ke OS.','OS memeriksa <i>inner table</i>: page ini sah (ada di address space), hanya belum ada di memori. Lokasi page di disk ditemukan.','OS mengambil frame kosong dan membaca page dari disk ke frame itu.','OS meng-update page table (frame number, valid bit = 1).','Ulangi instruksi: kini berhasil.'];
+  const freeF=()=>[3,4,5,6,7,8,9,10].find(f=>!(f in frames)||(fault&&step<4&&false));
+  function draw(){
+    const L='ABCDEFGH'.split('');
+    $('#pf-out').innerHTML=`<div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div><h4>Page table</h4><table class="t"><tr><th>page</th><th>frame</th><th>bit</th></tr>${L.map(l=>`<tr style="${fault===l?'background:var(--surface2);font-weight:600':''}"><td>${l}</td><td class="num">${l in pt?pt[l]:''}</td><td class="mono">${l in pt?'v':'i'}</td></tr>`).join('')}</table></div>
+    <div><h4>Memori fisik (frame 3–10)</h4><div class="cellrow" style="grid-template-columns:repeat(2,1fr)">${[3,4,5,6,7,8,9,10].map(f=>`<div class="blk ${frames[f]?'c1':''}">${f} ${frames[f]?'· '+frames[f]:''}</div>`).join('')}</div></div></div>
+    ${fault?`<ol class="steps" style="margin-top:12px">${S.map((s,i)=>`<li class="${i<step?'done':i===step-1?'cur':''}${i===step-1?' cur':''}"><b>${i+1}</b>${s}</li>`).join('')}</ol><div class="ctl" style="margin-top:10px"><button class="b pri" id="pf-n" ${step>=6?'disabled':''}>Langkah berikutnya ▶</button></div>`:''}
+    <p style="margin-top:10px">${msg}</p>`;
+    const nb=$('#pf-n');if(nb)nb.onclick=()=>{step++;
+      if(step===4){const f=[3,4,5,6,7,8,9,10].find(x=>!(x in frames));if(f===undefined){msg='Tidak ada frame kosong → perlu page replacement (bagian 2.4).';}else{frames[f]=fault;fault_f=f;}}
+      if(step===5){pt[fault]=fault_f;}
+      if(step===6){msg=verdict(true,'Selesai')+` Page ${fault} kini di memori. Akses berikutnya tidak fault.`;}
+      draw();};}
+  let fault_f=0;
+  $$('[data-l]',el).forEach(b=>b.onclick=()=>{const l=b.dataset.l;if(fault&&step<6)return;
+    if(l in pt){fault=null;msg=verdict(true,'Hit')+` Page ${l} valid di frame ${pt[l]}, akses langsung.`;}
+    else{fault=l;step=1;msg=verdict(false,'Page fault')+` page ${l} bertanda i. Ikuti langkahnya.`;}draw();});
+  $('#pf-r').onclick=()=>{init();draw();};init();draw();});
+
+/* ===== 2.2 EAT page fault ===== */
+W('w-vmeat',`<div class="ctl"><label>akses memori (ns)<input id="ve-m" type="number" value="200"></label><label>penanganan fault (ms)<input id="ve-s" type="number" value="8"></label><label>page fault rate p = 1 per <b id="ve-lv"></b> akses<input id="ve-p" type="range" min="1" max="8" step="0.1" value="3"></label></div><div class="out" id="ve-out"></div>`,el=>{
+  function upd(){const m=+$('#ve-m').value,S=(+$('#ve-s').value)*1e6,x=+$('#ve-p').value,p=10**(-x),eat=(1-p)*m+p*S,sl=eat/m,pmax=0.1*m/(S-m);
+    $('#ve-lv').textContent=N(Math.round(1/p));
+    $('#ve-out').innerHTML=`<div class="formula">EAT = (1 − p)×${N(m)} + p×${N(S)} ≈ <b>${eat>=1000?N(eat/1000)+' µs':N(eat)+' ns'}</b> → melambat <b>${N(sl)}×</b></div>
+    <div class="bar" style="height:26px"><div class="c3" style="width:${Math.min(100,m/eat*100)}%">RAM ${N(m)} ns</div><div class="c2" style="width:${Math.max(0,100-m/eat*100)}%">dampak fault</div></div>
+    <p class="mono" style="font-size:13px;margin-top:8px">Agar slowdown &lt; 10%: 1,1m &gt; m + p(S−m) → p &lt; ${pmax.toExponential(2)} (kurang dari 1 fault per ${N(Math.round(1/pmax))} akses).</p>`;}
+  $$('input',el).forEach(i=>i.oninput=upd);upd();});
+
+/* ===== 2.3 COW ===== */
+W('w-cow',`<div class="ctl"><button class="b pri" data-w="child:C">Child menulis page C</button><button class="b" data-w="parent:A">Parent menulis page A</button><button class="b" id="cw-r">Reset (fork baru)</button></div><div class="out" id="cw-out"></div>`,el=>{
+  let par,chi,msg,nextF;
+  const init=()=>{par={A:1,B:2,C:3};chi={A:1,B:2,C:3};nextF=4;msg='Setelah fork(): kedua proses berbagi semua page (read-only). Belum ada salinan.';};
+  function draw(){const cnt={};[...Object.values(par),...Object.values(chi)].forEach(f=>cnt[f]=(cnt[f]||0)+1);
+    const tab=(m,name)=>`<table class="t"><tr><th>${name}</th><th>page</th><th>frame</th></tr>${Object.keys(m).map(k=>`<tr><td></td><td>${k}</td><td class="num">${m[k]} ${cnt[m[k]]>1?'<span class="mono" style="color:var(--accent)">(dibagi)</span>':'<span class="mono" style="color:var(--c2)">(pribadi)</span>'}</td></tr>`).join('')}</table>`;
+    $('#cw-out').innerHTML=`<div class="grid2">${tab(par,'Parent')}${tab(chi,'Child')}</div><div class="cellrow" style="grid-template-columns:repeat(auto-fit,minmax(70px,1fr));margin-top:10px">${Array.from({length:nextF-1},(_,i)=>i+1).map(f=>`<div class="blk ${cnt[f]>1?'c3':'c2'}">frame ${f}<br>${cnt[f]>1?'dibagi ×'+cnt[f]:'pribadi'}</div>`).join('')}</div><p style="margin-top:10px">${msg}</p>`;}
+  $$('[data-w]',el).forEach(b=>b.onclick=()=>{const [who,pg]=b.dataset.w.split(':');const m=who==='child'?chi:par;
+    const cnt=Object.values(par).concat(Object.values(chi)).filter(f=>f===m[pg]).length;
+    if(cnt>1){m[pg]=nextF++;msg=verdict(null,'Trap, salin')+` Page ${pg} dibagi, jadi OS menyalinnya ke frame baru ${m[pg]} untuk ${who==='child'?'child':'parent'} lalu penulisan dilanjutkan. Page lain tetap dibagi.`;}
+    else msg=`Page ${pg} sudah pribadi, tulis langsung tanpa salinan.`;draw();});
+  $('#cw-r').onclick=()=>{init();draw();};init();draw();});
+
+/* ===== 2.4 page replacement ===== */
+W('w-repl',`<div class="ctl"><label>reference string<input id="rp-s" type="text" value="1 2 3 4 1 2 5 1 2 3 4 5" style="width:320px"></label><label>frame<select id="rp-n">${[1,2,3,4,5,6,7].map(i=>`<option ${i===3?'selected':''}>${i}</option>`).join('')}</select></label></div>
+<div class="ctl" style="margin-top:8px"><span>${segs([['fifo','FIFO'],['lru','LRU'],['opt','OPT'],['clock','Second-chance']])}</span><span class="segs"><button class="b" data-ps="1 2 3 4 1 2 5 1 2 3 4 5">string Belady</button><button class="b" data-ps="7 2 3 1 2 5 3 4 6 7 7 1 0 5 4 6 2 3 0 1">string latihan 10.9</button></span></div><div class="out" id="rp-out"></div>`,el=>{
+  let alg='fifo';const set=seg(el,v=>{alg=v;upd();});set('fifo');
+  function parse(){return $('#rp-s').value.trim().split(/[\s,]+/).filter(Boolean).map(Number).filter(x=>!isNaN(x));}
+  function upd(){const refs=parse(),n=+$('#rp-n').value;if(!refs.length)return;const r=simulate(alg,refs,n);
+    const names={fifo:'FIFO',lru:'LRU',opt:'OPT',clock:'Second-chance'};
+    const all=['fifo','lru','opt','clock'].map(a=>[a,simulate(a,refs,n).faults]);
+    const belady=[1,2,3,4,5,6,7].map(k=>[k,simulate('fifo',refs,k).faults,simulate('lru',refs,k).faults]);const mx=Math.max(...belady.map(b=>Math.max(b[1],b[2])),1);
+    const rows=Array.from({length:n},(_,i)=>i);
+    $('#rp-out').innerHTML=`<div class="scroll"><table class="t" style="width:auto"><tr><th>ref</th>${r.steps.map(s=>`<th class="num" style="color:${s.fault?'var(--bad)':'var(--ok)'}">${s.ref}</th>`).join('')}</tr>${rows.map(i=>`<tr><td class="mono">frame ${i+1}</td>${r.steps.map(s=>`<td class="num" style="${s.fault&&s.slot===i?'background:color-mix(in srgb,var(--bad) 22%,transparent);font-weight:600':''}">${s.frames[i]!==undefined?s.frames[i]:''}</td>`).join('')}</tr>`).join('')}<tr><td class="mono">hasil</td>${r.steps.map(s=>`<td class="num">${s.fault?'<span style="color:var(--bad)">F</span>':'<span style="color:var(--ok)">·</span>'}</td>`).join('')}</tr></table></div>
+    <p style="margin-top:8px"><b>${names[alg]}, ${n} frame: ${r.faults} page fault</b>, ${refs.length-r.faults} hit. Sel berwarna = frame yang diisi saat fault (F).</p>
+    <table class="t" style="margin-top:8px"><tr><th>Perbandingan, ${n} frame</th>${all.map(a=>`<th class="num">${names[a[0]]}</th>`).join('')}</tr><tr><td></td>${all.map(a=>`<td class="num">${a[1]}</td>`).join('')}</tr></table>
+    <figure><svg viewBox="0 0 440 170" role="img" aria-label="Jumlah page fault FIFO dan LRU untuk 1 sampai 7 frame" style="max-width:100%;height:auto;width:100%"><g>${belady.map((b,i)=>{const x=36+i*56;const h1=b[1]/mx*110,h2=b[2]/mx*110;
+      const warn=i>0&&b[1]>belady[i-1][1];
+      return `<rect x="${x}" y="${130-h1}" width="20" height="${h1}" fill="${warn?'var(--bad)':'var(--c1)'}"/><rect x="${x+22}" y="${130-h2}" width="20" height="${h2}" fill="var(--c3)"/><text x="${x+10}" y="${126-h1}" font-size="10" text-anchor="middle" fill="currentColor">${b[1]}</text><text x="${x+32}" y="${126-h2}" font-size="10" text-anchor="middle" fill="currentColor">${b[2]}</text><text x="${x+21}" y="148" font-size="11" text-anchor="middle" fill="currentColor">${b[0]}</text>`;}).join('')}<line x1="30" y1="130" x2="430" y2="130" stroke="currentColor" opacity=".4"/><text x="230" y="166" font-size="11" text-anchor="middle" fill="currentColor">jumlah frame</text></g></svg><figcaption>Biru = FIFO, hijau = LRU. Batang FIFO merah berarti fault <i>naik</i> padahal frame bertambah (Belady's anomaly). Pada string Belady: 3 frame = 9, 4 frame = 10.</figcaption></figure>`;}
+  $('#rp-s').oninput=upd;$('#rp-n').onchange=upd;$$('[data-ps]',el).forEach(b=>b.onclick=()=>{$('#rp-s').value=b.dataset.ps;upd();});upd();});
+
+/* ===== 2.5 thrashing ===== */
+W('w-thrash',`<div class="ctl"><label>derajat multiprogramming: <b id="th-v"></b><input id="th-d" type="range" min="1" max="20" value="6"></label></div><div class="out" id="th-out"></div>`,el=>{
+  const u=d=>d<=8?95*(1-Math.exp(-d/2.5))/(1-Math.exp(-8/2.5)):95*Math.exp(-(d-8)/2.5);
+  function upd(){const d=+$('#th-d').value;$('#th-v').textContent=d;const pts=Array.from({length:20},(_,i)=>`${40+(i)*20},${170-u(i+1)*1.5}`).join(' ');
+    $('#th-out').innerHTML=`<figure><svg viewBox="0 0 460 210" role="img" aria-label="Utilisasi CPU naik lalu turun tajam setelah derajat multiprogramming melewati titik thrashing" style="width:100%;height:auto"><line x1="36" y1="170" x2="440" y2="170" stroke="currentColor" opacity=".5"/><line x1="36" y1="20" x2="36" y2="170" stroke="currentColor" opacity=".5"/><polyline fill="none" stroke="var(--c1)" stroke-width="2.5" points="${pts}"/><line x1="${40+7*20}" y1="20" x2="${40+7*20}" y2="170" stroke="var(--bad)" stroke-dasharray="4 3"/><text x="${40+7*20+4}" y="30" font-size="11" fill="var(--bad)">thrashing →</text><circle cx="${40+(d-1)*20}" cy="${170-u(d)*1.5}" r="6" fill="var(--c2)"/><text x="238" y="196" font-size="11" text-anchor="middle" fill="currentColor">derajat multiprogramming</text><text x="12" y="95" font-size="11" fill="currentColor" transform="rotate(-90 12 95)" text-anchor="middle">utilisasi CPU</text></svg><figcaption>Bentuk kurva ilustratif (bukan data pengukuran).</figcaption></figure>
+    <p><b>Utilisasi CPU ≈ ${N(u(d))}%</b> · ${d<=8?verdict(true,'Masih sehat: tiap proses cukup frame'):verdict(false,'Thrashing: page fault sangat tinggi, CPU menganggur menunggu disk')}</p>
+    ${d>8?'<p class="note">Lingkaran setan: CPU rendah → OS mengira perlu lebih banyak proses → tambah proses → frame per proses makin sedikit → fault makin banyak. Obatnya <b>menurunkan</b> derajat multiprogramming (suspend proses).</p>':''}`;}
+  $('#th-d').oninput=upd;upd();});
+
+W('w-ws',`<h4>Working set: D vs m</h4><div class="ctl"><label>WSS P1<input class="ws" type="number" value="12"></label><label>WSS P2<input class="ws" type="number" value="20"></label><label>WSS P3<input class="ws" type="number" value="18"></label><label>m (frame)<input id="ws-m" type="number" value="40"></label></div><div class="out" id="ws-out"></div>`,el=>{
+  function upd(){const w=$$('.ws',el).map(x=>+x.value),m=+$('#ws-m').value,D=w.reduce((a,b)=>a+b,0);
+    const fix=w.map((x,i)=>[i+1,D-x]).filter(x=>x[1]<=m);
+    $('#ws-out').innerHTML=`<p class="mono">D = ${w.join(' + ')} = <b>${D}</b> ${D>m?'&gt;':'≤'} m = ${m}</p><p>${D>m?verdict(false,'D > m → thrashing')+` Suspend satu proses${fix.length?': misalnya P'+fix[0][0]+' (D menjadi '+fix[0][1]+')':', mungkin lebih dari satu'}.`:verdict(true,'D ≤ m → aman')}</p>`;}
+  $$('input',el).forEach(i=>i.oninput=upd);upd();});
+W('w-pff',`<h4>PFF: tambah atau kurangi frame</h4><div class="ctl"><label>page-fault rate saat ini: <b id="pf2-v"></b><input id="pf2-r" type="range" min="0" max="100" value="50"></label></div><div class="out" id="pf2-out"></div>`,el=>{
+  const lo=20,hi=70;function upd(){const r=+$('#pf2-r').value;$('#pf2-v').textContent=r;
+    $('#pf2-out').innerHTML=`<svg viewBox="0 0 300 60" style="width:100%;height:auto" role="img" aria-label="Skala rate dengan batas bawah 20 dan atas 70"><rect x="10" y="22" width="${lo*2.8}" height="16" fill="var(--c3)" opacity=".8"/><rect x="${10+lo*2.8}" y="22" width="${(hi-lo)*2.8}" height="16" fill="var(--c1)" opacity=".7"/><rect x="${10+hi*2.8}" y="22" width="${(100-hi)*2.8}" height="16" fill="var(--bad)" opacity=".8"/><circle cx="${10+r*2.8}" cy="30" r="7" fill="var(--c2)" stroke="var(--ink)"/><text x="${10+lo*2.8}" y="52" font-size="10" text-anchor="middle" fill="currentColor">batas bawah ${lo}</text><text x="${10+hi*2.8}" y="52" font-size="10" text-anchor="middle" fill="currentColor">batas atas ${hi}</text></svg>
+    <p>${r>hi?verdict(false,'Terlalu tinggi → proses mendapat frame tambahan'):r<lo?verdict(null,'Terlalu rendah → proses kehilangan satu frame'):verdict(true,'Dalam batas → frame tetap')}</p><p class="mono" style="font-size:13px">Bila frame bebas habis dan rate tetap tinggi, proses di-suspend.</p>`;}
+  $('#pf2-r').oninput=upd;upd();});
+
+W('w-alloc',`<div class="ctl"><label>ukuran proses (pisah koma)<input id="al-s" type="text" value="10, 127"></label><label>m (frame)<input id="al-m" type="number" value="64"></label></div><div class="out" id="al-out"></div>`,el=>{
+  function upd(){const s=$('#al-s').value.split(/[,\s]+/).filter(Boolean).map(Number).filter(x=>x>0),m=+$('#al-m').value,S=s.reduce((a,b)=>a+b,0);
+    $('#al-out').innerHTML=`<table class="t"><tr><th>proses</th><th class="num">sᵢ</th><th class="num">equal: m/n</th><th class="num">proporsional: (sᵢ/S)×m</th></tr>${s.map((x,i)=>`<tr><td>P${i+1}</td><td class="num">${x}</td><td class="num">${N(m/s.length)}</td><td class="num"><b>${N(x/S*m)}</b> ≈ ${Math.round(x/S*m)}</td></tr>`).join('')}</table><p class="mono" style="font-size:13px">S = ${S}. Contoh 100 frame / 5 proses (equal) = 20 frame per proses.</p>`;}
+  $$('input',el).forEach(i=>i.oninput=upd);upd();});
+
+/* ===== 2.6 misc ===== */
+W('w-misc',`<div class="grid2"><div><h4>TLB reach</h4><div class="ctl"><label>entri<input id="ms-e" type="number" value="64"></label><label>page (KB)<input id="ms-p" type="number" value="4"></label></div><p class="mono" id="ms-o"></p></div>
+<div><h4>Prepaging</h4><div class="ctl"><label>s page<input id="ms-s" type="number" value="100"></label><label>α dipakai (%)<input id="ms-a" type="number" value="25"></label></div><p class="mono" id="ms-po"></p></div></div>
+<h4 style="margin-top:16px">Urutan loop dan page fault (int data[128][128], 1 baris = 1 page, frame &lt; 128)</h4><div class="ctl"><span>${segs([['col','Kolom dulu: j luar, i dalam'],['row','Baris dulu: i luar, j dalam']])}</span></div><div class="out" id="ms-lo"></div>`,el=>{
+  function u1(){const e=+$('#ms-e').value,p=+$('#ms-p').value;$('#ms-o').innerHTML=`reach = ${e} × ${p} KB = <b>${N(e*p)} KB</b>`;
+    const s=+$('#ms-s').value,a=+$('#ms-a').value/100;$('#ms-po').innerHTML=`hemat ${N(s*a)} fault, buang ${N(s*(1-a))} page → ${a<.5?'cenderung rugi':'cenderung untung'}`;}
+  $$('#w-misc input').forEach(i=>i.oninput=u1);u1();
+  let mode='col';const set=seg(el,v=>{mode=v;lo();});set('col');
+  function lo(){const R=8,refs=[];if(mode==='col'){for(let j=0;j<R;j++)for(let i=0;i<R;i++)refs.push(i);}else{for(let i=0;i<R;i++)for(let j=0;j<R;j++)refs.push(i);}
+    const f=simulate('lru',refs,3).faults;
+    $('#ms-lo').innerHTML=`<div class="cellrow" style="grid-template-columns:repeat(8,1fr);max-width:360px">${Array.from({length:64},(_,k)=>{const i=mode==='col'?k%8:Math.floor(k/8),j=mode==='col'?Math.floor(k/8):k%8;const ord=mode==='col'?j*8+i:i*8+j;return '';}).join('')}</div><p>Pola akses (page = baris): <span class="mono">${refs.slice(0,16).join(' ')} …</span></p><p>Versi 8×8 dengan 3 frame (LRU): <b>${f} fault</b>. Versi 128×128: <b>${mode==='col'?'128 × 128 = 16.384':'128'} fault</b>.</p><p class="mono" style="font-size:13px">${mode==='col'?'Tiap iterasi melompat ke page lain; page terusir sebelum dipakai lagi.':'Seluruh baris dikerjakan selagi page-nya ada di memori (C menyimpan array per baris).'}</p>`;}
+  lo();});
+/* ===== 3.1 open-file table ===== */
+W('w-oft',`<div class="ctl"><button class="b" data-a="open1">P1 open(data.txt)</button><button class="b" data-a="open2">P2 open(data.txt)</button><button class="b" data-a="read1">P1 read 100 B</button><button class="b" data-a="read2">P2 read 40 B</button><button class="b" data-a="close1">P1 close</button><button class="b" data-a="close2">P2 close</button><button class="b" id="of-r">Reset</button></div><div class="out" id="of-out"></div>`,el=>{
+  let p={1:null,2:null},msg;const init=()=>{p={1:null,2:null};msg='Belum ada file yang dibuka.';};
+  function draw(){const cnt=(p[1]?1:0)+(p[2]?1:0);
+    $('#of-out').innerHTML=`<div class="grid2"><div><h4>Per proses (file pointer, hak akses)</h4><table class="t"><tr><th>proses</th><th>handle</th><th class="num">file pointer</th><th>mode</th></tr>${[1,2].map(i=>`<tr><td>P${i}</td><td class="mono">${p[i]?'fd '+(2+i):'-'}</td><td class="num">${p[i]?p[i].ptr:'-'}</td><td>${p[i]?'read':'-'}</td></tr>`).join('')}</table></div>
+    <div><h4>Seluruh sistem (open count, lokasi)</h4><table class="t"><tr><th>file</th><th class="num">open count</th><th>lokasi disk</th></tr>${cnt?`<tr><td>data.txt</td><td class="num">${cnt}</td><td class="mono">blok 120–127</td></tr>`:'<tr><td colspan="3" style="color:var(--ink2)">entri dibuang saat open count = 0</td></tr>'}</table></div></div><p style="margin-top:10px">${msg}</p>`;}
+  $$('[data-a]',el).forEach(b=>b.onclick=()=>{const m=b.dataset.a.match(/(\w+?)(\d)$/),a=m[1],i=+m[2];
+    if(a==='open'){if(p[i])msg='Sudah terbuka.';else{p[i]={ptr:0};msg=`open() mencari entri di direktori di disk sekali, lalu P${i} mendapat handle. Open count menjadi ${(p[1]?1:0)+(p[2]?1:0)}.`;}}
+    else if(a==='read'){if(!p[i])msg='Proses belum membuka file.';else{p[i].ptr+=i===1?100:40;msg=`File pointer P${i} maju. P${3-i} tidak terpengaruh karena pointer bersifat per proses.`;}}
+    else{if(!p[i])msg='Belum terbuka.';else{p[i]=null;msg=`close(): handle P${i} dihapus, open count turun. Entri sistem hilang bila count = 0.`;}}draw();});
+  $('#of-r').onclick=()=>{init();draw();};init();draw();});
+
+/* ===== 3.2 lock ===== */
+W('w-lock',`<div class="ctl"><span>${segs([['man','Mandatory'],['adv','Advisory']])}</span><label><span>P2 mengecek kunci dulu?</span><select id="lk-c"><option value="1">ya</option><option value="0">tidak peduli</option></select></label><button class="b pri" id="lk-g">P2 mencoba menulis</button></div><p class="mono" style="font-size:13px;margin-top:8px">P1 sudah memegang kunci eksklusif pada report.txt dan sedang menulis.</p><div class="out" id="lk-out"></div>`,el=>{
+  let mode='man';const set=seg(el,v=>{mode=v;});set('man');
+  $('#lk-g').onclick=()=>{const chk=$('#lk-c').value==='1';let t;
+    if(mode==='man')t=verdict(true,'Ditolak oleh OS')+' Pada mandatory locking OS menolak otomatis, siapa pun P2 dan apa pun yang dilakukannya.';
+    else if(chk)t=verdict(true,'P2 menunggu')+' P2 mengecek status kunci, melihat P1 memegangnya, lalu memilih menunggu.';
+    else t=verdict(false,'Tulisan P2 lolos → race condition')+' Pada advisory locking OS tidak menghentikan paksa program yang mengabaikan kunci. Data P1 bisa tertimpa.';
+    $('#lk-out').innerHTML='<p>'+t+'</p>';};});
+
+/* ===== 3.3 access methods ===== */
+W('w-access',`<div class="ctl"><span>${segs([['seq','Sequential'],['dir','Direct'],['idx','Indexed (ISAM)']])}</span></div><div class="out" id="ac-out"></div>`,el=>{
+  let mode='seq',ptr=0,msg='';const names=['Adams','Arthur','Asher','Brown','Jones','Lee','Smith','Tan'];
+  const set=seg(el,v=>{mode=v;ptr=0;msg='';draw();});set('seq');
+  function blocks(){return `<div class="cellrow" style="grid-template-columns:repeat(8,1fr);margin:10px 0">${Array.from({length:8},(_,i)=>`<div class="blk ${i===ptr?'c1 on':''}">blok ${i}</div>`).join('')}</div>`;}
+  function draw(){let h='';
+    if(mode==='seq')h=blocks()+`<div class="ctl"><button class="b pri" id="a-n">read next (pointer maju otomatis)</button><button class="b" id="a-r">reset ke awal</button></div><p>Untuk sampai ke blok 5 harus membaca 0 → 1 → … → 5.</p>`;
+    else if(mode==='dir')h=blocks()+`<div class="ctl"><label>posisi ke blok n<select id="a-s">${Array.from({length:8},(_,i)=>`<option>${i}</option>`).join('')}</select></label><button class="b pri" id="a-g">read n</button></div><p>Langsung loncat ke blok n tanpa membaca blok sebelumnya.</p>`;
+    else h=`<div class="grid2"><div><h4>Index (di memori), terurut</h4><table class="t"><tr><th>nama</th><th class="num">blok</th></tr>${names.map((n,i)=>`<tr style="${i===ptr?'background:var(--surface2);font-weight:600':''}"><td>${n}</td><td class="num">${i}</td></tr>`).join('')}</table></div><div>${blocks()}<div class="ctl"><label>cari record<select id="a-k">${names.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select></label><button class="b pri" id="a-f">cari lewat indeks</button></div></div></div><p>Cari di indeks (kecil, bisa di memori), lalu langsung ke blok record. Indeks terlalu besar? Buat indeks dari indeks.</p>`;
+    $('#ac-out').innerHTML=h+`<p>${msg}</p>`;
+    const g=id=>document.getElementById(id);
+    if(g('a-n'))g('a-n').onclick=()=>{ptr=(ptr+1)%8;msg='Pointer di blok '+ptr+'.';draw();};
+    if(g('a-r'))g('a-r').onclick=()=>{ptr=0;msg='rewind.';draw();};
+    if(g('a-g'))g('a-g').onclick=()=>{ptr=+g('a-s').value;msg='Loncat langsung ke blok '+ptr+'.';draw();};
+    if(g('a-f'))g('a-f').onclick=()=>{ptr=+g('a-k').value;msg=`Indeks → blok ${ptr} (${names[ptr]}).`;draw();};}
+  draw();});
+
+/* ===== 3.4 directory ===== */
+W('w-dir',`<div class="ctl">${segs([['1','Single-level'],['2','Two-level'],['3','Tree'],['4','Acyclic graph'],['5','General graph']])}</div><div class="out" id="dr-out"></div>`,el=>{
+  const D={1:{t:`root\n ├─ cat\n ├─ bo\n ├─ a\n ├─ test\n └─ data`,gain:'Sederhana: satu direktori untuk semua.',bad:'Nama file harus unik di antara semua pengguna, dan tidak ada pengelompokan.',next:'Perbaikan: direktori terpisah per pengguna.'},
+  2:{t:`master file directory\n ├─ user1/ ─ cat, bo, a\n ├─ user2/ ─ a, test, data\n └─ user3/ ─ x, data`,gain:'Nama file boleh sama antar-pengguna, ada path name, pencarian efisien.',bad:'Belum ada pengelompokan di dalam direktori pengguna, dan berbagi file antar-pengguna sulit.',next:'Perbaikan: pohon bertingkat.'},
+  3:{t:`/ (root)\n ├─ spell/\n │   ├─ mail/ ─ prog, copy, prt\n │   └─ stat/ ─ find, count\n └─ bin/ ─ hex, reorder`,gain:'Pengelompokan, path absolut dan relatif, working directory per proses.',bad:'Satu file atau subdirektori belum bisa dibagi ke beberapa lokasi. Menghapus mail menghapus seluruh subtree-nya.',next:'Perbaikan: acyclic graph (link).'},
+  4:{t:`/ (root)\n ├─ dict/ ─ list ◄──┐\n └─ spell/ ─ list ─┘ (link ke file yang sama)`,gain:'Berbagi file/subdirektori lewat link tanpa siklus.',bad:'<b>Aliasing</b> (satu file banyak nama) dan <b>dangling pointer</b> (link menunjuk file yang sudah terhapus).',next:'Solusi: back-pointer atau reference count.'},
+  5:{t:`/ (root)\n ├─ avi/ ─ tc/ ─ jim\n └─ text/ ─ mail/ ─ book\n        ▲        └─ link kembali ke avi  ← siklus`,gain:'Link bebas dipasang, siklus mungkin terbentuk.',bad:'Siklus: penelusuran bisa berputar selamanya dan reference count tidak pernah nol.',next:'Solusi: batasi link (hanya ke file), garbage collection, atau deteksi siklus tiap link baru.'}};
+  let k='1',del=false;const set=seg(el,v=>{k=v;del=false;draw();});set('1');
+  function draw(){const d=D[k];$('#dr-out').innerHTML=`<pre class="code">${d.t}</pre><div class="grid2"><div class="note"><b>Yang diperbaiki</b><br>${d.gain}</div><div class="note warn"><b>Masalah</b><br>${d.bad}</div></div><p class="mono" style="font-size:13px">${d.next}</p>
+    ${k==='4'?`<div class="ctl"><button class="b" id="d-a">dict menghapus list (tanpa proteksi)</button><button class="b pri" id="d-b">dict menghapus list (reference count)</button></div><p id="d-m">${del||''}</p>`:''}`;
+    if(k==='4'){$('#d-a').onclick=()=>{$('#d-m').innerHTML=verdict(false,'Dangling pointer')+' File sebenarnya terhapus, link /spell/list kini menunjuk ke ruang kosong.';};$('#d-b').onclick=()=>{$('#d-m').innerHTML=verdict(true,'Aman')+' Reference count turun dari 2 ke 1. File baru benar-benar dihapus saat count mencapai 0.';};}}
+  draw();});
+
+/* ===== 3.5 mount + remote ===== */
+W('w-mount',`<h4>Mounting</h4><div class="ctl"><button class="b pri" id="mt-m">mount partisi di /users</button><button class="b" id="mt-u">unmount</button></div><div class="out"><pre class="code" id="mt-t"></pre><p id="mt-p" class="mono" style="font-size:13px"></p></div>`,el=>{
+  let m=false;function draw(){$('#mt-t').textContent=m?`/\n └─ users/        ← mount point\n     ├─ sue/\n     └─ jane/ ─ prog, doc`:`/\n └─ users/\n     ├─ bill/\n     └─ fred/ ─ help\n\n(partisi terpisah, belum di-mount:\n  sue/, jane/ ─ prog, doc)`;
+    $('#mt-p').textContent=m?'Isi lama (bill, fred) tersembunyi. Path baru: /users/jane/prog.':'Partisi belum bisa diakses lewat path.';}
+  $('#mt-m').onclick=()=>{m=true;draw();};$('#mt-u').onclick=()=>{m=false;draw();};draw();});
+W('w-remote',`<h4>Server stateful vs stateless</h4><div class="ctl"><span>${segs([['st','Stateful'],['sl','Stateless (NFS)']])}</span><button class="b pri" id="rm-c">Server crash lalu restart</button></div><div class="out" id="rm-o"></div>`,el=>{
+  let mode='st';const set=seg(el,v=>{mode=v;$('#rm-o').innerHTML='';});set('st');
+  $('#rm-c').onclick=()=>{$('#rm-o').innerHTML=mode==='st'?verdict(false,'Status klien hilang')+' Server mengingat open-file table klien (efisien), tetapi setelah crash status itu lenyap. Perlu dibangun ulang sebelum kerja dilanjutkan.':verdict(true,'Lanjut tanpa masalah')+' Tiap request membawa informasi lengkap (file, offset, jumlah byte), jadi server baru langsung bisa melayani. Pemulihan mudah, tetapi kurang aman.';};});
+
+/* ===== 3.6 chmod ===== */
+W('w-chmod',`<div class="ctl"><label>oktal<input id="cm-o" type="text" value="761" maxlength="3" style="width:70px"></label><span id="cm-b"></span></div><div class="out" id="cm-out"></div>`,el=>{
+  let bits=[1,1,1,1,1,0,0,0,1];
+  const cls=['owner (alice)','group (bob ∈ staff)','public (carol)'];
+  function draw(){const oct=[0,1,2].map(i=>bits[i*3]*4+bits[i*3+1]*2+bits[i*3+2]).join('');$('#cm-o').value=oct;
+    const sym=bits.map((b,i)=>b?'rwx'[i%3]:'-').join('');
+    $('#cm-b').innerHTML=[0,1,2].map(i=>`<span style="margin-right:10px">${['owner','group','public'][i]} ${[0,1,2].map(j=>`<label style="display:inline;color:inherit"><input type="checkbox" data-b="${i*3+j}" ${bits[i*3+j]?'checked':''} aria-label="${['owner','group','public'][i]} ${'rwx'[j]}">${'rwx'[j]}</label>`).join(' ')}</span>`).join('');
+    $('#cm-out').innerHTML=`<div class="formula">chmod ${oct} game → <b>${sym}</b></div><table class="t"><tr><th>pengguna</th><th>kelas yang berlaku</th><th>read</th><th>write</th><th>execute</th></tr>${[0,1,2].map(i=>`<tr><td>${['alice','bob','carol'][i]}</td><td>${cls[i]}</td>${[0,1,2].map(j=>`<td>${bits[i*3+j]?'<span style="color:var(--ok)">boleh</span>':'<span style="color:var(--bad)">ditolak</span>'}</td>`).join('')}</tr>`).join('')}</table><p class="mono" style="font-size:13px">Hanya kelas yang cocok yang diperiksa. Jika owner r dimatikan, alice ditolak membaca walau grup boleh.</p>`;
+    $$('[data-b]',el).forEach(c=>c.onchange=()=>{bits[+c.dataset.b]=c.checked?1:0;draw();});}
+  $('#cm-o').oninput=e=>{const v=e.target.value;if(/^[0-7]{3}$/.test(v)){bits=[];[...v].forEach(d=>{const n=+d;bits.push((n>>2)&1,(n>>1)&1,n&1);});draw();}};draw();});
+
+/* ===== 4.1 least privilege ===== */
+W('w-lp',`<div class="ctl">${segs([['lp','Least privilege'],['big','Hak berlebihan']])}</div><div class="out" id="lp-o"></div>`,el=>{
+  let m='lp';const set=seg(el,v=>{m=v;draw();});set('lp');
+  function draw(){const hit=m==='lp'?4:26;$('#lp-o').innerHTML=`<div class="cellrow" style="grid-template-columns:repeat(9,1fr);max-width:420px">${Array.from({length:36},(_,i)=>`<div class="blk ${i<hit?'':'' }" style="min-height:26px;${i<hit?'background:var(--bad);border-color:transparent':''}"></div>`).join('')}</div><p style="margin-top:8px"><b>${hit} dari 36</b> sumber daya dikuasai penyerang. ${m==='lp'?'Server hanya boleh menyentuh file web dan log.':'Server berjalan sebagai akun dengan hak luas, jadi satu bug membuka hampir semuanya.'}</p>`;}draw();});
+
+/* ===== 4.2 setuid ===== */
+W('w-setuid',`<div class="ctl"><label>alice menjalankan<select id="su-p"><option value="passwd">/usr/bin/passwd (milik root)</option><option value="diary">/usr/bin/diary (milik bob)</option></select></label><label>bit setuid<select id="su-s"><option value="1">aktif</option><option value="0">mati</option></select></label></div><div class="out" id="su-o"></div>`,el=>{
+  function upd(){const p=$('#su-p').value,s=$('#su-s').value==='1';const owner=p==='passwd'?'root':'bob',target=p==='passwd'?'/etc/shadow (hanya root menulis)':'/home/bob/diary (hanya bob menulis)';
+    const uid='alice',euid=s?owner:'alice',ok=euid===owner;
+    $('#su-o').innerHTML=`<div class="grid2"><div class="note"><b>$ ls -l ${p==='passwd'?'/usr/bin/passwd':'/usr/bin/diary'}</b><br><span class="mono">-rw${s?'s':'x'}r-xr-x 1 ${owner}</span></div><div class="note"><b>Proses</b><br><span class="mono">uid (real) = ${uid}<br>euid (effective) = ${euid}</span></div></div>
+    <p>Sistem memeriksa izin dengan <b>euid</b>. Target: <span class="mono">${target}</span></p><p>${ok?verdict(true,`Menulis diizinkan (euid = ${euid})`):verdict(false,'Ditolak: euid = alice, bukan '+owner)}</p>${!s&&p==='passwd'?'<p class="note">Tanpa setuid, passwd tidak bisa menyimpan password baru alice. Itulah alasan setuid ada.</p>':''}${s&&p==='diary'?'<p class="note">Setuid memberi alice hak bob selama program berjalan. Karena itu program setuid harus dipercaya dan dibuat minimal.</p>':''}`;}
+  $$('select',el).forEach(i=>i.onchange=upd);upd();});
+
+/* ===== 4.3 ring ===== */
+W('w-ring',`<div class="ctl"><label>proses berjalan di ring: <b id="rg-v"></b><input id="rg-r" type="range" min="0" max="7" value="2"></label></div><div class="out" id="rg-o"></div>`,el=>{
+  function upd(){const r=+$('#rg-r').value;$('#rg-v').textContent=r;$('#rg-o').innerHTML=`<div class="cellrow" style="grid-template-columns:repeat(8,1fr)">${Array.from({length:8},(_,i)=>`<div class="blk ${i===r?'c1 on':i>r?'c3':''}">ring ${i}</div>`).join('')}</div><p style="margin-top:8px">Ring ${r} memiliki hak ring ${r}${r<7?' sampai ring 7':''}. Hak ring 0–${Math.max(0,r-1)} ${r===0?'(tidak ada yang lebih dalam)':'tidak dimiliki'}.</p><p class="mono" style="font-size:13px">Jika j &lt; i maka Dᵢ ⊆ Dⱼ: angka lebih kecil = lebih berkuasa. Apa pun yang boleh ring 5, boleh juga ring 2. Hardware x86 punya 4 ring; OS umumnya memakai ring 0 (kernel) dan ring 3 (user).</p>`;}
+  $('#rg-r').oninput=upd;upd();});
+
+/* ===== 4.4 access matrix (Soal 5) ===== */
+W('w-matrix',`<div class="out" id="mx-t"></div><div class="ctl" style="margin-top:10px"><label>objek<select id="mx-o">${['F1','F2','F3','printer'].map(o=>`<option>${o}</option>`).join('')}</select></label><label>operasi<select id="mx-p">${['read','write','execute','print'].map(o=>`<option>${o}</option>`).join('')}</select></label><button class="b pri" id="mx-g">Coba jalankan</button><button class="b" id="mx-r">Reset ke D1</button></div><div id="mx-sw" class="ctl" style="margin-top:8px"></div><ol class="steps" id="mx-l" style="margin-top:10px"></ol>`,el=>{
+  const doms=['D1','D2','D3','D4'],cols=['F1','F2','F3','printer','D1','D2','D3','D4'];
+  const M={D1:{F1:'read',F3:'read',D2:'switch'},D2:{printer:'print',D3:'switch',D4:'switch'},D3:{F2:'read',F3:'execute'},D4:{F1:'read, write',F3:'read, write',D1:'switch'}};
+  let cur='D1',log=[];
+  function draw(){
+    $('#mx-t').innerHTML=`<div class="scroll"><table class="t"><tr><th>Domain</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${doms.map(d=>`<tr style="${d===cur?'background:color-mix(in srgb,var(--accent) 18%,transparent)':''}"><td><b>${d}</b>${d===cur?' ◀ proses di sini':''}</td>${cols.map(c=>`<td>${M[d][c]||'–'}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    const sw=Object.keys(M[cur]).filter(k=>M[cur][k]==='switch');
+    $('#mx-sw').innerHTML=sw.length?'<span style="font-size:13px;color:var(--ink2)">Hak switch di baris ini:</span>'+sw.map(d=>`<button class="b" data-s="${d}">switch ke ${d}</button>`).join(''):'<span style="font-size:13px;color:var(--ink2)">Domain ini tidak punya hak switch.</span>';
+    $('#mx-l').innerHTML=log.map(x=>`<li class="done">${x}</li>`).join('')||'<li>Belum ada langkah. Tujuan: write ke F3.</li>';
+    $$('[data-s]',el).forEach(b=>b.onclick=()=>{log.push(`Sel (${cur}, ${b.dataset.s}) = switch → pindah ke <b>${b.dataset.s}</b>.`);cur=b.dataset.s;draw();});}
+  $('#mx-g').onclick=()=>{const o=$('#mx-o').value,p=$('#mx-p').value,cell=M[cur][o]||'';const ok=cell.split(', ').includes(p);
+    log.push(`Di ${cur}: ${p} ${o}? Sel (${cur}, ${o}) = ${cell||'–'} → ${ok?'<span style="color:var(--ok)">diizinkan</span>':'<span style="color:var(--bad)">ditolak</span>'}.${ok&&o==='F3'&&p==='write'?' <b>Tujuan tercapai.</b>':''}`);draw();};
+  $('#mx-r').onclick=()=>{cur='D1';log=[];draw();};draw();});
+
+/* ===== 4.5 ACL vs capability ===== */
+W('w-aclcap',`<div class="ctl">${segs([['acl','Lihat sebagai ACL (kolom)'],['cap','Lihat sebagai capability list (baris)']])}<button class="b pri" id="ac-x">Cabut read bob atas grades.txt</button><button class="b" id="ac-r">Reset</button></div><div class="out" id="ac-o"></div>`,el=>{
+  const doms=['alice','bob','carol'],objs=['grades.txt','notes.txt','printer'];
+  let M,view='acl',msg;const init=()=>{M={alice:{'grades.txt':'read, write','notes.txt':'read','printer':'print'},bob:{'grades.txt':'read','notes.txt':'read, write'},carol:{'notes.txt':'read','printer':'print'}};msg='';};
+  const set=seg(el,v=>{view=v;draw();});set('acl');
+  function draw(){
+    $('#ac-o').innerHTML=`<div class="scroll"><table class="t"><tr><th>domain</th>${objs.map((o,j)=>`<th style="${view==='acl'&&j===0?'background:color-mix(in srgb,var(--c2) 25%,transparent)':''}">${o}</th>`).join('')}</tr>${doms.map((d,i)=>`<tr style="${view==='cap'&&i===1?'background:color-mix(in srgb,var(--c2) 25%,transparent)':''}"><td>${d}</td>${objs.map(o=>`<td ${view==='acl'&&o==='grades.txt'?'style="background:color-mix(in srgb,var(--c2) 25%,transparent)"':''}>${M[d][o]||'–'}</td>`).join('')}</tr>`).join('')}</table></div>
+    <p class="mono" style="font-size:13px">${view==='acl'?'ACL untuk grades.txt = '+doms.filter(d=>M[d]['grades.txt']).map(d=>d+': '+M[d]['grades.txt']).join('; '):'C-list bob = '+Object.keys(M.bob).map(o=>o+': '+M.bob[o]).join('; ')}</p><p>${msg}</p>
+    <div class="grid2" style="margin-top:8px">${[['Reacquisition','Capability kedaluwarsa berkala; proses harus mengambil lagi. Mudah, tetapi berlaku di putaran berikutnya (tidak seketika).'],['Back-pointers','Tiap objek menyimpan daftar pemegang capability-nya. Selektif tetapi mahal dirawat.'],['Indirection','Capability menunjuk entri tabel global, bukan objek. Hapus entri = semua pemegang tercabut sekaligus (tidak selektif).'],['Keys','Capability membawa kunci yang dicocokkan dengan master key objek. Ganti master key = semua kunci lama gagal.']].map(x=>`<div class="note"><b>${x[0]}</b><br>${x[1]}</div>`).join('')}</div>`;}
+  $('#ac-x').onclick=()=>{
+    if(view==='acl'){delete M.bob['grades.txt'];msg=verdict(true,'Selesai, 1 langkah')+' Entri “bob: read” dihapus dari ACL grades.txt. Akses berikutnya diperiksa terhadap ACL itu, jadi berlaku seketika.';}
+    else{msg=verdict(false,'Sulit')+' Capability bob tersebar di C-list banyak domain atau proses (dan bisa sudah disalin). Harus dicari dahulu di seluruh sistem. Pilih salah satu dari empat skema di bawah.';}draw();};
+  $('#ac-r').onclick=()=>{init();draw();};init();draw();});
+
+/* ===== 5.1 CIA ===== */
+W('w-cia',`<p style="font-size:14px;color:var(--ink2)">Insiden dari Kuis Soal 1. Pilih properti yang dilanggar.</p><div id="ci-o"></div>`,el=>{
+  const I=[['Penyerang menyadap Wi-Fi terbuka kampus dan memperoleh password mahasiswa.','C','Data dibaca pihak tak berwenang; tidak ada yang berubah atau hilang.','Enkripsi lalu lintas (TLS/WPA3/VPN)'],['Mahasiswa mengubah nilainya sendiri tanpa izin.','I','Data diubah tanpa otorisasi sehingga tak bisa dipercaya lagi.','Kontrol akses tulis + audit log + hash/signature'],['Ransomware mengenkripsi seluruh file server; dosen tidak bisa membuka data nilai.','A','Data masih ada tetapi layanan/data tidak tersedia bagi pengguna sah.','Backup offline/terpisah, redundansi, least privilege']];
+  const names={C:'Confidentiality',I:'Integrity',A:'Availability'};const ans={};
+  function draw(){$('#ci-o').innerHTML=I.map((x,i)=>`<div class="q"><p class="qt">${i+1}. ${x[0]}</p><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${['C','I','A'].map(k=>`<button class="opt${ans[i]?(k===x[1]?' ok':ans[i]===k?' bad':''):''}" data-i="${i}" data-k="${k}" ${ans[i]?'disabled':''}>${names[k]}</button>`).join('')}</div>${ans[i]?`<p class="exp"><b>${names[x[1]]}.</b> ${x[2]} Mekanisme: ${x[3]}.</p>`:''}</div>`).join('');
+    $$('.opt',el).forEach(b=>b.onclick=()=>{ans[b.dataset.i]=b.dataset.k;draw();});}draw();});
+
+/* ===== 5.2 serangan ===== */
+W('w-attack',`<div class="ctl">${segs([['mas','Masquerading'],['rep','Replay'],['mitm','Man-in-the-middle'],['ses','Session hijacking'],['prv','Privilege escalation']])}</div><div class="out" id="at-o"></div>`,el=>{
+  const A={mas:{t:'Berpura-pura menjadi pihak sah, misalnya situs palsu yang mirip. Penerima mengira berbicara dengan pengirim asli.',n:'Penyerang mengaku sebagai pengirim.',arr:[['A','R','kirim "aku pengirim"']]},
+  rep:{t:'Menangkap paket yang sah di jaringan lalu mengirimnya ulang.',n:'Penyerang menyadap lalu memutar ulang.',arr:[['S','R','paket sah'],['S','A','disalin'],['A','R','dikirim ulang']]},
+  mitm:{t:'Evil twin: wifi publik bernama mirip. Penyerang duduk di aliran data, menyamar sebagai pengirim bagi penerima dan sebagai penerima bagi pengirim, dan bisa mengubah dua arah.',n:'Fokusnya menyadap dan meneruskan.',arr:[['S','A','pesan'],['A','R','pesan (diubah?)']]},
+  ses:{t:'Mengambil alih sesi yang sudah terautentikasi, misalnya dengan mencuri cookie sesi, sehingga login dilewati.',n:'Memakai sesi valid milik korban.',arr:[['S','R','login + sesi'],['A','R','pakai cookie sesi curian']]},
+  prv:{t:'Memperoleh hak lebih dari yang seharusnya (user menjadi admin/root), misalnya lewat bug pada program setuid.',n:'Hak naik dari user ke root.',arr:[['U','R','user → root']]}};
+  let k='mas';const set=seg(el,v=>{k=v;draw();});set('mas');
+  function draw(){const a=A[k];const pos={S:[60,60],R:[340,60],A:[200,150],U:[60,60]};const label={S:'pengirim',R:'penerima',A:'penyerang',U:'user'};
+    const nodes=k==='prv'?['U','R']:['S','R','A'];
+    $('#at-o').innerHTML=`<svg viewBox="0 0 400 190" role="img" aria-label="Aliran pesan pada ${k}" style="width:100%;max-width:520px;height:auto"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>${nodes.map(n=>`<rect x="${pos[n][0]-40}" y="${pos[n][1]-18}" width="80" height="36" rx="6" fill="var(--surface2)" stroke="${n==='A'?'var(--bad)':'currentColor'}"/><text x="${pos[n][0]}" y="${pos[n][1]+4}" text-anchor="middle" font-size="12" fill="currentColor">${k==='prv'&&n==='R'?'root':label[n]}</text>`).join('')}${a.arr.map((r,i)=>{const [x1,y1]=pos[r[0]],[x2,y2]=pos[r[1]];const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;const off=i*14-((a.arr.length-1)*7);
+      return `<line x1="${x1+ux*42}" y1="${y1+uy*20+off}" x2="${x2-ux*42}" y2="${y2-uy*20+off}" stroke="${r[0]==='A'?'var(--bad)':'currentColor'}" stroke-width="1.8" marker-end="url(#ar)"/><text x="${(x1+x2)/2}" y="${(y1+y2)/2+off-5}" text-anchor="middle" font-size="10" fill="currentColor">${r[2]}</text>`;}).join('')}</svg><p>${a.t}</p>`;}
+  draw();});
+
+/* ===== 5.3 buffer overflow ===== */
+W('w-bof',`<div class="ctl"><label>panjang argv[1]: <b id="bo-v"></b> karakter<input id="bo-l" type="range" min="0" max="400" value="400" style="width:280px"></label><label>isi input<select id="bo-m"><option value="junk">'A' berulang (sembarang)</option><option value="craft">dirancang penyerang</option></select></label><label>stack non-executable (NX)<select id="bo-n"><option value="0">mati</option><option value="1">aktif</option></select></label></div><div class="out" id="bo-o"></div>`,el=>{
+  const BUF=256,SAVED=16;
+  function upd(){const L=+$('#bo-l').value,m=$('#bo-m').value,nx=$('#bo-n').value==='1';$('#bo-v').textContent=L;
+    const over=Math.max(0,L-BUF),ret=L>BUF+SAVED;const unit=16;const cells=[];
+    for(let i=0;i<BUF/unit;i++){const used=i*unit<L;cells.push(['buffer[' + i*unit + '…]',used?'c1':'',false]);}
+    const sv=L>BUF;cells.push(['variabel lain / saved frame pointer',sv?'c2':'',sv]);cells.push(['return address',ret?'c5':'',ret]);
+    let out;
+    if(L<=BUF)out=verdict(true,'Aman: seluruh input muat di buffer')+' (strcpy menambah \\0 di akhir; panjang 256 pun sudah menimpa 1 byte).';
+    else if(!ret)out=verdict(null,'Memori di atas buffer rusak')+' Variabel lain atau saved frame pointer tertimpa: perilaku program menjadi salah atau crash.';
+    else if(m==='junk')out=verdict(false,'Return address tertimpa sampah → segmentation fault')+' Saat return, CPU melompat ke alamat tak valid dan OS mematikan proses (DoS/crash).';
+    else if(nx)out=verdict(null,'Lompatan ke buffer ditolak oleh NX bit')+' CPU menolak mengeksekusi kode dari page non-executable. (Teknik lain seperti return-oriented programming masih mungkin.)';
+    else out=verdict(false,'Code injection berhasil')+' Return address menunjuk ke dalam buffer: NOP sled meluncur ke shellcode, yang berjalan dengan hak akses pemilik proses.';
+    $('#bo-o').innerHTML=`<div class="grid2" style="grid-template-columns:minmax(0,260px) minmax(0,1fr)"><div class="cellrow" style="grid-template-columns:1fr"><div class="mono" style="font-size:11px;color:var(--ink2)">alamat rendah ↓ (stack tumbuh turun, penyalinan naik)</div>${cells.map(c=>`<div class="blk ${c[1]}" style="min-height:${c[2]||c[0].startsWith('return')?34:20}px;font-size:11px">${c[0]}</div>`).join('')}<div class="mono" style="font-size:11px;color:var(--ink2)">alamat tinggi ↑</div></div>
+    <div><table class="t"><tr><th>Ukuran buffer</th><td class="mono">${BUF} byte</td></tr><tr><th>Input</th><td class="mono">${L} byte</td></tr><tr><th>Kelebihan</th><td class="mono"><b>${over} byte</b> menimpa memori di atas buffer</td></tr></table>${m==='craft'&&ret?`<p class="mono" style="font-size:12px;margin-top:8px">isi: [NOP sled][shellcode][padding][alamat buffer]</p>`:''}<p style="margin-top:8px">${out}</p><p class="mono" style="font-size:12px">Perbaikan: strncpy atau cek strlen(argv[1]) dulu.</p></div></div>`;}
+  $$('input,select',el).forEach(i=>i.oninput=upd);$$('select',el).forEach(i=>i.onchange=upd);upd();});
+
+/* ===== 5.4 RSA ===== */
+W('w-rsa',`<div class="ctl"><label>p (prima)<input id="rs-p" type="number" value="7"></label><label>q (prima)<input id="rs-q" type="number" value="13"></label><label>kₑ<input id="rs-e" type="number" value="5"></label><label>pesan m<input id="rs-m" type="number" value="69"></label><label>hash mainan h (untuk tanda tangan)<input id="rs-h" type="number" value="42"></label></div><div class="out" id="rs-o"></div>`,el=>{
+  function upd(){const p=+$('#rs-p').value,q=+$('#rs-q').value,e=+$('#rs-e').value,m=+$('#rs-m').value,h=+$('#rs-h').value;const n=p*q,phi=(p-1)*(q-1);
+    let err='';if(!isPrime(p)||!isPrime(q)||p===q)err='p dan q harus bilangan prima berbeda.';else if(e<2||e>=phi||gcd(e,phi)!==1)err=`kₑ harus 1 < kₑ < ${phi} dan relatif prima dengan ${phi}.`;else if(m>=n||h>=n)err=`m dan h harus lebih kecil dari N = ${n}.`;
+    if(err){$('#rs-o').innerHTML=verdict(false,err);return;}
+    const d=modinv(e,phi),c=modpow(m,e,n),back=modpow(c,d,n),s=modpow(h,d,n),v=modpow(s,e,n);
+    $('#rs-o').innerHTML=`<table class="t"><tr><th>N = p × q</th><td class="mono">${p} × ${q} = <b>${n}</b></td></tr><tr><th>φ = (p−1)(q−1)</th><td class="mono">${p-1} × ${q-1} = <b>${phi}</b></td></tr><tr><th>kd: kₑ·kd mod φ = 1</th><td class="mono">${e} × ${d} = ${e*d} = ${Math.floor(e*d/phi)} × ${phi} + 1 → <b>kd = ${d}</b></td></tr><tr><th>Kunci</th><td class="mono">publik (${e}, ${n}) · privat (${d}, ${n})</td></tr></table>
+    <div class="grid2" style="margin-top:10px"><div class="note"><b>Enkripsi</b><br><span class="mono">c = ${m}^${e} mod ${n} = <b>${c}</b><br>m = ${c}^${d} mod ${n} = <b>${back}</b> ${back===m?'✓':'✗'}</span></div><div class="note"><b>Tanda tangan</b><br><span class="mono">s = h^kd = ${h}^${d} mod ${n} = <b>${s}</b><br>verifikasi s^kₑ mod N = ${v} ${v===h?'= h ✓ sah':'≠ h ✗'}</span></div></div>
+    <p class="mono" style="font-size:13px">Default (p=7, q=13, kₑ=5, m=69) = contoh slide: 69⁵ mod 91 = 62. Cara tangan: 69² = 4761 ≡ 29; 69⁴ ≡ 29² = 841 ≡ 22; 69⁵ ≡ 22 × 69 = 1518 ≡ 62 (mod 91). Pada N sekecil ini penyerang memfaktorkan N seketika; kunci nyata memakai N ≥ 2048 bit.</p>`;}
+  $$('input',el).forEach(i=>i.oninput=upd);upd();});
+
+/* ===== 5.4 update: hash vs signature ===== */
+W('w-update',`<div class="ctl"><span>${segs([['hash','Pertahanan: hash SHA-256 di mirror yang sama'],['sig','Pertahanan: tanda tangan digital']])}</span></div><div class="ctl" style="margin-top:8px"><label style="display:flex;grid-template-columns:none;gap:6px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" id="up-t">penyerang mengganti update dengan versi berbahaya</label><label style="display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" id="up-h">penyerang juga mengganti hash/tanda tangan</label></div><div class="out" id="up-o"></div>`,el=>{
+  let mode='hash';const set=seg(el,v=>{mode=v;upd();});set('hash');
+  function upd(){const t=$('#up-t').checked,h=$('#up-h').checked;let steps,res;
+    if(mode==='hash'){steps=[['Mirror','menyimpan update.bin + hash H = SHA-256(update)'],['PC','mengunduh keduanya, menghitung SHA-256(unduhan)','dan membandingkan dengan H']];
+      if(!t)res=verdict(true,'Diterima, dan memang asli')+' (tetapi PC tidak punya bukti siapa pembuatnya).';
+      else if(!h)res=verdict(true,'Ditolak: hash tidak cocok')+' Penyerang ceroboh: lupa mengganti hash.';
+      else res=verdict(false,'DITERIMA: update berbahaya lolos')+' Penyerang menghitung SHA-256 update palsu (algoritma publik, tanpa rahasia) dan menaruhnya di samping. Hash dan file berasal dari server yang sama, jadi tidak ada pembeda.';}
+    else{steps=[['Vendor','h = SHA-256(update); s = h^kd mod N (kunci privat); publikasi update + s'],['PC','h′ = SHA-256(unduhan); h″ = s^ke mod N (kunci publik vendor)','terima hanya jika h′ = h″']];
+      if(!t&&!h)res=verdict(true,'Diterima: valid dan asli dari vendor');
+      else if(t&&!h)res=verdict(true,'Ditolak: h′ ≠ h″')+' File berubah sehingga hash-nya berubah; tanda tangan lama tidak cocok.';
+      else res=verdict(true,'Ditolak: tanda tangan tidak valid')+' Penyerang tidak punya kunci privat vendor, jadi tidak bisa membuat s yang lolos s^ke mod N = h′.';}
+    $('#up-o').innerHTML=`<ol class="steps">${steps.map((s,i)=>`<li class="cur"><b>${s[0]}</b>${s.slice(1).join(' ')}</li>`).join('')}</ol><p style="margin-top:10px">${res}</p>${mode==='sig'?'<p class="note">Syarat: PC harus sudah memegang kunci publik vendor yang tepercaya (tertanam di OS atau lewat sertifikat CA). Update tidak rahasia, jadi enkripsi tidak diperlukan, hanya autentikasi dan integritas.</p>':''}`;}
+  $$('input[type=checkbox]',el).forEach(i=>i.onchange=upd);upd();});
+
+/* ===== 5.5 salt + TLS ===== */
+W('w-salt',`<h4>Kenapa salt penting (hash mainan 32-bit, bukan SHA-256)</h4><div class="ctl"><label>password alice dan bob (sama)<input id="sl-p" type="text" value="rahasia123"></label><label style="display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" id="sl-s" checked>pakai salt</label><button class="b" id="sl-n">Salt baru</button></div><div class="out" id="sl-o"></div>`,el=>{
+  let sa=['x9Qk','Lm2z'];
+  function upd(){const p=$('#sl-p').value,on=$('#sl-s').checked;const H=(s)=>hashStr(s+p).toString(16).padStart(8,'0');
+    const lines=['alice','bob'].map((u,i)=>`${u}:${on?sa[i]+'$':''}${on?H(sa[i]):hashStr(p).toString(16).padStart(8,'0')}`);const same=lines[0].split(':')[1].split('$').pop()===lines[1].split(':')[1].split('$').pop();
+    $('#sl-o').innerHTML=`<pre class="code">/etc/shadow (hanya root yang bisa membaca)\n${lines.join('\n')}</pre><p>${same?verdict(false,'Hash alice = hash bob')+' Penyerang yang punya tabel hash precomputed memecahkan keduanya sekaligus, dan tahu mereka memakai password yang sama.':verdict(true,'Hash berbeda walau password sama')+' Tabel precomputed (rainbow table) tidak berguna; tiap password harus diserang sendiri.'}</p>`;}
+  $('#sl-p').oninput=upd;$('#sl-s').onchange=upd;$('#sl-n').onclick=()=>{const r=()=>Math.random().toString(36).slice(2,6);sa=[r(),r()];upd();};upd();});
+W('w-tls',`<h4>TLS dalam empat langkah</h4><div class="ctl"><button class="b" id="tl-b">◀</button><button class="b pri" id="tl-f">Langkah berikutnya ▶</button></div><ol class="steps" id="tl-l" style="margin-top:10px"></ol>`,el=>{
+  const S=[['Client hello','Browser menghubungi server.'],['Sertifikat','Server mengirim sertifikat (public key yang ditandatangani CA). Browser memverifikasi dengan kunci root CA bawaannya, sehingga yakin berbicara dengan server yang benar dan bukan penyerang MitM.'],['Pertukaran kunci','Kriptografi asimetris dipakai untuk menyepakati kunci sesi (berat, tetapi hanya sekali).'],['Sesi','Data selanjutnya dienkripsi dengan kunci sesi simetris (cepat, misalnya AES).']];let k=0;
+  function d(){$('#tl-l').innerHTML=S.map((s,i)=>`<li class="${i===k?'cur':i<k?'done':''}"><b>${i+1}</b><b style="color:var(--ink)">${s[0]}.</b> ${s[1]}</li>`).join('');}
+  $('#tl-f').onclick=()=>{k=Math.min(3,k+1);d();};$('#tl-b').onclick=()=>{k=Math.max(0,k-1);d();};d();});
+
+/* ===== 6.1 hypervisor ===== */
+W('w-hyp',`<div class="ctl">${segs([['0','Tipe 0'],['1','Tipe 1'],['2','Tipe 2']])}</div><div class="out" id="hy-o"></div><div class="scroll"><table class="t" style="margin-top:12px"><tr><th>Jenis</th><th>VMM berjalan di</th><th>Guest diubah?</th><th>CPU sama?</th><th>Contoh</th></tr><tr><td>Tipe 0</td><td>firmware</td><td>tidak</td><td>ya</td><td>IBM LPAR, Oracle LDOM</td></tr><tr><td>Tipe 1</td><td>bare metal (kernel mode)</td><td>tidak</td><td>ya</td><td>ESXi, Xen, KVM, Hyper-V</td></tr><tr><td>Tipe 2</td><td>proses di host OS</td><td>tidak</td><td>ya</td><td>VirtualBox, VMware Workstation</td></tr><tr><td>Paravirtualization</td><td>kernel mode</td><td>ya</td><td>ya</td><td>Xen (lama)</td></tr><tr><td>Language VM</td><td>proses (JVM, CLR)</td><td>n/a (bytecode)</td><td>tidak</td><td>Java, .NET</td></tr><tr><td>Emulation</td><td>proses</td><td>tidak</td><td>tidak, lambat</td><td>QEMU, console emulator</td></tr><tr><td>Containment</td><td>tanpa VMM, satu kernel</td><td>n/a</td><td>ya</td><td>Docker, Solaris zones, BSD jails</td></tr></table></div>`,el=>{
+  const T={0:{s:['guest 1 · guest 2 · guest 3','VMM di firmware','hardware (CPU, memori, I/O dibagi per guest)'],n:'Pembagian hardware dibuat di firmware sebelum OS di-load. Tiap guest punya hardware khusus; I/O jadi tantangan.'},1:{s:['guest 1 · guest 2 · guest 3','hypervisor tipe 1 (kernel mode, punya driver sendiri)','hardware'],n:'Bare metal, tidak ada OS di bawahnya, jadi hypervisor harus membawa device driver sendiri. Dipakai di cloud dan data center.'},2:{s:['guest 1 · guest 2','VMM sebagai proses biasa · app lain','host OS (Windows/macOS/Linux)','hardware'],n:'VMM hanya aplikasi, host OS tidak tahu ia menjalankan guest. Tidak perlu mengubah host, tetapi biasanya lebih lambat.'}};
+  const set=seg(el,v=>{draw(v);});function draw(v){const t=T[v];$('#hy-o').innerHTML=`<div class="stackbox">${t.s.map((x,i)=>`<div class="blk ${i===0?'c1':i===t.s.length-1?'c4':'c3'}">${x}</div>`).join('')}</div><p style="margin-top:8px">${t.n}</p>`;}set('2');draw('2');});
+
+/* ===== 6.2 building blocks ===== */
+W('w-blocks',`<div class="ctl">${segs([['te','Trap-and-emulate'],['bt','Binary translation'],['hw','Dukungan hardware (VT-x/AMD-V)']])}</div><div class="out" id="bl-o"></div><div class="note" style="margin-top:10px"><b>Nested page tables.</b> guest virtual <span class="mono">0x0040_1000</span> → (page table guest) → guest physical <span class="mono">0x0012_3000</span> → (NPT milik VMM) → host physical <span class="mono">0x7a39_3000</span>. Akibatnya bisa lebih banyak TLB miss sehingga lebih lambat.</div>`,el=>{
+  const I=[['add eax, ebx','instruksi biasa'],['cli','privileged (matikan interrupt)'],['popf','instruksi khusus x86: tidak men-trap di user mode'],['mov cr3, eax','privileged (ganti page table)']];
+  const R={te:[['native',1,true],['trap → VMM meniru',1000,true],['TIDAK men-trap, hanya sebagian flag berubah diam-diam',1,false],['trap → VMM meniru',1000,true]],bt:[['native',1,true],['diterjemahkan: vcpu.IF = 0 (cache)',20,true],['diterjemahkan: ubah flag di VCPU',20,true],['diterjemahkan',20,true]],hw:[['native',1,true],['jalan di guest mode',1,true],['jalan di guest mode',1,true],['jalan di guest mode (NPT)',1,true]]};
+  let k='te';const set=seg(el,v=>{k=v;draw();});set('te');
+  function draw(){const r=R[k],tot=r.reduce((a,x)=>a+x[1],0),ok=r.every(x=>x[2]);
+    $('#bl-o').innerHTML=`<table class="t"><tr><th>instruksi guest kernel</th><th>yang terjadi</th><th class="num">biaya*</th></tr>${I.map((x,i)=>`<tr><td><span class="mono">${x[0]}</span><br><small style="color:var(--ink2)">${x[1]}</small></td><td>${r[i][2]?r[i][0]:'<span style="color:var(--bad)">'+r[i][0]+'</span>'}</td><td class="num">${r[i][1]}</td></tr>`).join('')}</table><p>Total biaya ${tot} · ${ok?verdict(true,'Semua benar'):verdict(false,'Salah: kernel guest mengira interrupt aktif/mati padahal tidak')}</p><p class="mono" style="font-size:12px">*satuan ilustrasi dari slide: native ≈ 1, trap/VM exit ≈ 1000, terjemahan inline ≈ 20. Booting Windows XP sebagai guest dengan binary translation: sekitar 5% lebih lambat dari native.</p>`;}draw();});
+
+/* ===== 6.3 container ===== */
+W('w-cont',`<div class="ctl">${segs([['vm','Virtual machine'],['ct','Container']])}</div><div class="out" id="co-o"></div>`,el=>{
+  let k='vm';const set=seg(el,v=>{k=v;draw();});set('vm');
+  function draw(){const vm=k==='vm';$('#co-o').innerHTML=`<div class="grid2"><div class="stackbox">${(vm?['app A · app B','guest OS A · guest OS B (dua kernel)','hypervisor','hardware']:['app A · app B (zone/container)','satu kernel bersama + namespaces + cgroups','hardware']).map((x,i,a)=>`<div class="blk ${i===0?'c1':i===a.length-1?'c4':'c3'}">${x}</div>`).join('')}</div>
+    <table class="t"><tr><th></th><th>VM</th><th>Container</th></tr><tr><td>Kernel</td><td>satu per VM</td><td>satu, dibagi</td></tr><tr><td>Start</td><td>puluhan detik</td><td>&lt; 1 detik</td></tr><tr><td>Ukuran</td><td>GB</td><td>MB</td></tr><tr><td>OS lain?</td><td>ya</td><td>tidak</td></tr><tr><td>Isolasi</td><td>kuat</td><td>lebih lemah</td></tr></table></div><p class="note"><b>namespaces</b> = apa yang bisa dilihat (proses, file, jaringan); <b>cgroups</b> = apa yang bisa dipakai (CPU, memori).</p>`;}draw();});
+
+/* ===== 6.4 overcommit ===== */
+W('w-oc',`<div class="ctl"><label>jumlah guest (@ 8 GB): <b id="oc-v"></b><input id="oc-n" type="range" min="1" max="6" value="4"></label><label>working set tiap guest (GB): <b id="oc-wv"></b><input id="oc-w" type="range" min="1" max="8" step="0.5" value="5"></label><label style="display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" id="oc-b">ballooning</label><label style="display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" id="oc-d">de-duplication</label></div><div class="out" id="oc-o"></div>`,el=>{
+  function upd(){const n=+$('#oc-n').value,w=+$('#oc-w').value,b=$('#oc-b').checked,d=$('#oc-d').checked;$('#oc-v').textContent=n;$('#oc-wv').textContent=w;
+    const prom=n*8;let need=b?n*w:n*Math.min(8,w+1.5);const save=d?(n-1)*1.5:0;need=Math.max(0,need-save);const ok=need<=16;
+    $('#oc-o').innerHTML=`<div class="bar" style="height:36px"><div class="${ok?'c3':'c2'}" style="width:${Math.min(100,need/32*100)}%">butuh ${N(need)} GB</div><div style="position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--ink)"></div></div><div class="mono" style="font-size:12px;display:flex;justify-content:space-between"><span>0</span><span>16 GB RAM host</span><span>32</span></div>
+    <p>Dijanjikan ke guest: <b>${prom} GB</b> di host 16 GB. ${prom<=16?'Belum overcommit.':ok?verdict(true,'Overcommit aman: kebutuhan nyata '+N(need)+' GB ≤ 16 GB'):verdict(false,'Kebutuhan '+N(need)+' GB > 16 GB → VMM terpaksa double paging (lambat, bisa dua kali I/O untuk page yang sama)')}</p>
+    <p class="mono" style="font-size:12px">Asumsi ilustrasi: tanpa ballooning VMM tidak tahu page mana yang idle, jadi tiap guest menahan working set + 1,5 GB cache; de-dup menghemat 1,5 GB per guest tambahan (OS identik).</p>`;}
+  $$('input',el).forEach(i=>{i.oninput=upd;i.onchange=upd;});upd();});
+
+/* ===== 6.5 live migration ===== */
+W('w-mig',`<div class="ctl"><label>memori guest (GB)<select id="mg-m"><option>2</option><option selected>8</option><option>32</option></select></label><label>jaringan (Gb/s)<select id="mg-l"><option>1</option><option selected>10</option></select></label><label>laju dirty (MB/s)<select id="mg-d"><option>20</option><option selected>200</option><option>1500</option></select></label></div><div class="out" id="mg-o"></div>`,el=>{
+  function upd(){const mem=+$('#mg-m').value*1024,bw=+$('#mg-l').value*125,dr=+$('#mg-d').value;let rem=mem,rounds=[],t=0;
+    for(let i=0;i<30;i++){const dt=rem/bw;rounds.push([i+1,rem,dt]);t+=dt;rem=Math.min(mem,dr*dt);if(rem<=64)break;}
+    const last=rem,down=last/bw,conv=last<=64;
+    $('#mg-o').innerHTML=`<table class="t"><tr><th>putaran</th><th class="num">dikirim (MB)</th><th class="num">waktu (s)</th></tr>${rounds.map(r=>`<tr><td>${r[0]}</td><td class="num">${N(r[1])}</td><td class="num">${N(r[2])}</td></tr>`).join('')}</table><p>Sisa dirty ${N(last)} MB → guest dibekukan ${N(down)} s untuk salinan terakhir. ${conv?verdict(true,'Konvergen: downtime '+N(down*1000)+' ms'):verdict(false,'Tidak konvergen (laju dirty ≥ bandwidth): downtime besar')}</p><p class="mono" style="font-size:12px">Syarat konvergen: link lebih cepat daripada laju dirty. 1 Gb/s ≈ 125 MB/s. Berhenti bila sisa ≤ 64 MB atau 30 putaran.</p>`;}
+  $$('select',el).forEach(i=>i.onchange=upd);upd();});
+
+/* ===== kuis & esai ===== */
+quiz('quiz-MM',BANK.filter(b=>b.t==='MM'),true);
+quiz('quiz-VM',BANK.filter(b=>b.t==='VM'),true);
+quiz('quiz-FS',EXTRA.FS);quiz('quiz-PR',EXTRA.PR);quiz('quiz-SC',EXTRA.SC);quiz('quiz-VMM',EXTRA.VMM);
+[1,2,3,4,5,6].forEach(k=>essay('soal-'+k,k));
+
+/* ===== penanda navigasi ===== */
+(function(){const links=$$('nav.top a'),secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  if(!('IntersectionObserver' in window))return;
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-20% 0px -70% 0px'});
+  secs.forEach(s=>s&&io.observe(s));})();
+/* ===== Soal dari Bundel Soal HMIF 2025/2026 ===== */
+Object.assign(ESSAY,{
+m1:{src:'UTS 2006/2007 · Soal 2',title:'Waktu akses rata-rata dengan cache',text:'Memori utama 1000 ns, cache 100 ns, cache hit ratio 10%. Berapa waktu akses memori rata-rata?',
+ ans:`<p>EAT = 0,1 × 100 + 0,9 × 1000 = 10 + 900 = <b>910 ns</b>.</p><p class="mono" style="font-size:13px">Jika miss harus mengecek cache dulu: 0,1 × 100 + 0,9 × (100 + 1000) = 1000 ns. Tulis asumsi yang kamu pakai. Pola yang sama dengan rumus TLB: α(ε+m) + (1−α)(ε+2m).</p>`},
+m2:{src:'UTS 2006/2007 · Soal 5 dan UTS 2010/2011 K2 · Soal 4',title:'Paging dua level 32-bit',text:'Memori virtual 32 bit, paging 2 level: 10 bit level 1, 10 bit level 2, 12 bit offset. (a) Berapa page size jika satu alamat menunjuk satuan 8 bit (1 byte)? (b) Ukuran page table level 1 dan level 2 (asumsikan ukuran entri yang sesuai). (c) Jelaskan translasi alamat virtual ke fisik. (Versi UTS K2 menulis “1 bit untuk level 1”, jumlahnya 23 bit, kemungkinan salah ketik dari 10.)',
+ ans:`<ol><li>Page size = 2<sup>12</sup> × 1 byte = <b>4096 byte (4 KB)</b>.</li><li>Asumsi entri 4 byte (nomor frame + bit valid/proteksi). Level 1: 2<sup>10</sup> × 4 = <b>4 KB</b>. Satu tabel level 2: 2<sup>10</sup> × 4 = <b>4 KB</b>. Masing-masing pas satu page. (Jika benar-benar 1 bit untuk level 1: 2 × 4 = 8 byte; level 2 tetap 4 KB.)</li><li>MMU memecah alamat menjadi p1 (10), p2 (10), d (12). Cek TLB dulu. Jika miss: PTBR → tabel level 1 diindeks p1 → alamat tabel level 2 → entri diindeks p2 → nomor frame f (bit valid dicek; invalid → page fault) → alamat fisik = f × 4096 + d. Tanpa TLB butuh tiga akses memori (dua tabel + data).</li></ol>`},
+m3:{src:'UTS 2006/2007 · Soal 6',title:'Segmentation vs paging',text:'Jelaskan perbedaan antara pengelolaan memori dengan segmentation dan paging.',
+ ans:`<table class="t"><tr><th></th><th>Paging</th><th>Segmentation</th></tr><tr><td>Satuan</td><td>page, ukuran tetap (pangkat 2)</td><td>segmen, ukuran bervariasi sesuai unit logis (kode, data, stack)</td></tr><tr><td>Terlihat programmer?</td><td>tidak, murni urusan OS/hardware</td><td>ya, mengikuti struktur program</td></tr><tr><td>Alamat</td><td>(page p, offset d) lewat page table</td><td>(segmen s, offset d) lewat segment table berisi base dan limit</td></tr><tr><td>Fragmentasi</td><td>tidak ada eksternal; internal pada page terakhir</td><td>eksternal (butuh first/best fit, compaction)</td></tr><tr><td>Proteksi dan sharing</td><td>per page</td><td>alami per unit logis (mis. kode read-only)</td></tr></table>`},
+m4:{src:'UTS 2010/2011 K1 · Soal 5',title:'Format page table',text:'Paging sederhana: page 512 byte, memori 1 MByte. Gambarkan format tabel page, ukuran entri, dan bagian-bagiannya.',
+ ans:`<p>Offset = log<sub>2</sub> 512 = <b>9 bit</b>. Jumlah frame = 2<sup>20</sup> / 2<sup>9</sup> = 2<sup>11</sup> = <b>2048 frame</b> → nomor frame <b>11 bit</b>.</p><p>Tabel diindeks nomor page (jumlah entri = jumlah page di ruang alamat logis). Tiap entri: <span class="mono">[valid 1 bit | proteksi (R/W/X) | frame number 11 bit]</span>. Contoh 1 + 3 + 11 = 15 bit, dibulatkan ke 2 byte. Alamat fisik = frame × 512 + offset (9 bit).</p>`},
+m5:{src:'UTS 2010/2011 K2 · Soal 5',title:'Nomor page dan offset, serta page fault',text:'(a) Untuk alamat virtual desimal 20000, 32768 dan 60000, hitung virtual page number dan offset untuk page 4 KB dan 8 KB. (b) Kapan page fault terjadi dan apa aksi OS?',
+ ans:`<table class="t"><tr><th>alamat</th><th>4 KB: page / offset</th><th>8 KB: page / offset</th></tr><tr><td class="mono">20000</td><td class="mono">4 / 3616</td><td class="mono">2 / 3616</td></tr><tr><td class="mono">32768</td><td class="mono">8 / 0</td><td class="mono">4 / 0</td></tr><tr><td class="mono">60000</td><td class="mono">14 / 2656</td><td class="mono">7 / 2656</td></tr></table><p style="margin-top:8px"><b>(b)</b> Page fault terjadi bila alamat legal tetapi page-nya belum ada di RAM (bit valid/present = 0). Aksi OS: trap → cek tabel internal (alamat ilegal → abort proses) → cari lokasi page di disk → ambil frame kosong (atau jalankan page replacement jika tidak ada) → baca page ke frame → update page table (frame, valid = 1) → ulangi instruksi.</p>`},
+m6:{src:'UTS 2009/2010 · Soal 4',title:'Page table paging vs virtual memory, dan LRU',text:'(a) Beda informasi di page table pada paging sederhana dan pada paging memori virtual. (b) 5 frame, reference string 1,2,3,4,2,1,5,6,2,1,2,3,7,6,3,2,1,2,3,6: berapa page fault dengan LRU?',
+ ans:`<p><b>(a)</b> Paging sederhana: cukup nomor frame (dan bit valid/proteksi), karena seluruh page proses ada di memori. Virtual memory: tambahan bit <i>present/valid</i> (ada di RAM atau tidak), <i>modified/dirty</i> bit (perlu ditulis balik atau tidak), <i>reference</i> bit (untuk LRU/clock) dan lokasi page di disk/backing store.</p><p><b>(b)</b> LRU dengan 5 frame menghasilkan <b>8 page fault</b> (pembanding: FIFO 10, OPT 7). Cek di simulator page replacement: tombol “UTS 2009/2010”.</p>`},
+m7:{src:'UTS 2011/2012 · Soal 3b',title:'Hit rate TLB yang dibutuhkan',text:'Proses 1024 page, page table di memori. Overhead membaca satu word dari page table 5 ns. TLB 32 entri, lookup 1 ns. Berapa hit rate agar rata-rata overhead menjadi 2 ns?',
+ ans:`<p>Lookup TLB selalu dilakukan (1 ns); saat miss ditambah baca page table (5 ns):</p><div class="formula">1 + (1 − h) × 5 = 2 → 1 − h = 0,2 → <b>h = 0,8 (80%)</b></div><p class="mono" style="font-size:13px">Jika miss dianggap langsung 5 ns tanpa lookup: h·1 + (1−h)·5 = 2 → h = 75%. Tulis asumsimu.</p>`},
+m8:{src:'UAS 2013/2014 · Soal 1a dan 1b',title:'Fragmentasi dan anomali Belady',text:'(a) Apa itu fragmentation? Beda internal dan external? Bagaimana menghindari atau menguranginya? (b) Apa yang Anda ketahui tentang anomali Belady?',
+ ans:`<p><b>(a)</b> Fragmentasi = memori bebas yang tidak bisa dipakai. <b>Eksternal</b>: total hole cukup tetapi terpisah-pisah (alokasi contiguous). <b>Internal</b>: blok yang dialokasikan lebih besar dari yang diminta, sisanya di dalam blok tak terpakai (page terakhir pada paging). Mengurangi: <b>paging</b> (menghapus eksternal), <b>compaction</b> (hanya untuk execution-time binding, mahal), strategi first/best-fit (worst-fit paling buruk), page lebih kecil (mengurangi internal tetapi page table membesar).</p><p><b>(b)</b> Belady's anomaly: menambah frame justru menaikkan jumlah page fault. Terjadi pada FIFO (contoh 1 2 3 4 1 2 5 1 2 3 4 5: 3 frame = 9 fault, 4 frame = 10). LRU dan OPT adalah stack algorithm sehingga tidak mengalaminya.</p>`},
+m9:{src:'UAS 2019/2020 · Soal 3',title:'Virtual address → physical address (12-bit, page 256 B)',text:'Sistem dengan virtual dan physical address 12-bit, page dan frame 256 byte. Daftar frame kosong (hexadesimal): Head → D → E → F → 10 → 11 → 1A → 1B → 2C → 4D → 243 → FFF → F45 → NIL. Page table: 1→2, 2→C, 3→A, 5→4, 6→3, 8→B, 9→0 (page 0, 4, 7 belum dialokasikan). Ubah alamat virtual berikut menjadi alamat fisik: 9EF, 111, 700, 0FF.',
+ ans:`<p>Page 256 B = 8 bit offset, 4 bit nomor page (hex: digit pertama = page, dua digit terakhir = offset).</p><table class="t"><tr><th>virtual</th><th>page / offset</th><th>hasil</th></tr><tr><td class="mono">9EF</td><td class="mono">9 / EF</td><td>page 9 → frame 0 → <b class="mono">0EF</b></td></tr><tr><td class="mono">111</td><td class="mono">1 / 11</td><td>page 1 → frame 2 → <b class="mono">211</b></td></tr><tr><td class="mono">700</td><td class="mono">7 / 00</td><td>page 7 belum ada → <b>page fault</b>. Frame dari kepala free list: D → <b class="mono">D00</b></td></tr><tr><td class="mono">0FF</td><td class="mono">0 / FF</td><td>page 0 belum ada → page fault. Kepala free list sekarang E → <b class="mono">EFF</b> (jika dikerjakan berurutan; berdiri sendiri: DFF)</td></tr></table>`},
+m10:{src:'UAS 2025/2026 · Soal 1',title:'Dynamic storage allocation',text:'Hole (MB): 100, 40, 170, 205, 300, 185. Proses (MB) berurutan: 200, 15, 185, 75, 175, 80. (a) Petakan dengan first-fit, best-fit, worst-fit. (b) Adakah proses yang gagal? Mengapa? (c) Komentar kelebihan dan kekurangan tiap algoritma berdasarkan hasilnya.',
+ ans:`<table class="t"><tr><th>proses</th><th class="num">200</th><th class="num">15</th><th class="num">185</th><th class="num">75</th><th class="num">175</th><th class="num">80</th></tr><tr><td>First-fit</td><td class="num">205</td><td class="num">100</td><td class="num">300</td><td class="num">100(sisa 85)</td><td class="num">185</td><td class="num">170</td></tr><tr><td>Best-fit</td><td class="num">205</td><td class="num">40</td><td class="num">185</td><td class="num">100</td><td class="num">300</td><td class="num">300(sisa 125)</td></tr><tr><td>Worst-fit</td><td class="num">300</td><td class="num">205</td><td class="num">205(sisa 190)</td><td class="num">185</td><td class="num" style="color:var(--bad)">GAGAL</td><td class="num">170</td></tr></table><p style="margin-top:8px">Angka = ukuran hole yang dipilih saat itu. <b>(b)</b> Hanya worst-fit gagal, pada proses 175 MB: hole terbesar tersisa 170 MB &lt; 175 MB, padahal total sisa 525 MB (fragmentasi eksternal), karena worst-fit terus memecah hole besar. <b>(c)</b> First-fit: cepat (berhenti di hole pertama), meninggalkan hole besar di bagian belakang. Best-fit: memuat semua dan memanfaatkan hole pas (185), tetapi harus menelusuri seluruh daftar dan menyisakan hole kecil (5, 25) yang sulit terpakai. Worst-fit: menyisakan hole “sedang” yang kadang berguna, tetapi menghabiskan hole besar sehingga permintaan besar berikutnya gagal; simulasi menunjukkan ia paling buruk. Coba di simulator bagian 1.3 (tombol UAS 2025/2026).</p>`},
+f1:{src:'UAS 2019/2020 · Soal 5',title:'Hard link vs symbolic link',text:'(a) Apa itu hard link dan symbolic link? (b) Kelebihan dan kekurangan keduanya. (c) Bagaimana keduanya berbeda terkait inode?',
+ ans:`<ol><li><b>Hard link</b>: entri direktori tambahan (nama lain) yang menunjuk <i>inode yang sama</i> dengan file asli. <b>Symbolic link</b>: file khusus yang isinya <i>path</i> menuju target.</li><li>Hard link: tidak dangling bila satu nama dihapus (file hilang saat link count = 0), cepat tanpa resolusi path; tetapi tidak bisa lintas filesystem dan biasanya tidak boleh ke direktori. Symbolic link: bisa lintas filesystem dan ke direktori, mudah dikenali; tetapi menjadi <i>dangling</i> jika target dihapus/dipindah dan butuh pembacaan tambahan untuk meresolusi path.</li><li>Hard link berbagi nomor inode yang sama dengan file asli dan menaikkan <i>link count</i> pada inode itu. Symlink punya inode sendiri (tipe symlink) berisi path, dan tidak mengubah link count target. Ini berkaitan dengan masalah acyclic graph: aliasing dan dangling pointer, yang diselesaikan dengan reference count.</li></ol>`},
+p1:{src:'UAS 2019/2020 · Soal 6',title:'Access matrix dengan copy, owner, control, switch',text:'Domain D1–D3, objek F1–F3, D1–D3. D1: F1 read; F2 read, execute; F3 write; D2 switch; D3 switch. D2: F1 read; F2 read, execute; F3 owner. D3: F1 owner; F2 write*; F3 read*; D1 switch; D2 switch, control. Jawab diperbolehkan atau tidak: (a) D1 membaca F3; (b) D2 mengeksekusi F3; (c) D3 mengubah F2; (d) D2 memberi D1 hak execute F3; (e) D3 memberi D1 hak mengubah F1; (f) D3 memberi D2 hak execute F1; (g) D1 berpindah untuk memberi hak execute F1 bagi D2; (h) D1 berpindah untuk memberi hak write F3 bagi D3. (I) Apa yang terjadi jika domain diberi write tanpa read? (II) Bisakah domain punya execute tanpa read?',
+ ans:`<table class="t"><tr><th></th><th>jawaban</th><th>alasan</th></tr><tr><td>a</td><td>tidak</td><td>sel (D1, F3) hanya write</td></tr><tr><td>b</td><td>tidak langsung</td><td>sel (D2, F3) hanya owner. Tetapi owner boleh menambah hak apa pun di kolom F3, jadi D2 bisa memberi dirinya execute lalu mengeksekusi</td></tr><tr><td>c</td><td>ya</td><td>(D3, F2) = write*</td></tr><tr><td>d</td><td>ya</td><td>D2 owner F3 → boleh menambah execute di (D1, F3)</td></tr><tr><td>e</td><td>ya</td><td>D3 owner F1 → boleh menambah write di (D1, F1)</td></tr><tr><td>f</td><td>ya</td><td>D3 owner F1 → boleh menambah execute di (D2, F1)</td></tr><tr><td>g</td><td>ya</td><td>D1 switch ke D3 (sel (D1,D3)), lalu D3 owner F1 menambah execute untuk D2</td></tr><tr><td>h</td><td>ya</td><td>D1 switch ke D2 (sel (D1,D2)), D2 owner F3 menambah write untuk D3. (Lewat D3 tidak bisa: F3 hanya read*)</td></tr></table><p style="margin-top:8px"><b>I.</b> Write tanpa read: domain bisa mengubah/menambah isi tanpa bisa melihat isinya (blind write). Contoh: kotak surat atau drop box (pengirim boleh menaruh, tidak boleh membaca isi), file log yang hanya di-append, atau mengirim nilai ke server tanpa bisa membaca nilai orang lain. <b>II.</b> Bisa: program hanya boleh dijalankan, tidak boleh disalin atau dibaca kodenya (execute-only), didukung page berbit execute-only di hardware.</p>`},
+p2:{src:'UAS 2024/2025 · Soal 4',title:'Otorisasi OS',text:'Apa yang dimaksud dengan otorisasi OS? Apa tujuannya? Berikan dua contoh implementasi otorisasi.',
+ ans:`<p><b>Otorisasi</b> adalah penentuan apa yang boleh dilakukan sebuah subjek (pengguna/proses) yang sudah terautentikasi terhadap sebuah objek (file, perangkat, proses), setiap kali akses diminta. <b>Tujuan</b>: menegakkan kebijakan keamanan dan proteksi (hanya akses yang diizinkan), menerapkan <i>least privilege</i>, dan mencegah akses tak sah atau salah pakai. <b>Contoh implementasi</b>: izin UNIX (owner, group, public: rwx dan chmod), ACL pada file, access matrix/capability list, serta RBAC (misal role di Solaris 10) atau privilege per proses.</p>`},
+p4:{src:'UAS 2025/2026 · Soal 4',title:'ACL, capability list, revocation',text:'(a) Beda Access Control List dan Capability List. (b) P1 punya read F1 dan write F2, lalu membuat anak P2 yang mewarisi hak itu. Sebutkan dua metode revocation untuk mencabut akses P2 ke F1. (c) Dua mekanisme agar proses jahat tidak dapat mengubah capability list-nya sendiri. (d) Syarat utama agar OS dikatakan secure.',
+ ans:`<ol><li><b>ACL</b> = kolom access matrix, disimpan bersama objek: “siapa yang boleh mengakses objek ini”; dicek dengan mencari domain di daftar. <b>Capability list</b> = baris, dipegang domain/proses: “apa yang boleh diakses domain ini”; proses menunjukkan capability dan kernel memvalidasi. Pencabutan mudah di ACL, sulit di capability.</li><li>Dua dari: <b>back-pointers</b> (objek mencatat semua pemegang capability sehingga bisa dicari dan dicabut selektif, termasuk salinan P2), <b>indirection</b> (capability menunjuk entri tabel global, hapus entri F1 milik P2 atau tabel itu), <b>keys</b> (ganti master key atau kunci capability P2), <b>reacquisition</b> (capability kedaluwarsa, P2 gagal mengambil lagi).</li><li>(1) Capability list disimpan di <b>memori kernel</b>; proses hanya memegang indeks (seperti file descriptor), jadi tidak bisa memalsukan atau mengubahnya. (2) Perlindungan hardware: <b>tag/bit proteksi</b> pada memori yang menandai kata sebagai capability sehingga instruksi user biasa tidak bisa menulisnya, atau capability <b>ditandatangani/dienkripsi dengan kunci</b> yang hanya diketahui kernel.</li><li>Sistem aman bila sumber dayanya dipakai dan diakses sesuai maksud dalam segala keadaan: menjaga <b>confidentiality, integrity, availability</b>, didukung autentikasi pengguna, otorisasi/proteksi dengan least privilege, serta enkripsi dan audit. (Secara mutlak mustahil dicapai; tujuannya membuat biaya penyerang tinggi.)</li></ol>`},
+c1:{src:'UAS 2015/2016 · Soal 6',title:'Tiga kriteria keamanan',text:'Jelaskan 3 kriteria keamanan sebuah sistem. Untuk masing-masing, berikan contoh serangan dan contoh cara mengatasinya.',
+ ans:`<table class="t"><tr><th>kriteria</th><th>arti</th><th>contoh serangan</th><th>cara mengatasi</th></tr><tr><td>Confidentiality</td><td>hanya pihak berwenang yang membaca data</td><td>sniffing password di Wi-Fi terbuka</td><td>enkripsi (TLS, VPN), kontrol akses, autentikasi</td></tr><tr><td>Integrity</td><td>hanya pihak berwenang yang mengubah data</td><td>mengubah nilai/jumlah transfer, virus mengubah file</td><td>hash, MAC, tanda tangan digital, izin tulis ketat, audit log</td></tr><tr><td>Availability</td><td>layanan dapat diakses saat dibutuhkan</td><td>DoS/DDoS (SYN flood), ransomware</td><td>backup, redundansi (RAID, replika), filtering/firewall, patching</td></tr></table>`},
+c2:{src:'UAS 2011/2012 · Soal 3',title:'Public vs secret key; virus vs worm',text:'(a) Apa itu Public Key Cryptography dan apa bedanya dengan Secret Key Cryptography? (b) Apa beda virus dan worm? Bagaimana cara mereka berkembang biak?',
+ ans:`<p><b>(a)</b> <b>Secret key (simetris)</b>: satu kunci rahasia yang sama untuk enkripsi dan dekripsi (AES, DES): cepat tetapi distribusi kunci sulit. <b>Public key (asimetris)</b>: pasangan kunci publik (disebarkan, untuk enkripsi atau verifikasi tanda tangan) dan kunci privat (dirahasiakan, untuk dekripsi atau menandatangani), mis. RSA; tidak perlu berbagi rahasia sebelumnya, tetapi jauh lebih berat sehingga dipakai untuk menukar kunci simetris atau tanda tangan.</p><p><b>(b)</b> <b>Virus</b>: potongan kode yang menempel pada program lain; butuh inang dan tindakan pengguna (membuka lampiran email, makro dokumen, menjalankan program terinfeksi, boot sector). <b>Worm</b>: program mandiri yang menggandakan diri lewat jaringan memakai mekanisme spawn dan celah layanan tanpa campur tangan pengguna (contoh Morris worm 1988 lewat finger, sendmail, rsh).</p>`},
+c3:{src:'UAS 2013/2014 · Soal 4',title:'ACL vs capability, sertifikat, tanda tangan digital',text:'(a) Beda access control list dan capability list pada proteksi OS. (b) Apa itu sertifikat digital? (c) Apa itu tanda tangan digital?',
+ ans:`<p><b>(a)</b> ACL menyimpan hak per objek (kolom matriks): daftar domain dan hak masing-masing; mudah dicabut. Capability list menyimpan hak per domain (baris): daftar objek dan operasinya; seperti tiket, sulit dicabut karena tersebar.</p><p><b>(b)</b> Sertifikat digital = public key yang ditandatangani pihak tepercaya (Certificate Authority) yang menyatakan key itu milik entitas tertentu. Kunci root CA datang bersama browser; ini mencegah man-in-the-middle pada pertukaran public key.</p><p><b>(c)</b> Tanda tangan digital = authenticator berbasis kunci asimetris: s = H(m)<sup>kd</sup> mod N dengan kunci privat penanda tangan; siapa pun memverifikasi dengan kunci publik (s<sup>ke</sup> mod N = H(m)). Menjamin keaslian pengirim, integritas, dan non-repudiation.</p>`}
+});
+
+/* ===== soal pilihan ganda dari bundel (UAS 2020/2021) ===== */
+const BUNDEL_MC={
+ SC:[
+ {q:'(UAS 2020/21) Aset komputer hanya dapat dimodifikasi oleh yang berhak saja. Konsep ini disebut…',o:['Integritas','Kerahasiaan','Ketersediaan','Kemurnian (puritas)'],e:'Integrity: hanya pihak berwenang yang boleh mengubah data.'},
+ {q:'(UAS 2020/21) Interupsi (interruption) merupakan ancaman terhadap…',o:['Ketersediaan','Kerahasiaan','Integritas','Kemurnian (puritas)'],e:'Interupsi: aset hilang atau tidak tersedia, sehingga menyerang availability.'},
+ {q:'(UAS 2020/21) Intersepsi (interception) merupakan ancaman terhadap…',o:['Kerahasiaan','Ketersediaan','Integritas','Kemurnian (puritas)'],e:'Intersepsi: pihak tak berwenang mengakses/menyadap aset, menyerang confidentiality.'},
+ {q:'(UAS 2020/21) Fabrikasi merupakan ancaman terhadap…',o:['Integritas','Kerahasiaan','Ketersediaan','Kemurnian (puritas)'],e:'Fabrikasi: menyisipkan objek palsu ke sistem, menyerang integritas (keaslian data).'}],
+ VM:[
+ {q:'(UAS 2020/21) Demand paging dengan 3 frame, reference string 7, 2, 3, 1, 2, 5, 3, 1. Berapa page fault dengan LRU?',o:['7','4','5','6'],e:'LRU 3 frame: fault pada 7, 2, 3, 1, 5, 3, 1; hanya referensi kedua ke 2 yang hit. Total 7. Cek di simulator.'},
+ {q:'(UAS 2020/21) Pernyataan yang benar tentang TLB adalah…',o:['TLB mempercepat pembacaan data dengan mengurangi akses ke page table jika page tersebut baru saja diakses','TLB disimpan pada memori utama','Page table disimpan pada hardware khusus agar lebih cepat','TLB menyimpan page memori yang terakhir kali diakses'],e:'TLB adalah cache hardware untuk pasangan (page, frame). Page table tetap di memori utama; TLB menyimpan terjemahan, bukan isi page.'}]
+};
+quiz('quiz-SCB',BUNDEL_MC.SC);quiz('quiz-VMB',BUNDEL_MC.VM);
+
+/* ===== widget fit: dataset bundel + next-fit ===== */
+W('w-fit',`<div class="ctl"><span class="segs"><button class="b" data-ds="0">contoh buku</button><button class="b" data-ds="1">UAS 2025/2026</button><button class="b" data-ds="2">UAS 2019/2020</button><button class="b" data-ds="3">UAS 2020/2021</button></span></div>
+<div class="ctl" style="margin-top:8px"><label>hole (urut, pisah koma)<input id="ft-h" type="text" style="width:300px"></label><label>permintaan (urut)<input id="ft-q" type="text" style="width:220px"></label></div>
+<div class="ctl" style="margin-top:8px"><span>${segs([['first','First-fit'],['best','Best-fit'],['worst','Worst-fit'],['next','Next-fit']])}</span><button class="b" id="ft-p">◀ Mundur</button><button class="b pri" id="ft-n">Maju ▶</button><button class="b" id="ft-r">Ulang</button></div><div class="out" id="ft-out"></div><div id="ft-cmp"></div>`,el=>{
+  const DS=[['100,500,200,300,600','212,417,112,426'],['100,40,170,205,300,185','200,15,185,75,175,80'],['10,4,20,18,7,9,12,15','12,10,9'],['10,4,20,18,7,9,12,15','12,10,8']];
+  let st='first',step=0,holes=[],reqs=[];const NM={first:'First-fit',best:'Best-fit',worst:'Worst-fit',next:'Next-fit'};
+  const set=seg(el,v=>{st=v;step=0;upd();});set('first');
+  const num=s=>s.split(/[,\s]+/).filter(Boolean).map(Number).filter(x=>x>0);
+  function load(i){$('#ft-h').value=DS[i][0];$('#ft-q').value=DS[i][1];step=0;upd();}
+  function upd(){holes=num($('#ft-h').value);reqs=num($('#ft-q').value);if(!holes.length||!reqs.length)return;step=Math.min(step,reqs.length);
+    const tr=fitTrace(st,holes,reqs);const cur=step===0?{before:holes,after:holes,pick:-1,req:null}:tr[step-1];const mx=Math.max(...holes);
+    $('#ft-out').innerHTML=`<p>${step===0?'Keadaan awal. Tekan “Maju”.':`Permintaan ${step}: <b>${cur.req}</b> → ${cur.pick>=0?`${NM[st]} memilih hole #${cur.pick+1} (${cur.before[cur.pick]}), sisa ${cur.after[cur.pick]}`:verdict(false,'GAGAL: tidak ada hole yang cukup. Total sisa '+cur.after.reduce((a,b)=>a+b,0)+' (fragmentasi eksternal)')}`}</p>
+    <div style="display:grid;gap:5px">${cur.after.map((s,i)=>`<div style="display:flex;align-items:center;gap:8px"><span class="mono" style="width:60px">hole ${i+1}</span><div class="bar" style="height:24px;flex:1"><div class="${i===cur.pick?'c2':'c1'}" style="width:${Math.max(s/mx*100,s?4:0)}%;border:0">${s}</div></div></div>`).join('')}</div>`;
+    $('#ft-cmp').innerHTML=`<div class="scroll"><table class="t" style="margin-top:12px"><tr><th>Strategi</th>${reqs.map(r=>`<th class="num">${r}</th>`).join('')}<th>Hasil</th></tr>${['first','best','worst','next'].map(s=>{const t=fitTrace(s,holes,reqs);const fail=t.filter(x=>x.pick<0).length;return `<tr><td>${NM[s]}</td>${t.map(x=>`<td class="num">${x.pick<0?'<span style="color:var(--bad)">gagal</span>':'hole '+(x.pick+1)}</td>`).join('')}<td>${fail?verdict(false,fail+' gagal'):verdict(true,'semua tertempat')}</td></tr>`}).join('')}</table></div><p class="mono" style="font-size:12px">Next-fit: seperti first-fit tetapi mencari mulai dari hole yang terakhir dipakai (dengan wrap-around). “hole n” memakai nomor hole awal.</p>`;
+    $('#ft-p').disabled=step===0;$('#ft-n').disabled=step===reqs.length;}
+  $$('[data-ds]',el).forEach(b=>b.onclick=()=>load(+b.dataset.ds));$$('#ft-h,#ft-q',el).forEach(i=>i.oninput=()=>{step=0;upd();});
+  $('#ft-n').onclick=()=>{step++;upd();};$('#ft-p').onclick=()=>{step--;upd();};$('#ft-r').onclick=()=>{step=0;upd();};load(1);});
+
+/* ===== UAS 2019/2020: translasi alamat 12-bit ===== */
+W('w-vaddr',`<div class="ctl"><span class="segs">${['9EF','111','700','0FF'].map(a=>`<button class="b" data-a="${a}">${a}</button>`).join('')}</span><label>alamat hex (000–FFF)<input id="va-i" type="text" value="9EF" style="width:90px" maxlength="3"></label><button class="b" id="va-r">Reset tabel dan free list</button></div><div class="out" id="va-o"></div>`,el=>{
+  let PT,FL,msg;
+  const init=()=>{PT={1:'2',2:'C',3:'A',5:'4',6:'3',8:'B',9:'0'};FL=['D','E','F','10','11','1A','1B','2C','4D','243','FFF','F45'];msg='Pilih alamat. Page 0, 4, 7 belum dialokasikan.';};
+  function draw(){const rows=Array.from({length:10},(_,i)=>`<tr><td class="num">${i}</td><td class="mono">${PT[i]!==undefined?PT[i]:'–'}</td></tr>`).join('');
+    $('#va-o').innerHTML=`<div class="grid2"><div><h4>Page table (page 256 B)</h4><table class="t"><tr><th class="num">page</th><th>frame (hex)</th></tr>${rows}</table></div><div><h4>Free list</h4><p class="mono" style="font-size:13px">Head → ${FL.length?FL.join(' → ')+' → NIL':'NIL'}</p><p style="margin-top:8px">${msg}</p></div></div>`;}
+  function go(a){a=a.toUpperCase().replace(/[^0-9A-F]/g,'').padStart(3,'0').slice(-3);const v=parseInt(a,16),p=v>>8,d=v&255,dh=d.toString(16).toUpperCase().padStart(2,'0');
+    if(p>9){msg=verdict(false,'Page '+p.toString(16).toUpperCase()+' di luar page table')+' (soal hanya mendefinisikan page 0–9).';draw();return;}
+    if(PT[p]!==undefined){msg=`${a}: page ${p}, offset ${dh} → frame ${PT[p]} → fisik <b class="mono">${PT[p]}${dh}</b>.`;}
+    else if(!FL.length){msg=verdict(false,'Page fault, tetapi tidak ada frame kosong → page replacement.');}
+    else{const f=FL.shift();PT[p]=f;msg=`${a}: page ${p}, offset ${dh} → ${verdict(false,'page fault')} Page ${p} belum dialokasikan. OS mengambil frame dari kepala free list (<b>${f}</b>), mengisi page table, lalu fisik = <b class="mono">${f}${dh}</b>.`;}
+    draw();}
+  $$('[data-a]',el).forEach(b=>b.onclick=()=>{$('#va-i').value=b.dataset.a;go(b.dataset.a);});$('#va-i').onchange=e=>go(e.target.value);
+  $('#va-r').onclick=()=>{init();draw();};init();draw();});
+
+/* ===== UTS 2010/2011 K2: VPN dan offset ===== */
+W('w-vpn',`<div class="ctl"><label>alamat virtual (desimal)<input id="vp-a" type="number" value="20000"></label><span class="segs"><button class="b" data-a="20000">20000</button><button class="b" data-a="32768">32768</button><button class="b" data-a="60000">60000</button></span></div><div class="out" id="vp-o"></div>`,el=>{
+  function upd(){const a=+$('#vp-a').value;$('#vp-o').innerHTML=`<table class="t"><tr><th>page size</th><th class="num">page number</th><th class="num">offset</th><th>rumus</th></tr>${[4096,8192].map(p=>`<tr><td>${p/1024} KB</td><td class="num"><b>${Math.floor(a/p)}</b></td><td class="num"><b>${a%p}</b></td><td class="mono">${N(a)} = ${Math.floor(a/p)} × ${N(p)} + ${a%p}</td></tr>`).join('')}</table>`;}
+  $('#vp-a').oninput=upd;$$('[data-a]',el).forEach(b=>b.onclick=()=>{$('#vp-a').value=b.dataset.a;upd();});upd();});
+
+/* ===== UAS 2013/2014: page fault untuk 1..7 frame ===== */
+W('w-b1314',`<p class="mono" style="font-size:13px">Reference string: 1 2 3 4 2 1 5 6 2 1 2 3 7 6 3 2 1 2 3 6 (tertulis 12342156212376321236)</p><div class="out" id="b13-o"></div>`,el=>{
+  const refs='12342156212376321236'.split('').map(Number);const names={opt:'Optimal',fifo:'FIFO',lru:'LRU'};
+  $('#b13-o').innerHTML=`<div class="scroll"><table class="t"><tr><th>algoritma</th>${[1,2,3,4,5,6,7].map(n=>`<th class="num">${n} frame</th>`).join('')}</tr>${['opt','fifo','lru'].map(a=>`<tr><td>${names[a]}</td>${[1,2,3,4,5,6,7].map(n=>`<td class="num">${simulate(a,refs,n).faults}</td>`).join('')}</tr>`).join('')}</table></div><p class="mono" style="font-size:13px">Pada 1 frame setiap referensi berbeda dari sebelumnya menjadi fault. Dengan 7 frame hanya fault wajib (7 page berbeda). OPT selalu ≤ LRU ≤ FIFO di sini, dan tidak ada anomali Belady pada string ini. Contoh anomali ada di string 1 2 3 4 1 2 5 1 2 3 4 5.</p>`;});
+
+/* ===== UAS 2025/2026: permission UNIX ===== */
+W('w-perm',`<div class="ctl"><label>group fileB<select id="pm-g"><option>Gc</option><option>Gb</option></select></label><label style="display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" id="pm-x">hapus semua execute pada fileC (chmod a-x)</label></div><p class="mono" style="font-size:13px;margin-top:8px">Grup: Ga = u1,u3 · Gb = u2,u4 · Gc = u1,u2,u3</p><div class="out" id="pm-o"></div>`,el=>{
+  const G={Ga:['u1','u3'],Gb:['u2','u4'],Gc:['u1','u2','u3']};
+  function files(){return {fileA:{o:'u1',g:'Ga',m:'rw-r-----'},fileB:{o:'u2',g:$('#pm-g').value,m:'-wxr-xr--'},fileC:{o:'u3',g:'Gb',m:$('#pm-x').checked?'rw-r-----':'rwxr-x---'}};}
+  function perm(u,f){const k=u===f.o?0:G[f.g].includes(u)?1:2;return {s:f.m.slice(k*3,k*3+3),c:['owner','group','other'][k]};}
+  function upd(){const F=files(),base={fileA:{o:'u1',g:'Ga',m:'rw-r-----'},fileB:{o:'u2',g:'Gc',m:'-wxr-xr--'},fileC:{o:'u3',g:'Gb',m:'rwx-r-x---'.replace('-r','r')}};
+    const U=['u1','u2','u3','u4'],names=Object.keys(F);
+    const w=U.filter(u=>perm(u,F.fileA).s[1]==='w').length;
+    $('#pm-o').innerHTML=`<div class="scroll"><table class="t"><tr><th>pengguna</th>${names.map(n=>`<th>${n} (${F[n].o}, ${F[n].g}, ${F[n].m.replace(/(...)(...)(...)/,'$1 $2 $3')})</th>`).join('')}</tr>${U.map(u=>`<tr><td>${u}</td>${names.map(n=>{const p=perm(u,F[n]);const o=perm(u,n==='fileB'?{...F.fileB,g:'Gc'}:n==='fileC'?{...F.fileC,m:'rwxr-x---'}:F[n]);return `<td class="mono">${p.s} <small style="color:var(--ink2)">(${p.c})</small>${p.s!==o.s?' <b style="color:var(--accent)">← berubah</b>':''}</td>`;}).join('')}</tr>`).join('')}</table></div><p class="mono" style="font-size:13px">Aturan UNIX: hanya satu kelas yang berlaku (owner dulu, lalu group, lalu other). Kolom “berubah” membandingkan dengan konfigurasi awal soal.</p>`;}
+  $$('select,input',el).forEach(i=>i.onchange=upd);upd();});
+Object.assign(ESSAY,{p3:{src:'UAS 2025/2026 · Soal 3',title:'Izin file UNIX dan grup',text:'Grup Ga: u1,u3; Gb: u2,u4; Gc: u1,u2,u3. fileA: owner u1, group Ga, rw- r-- ---. fileB: owner u2, group Gc, -wx r-x r--. fileC: owner u3, group Gb, rwx r-x ---. (a) File apa yang dapat ditulis u1 dan siapa yang dapat membaca fileB? (b) Jika group fileB diubah dari Gc menjadi Gb, pengguna mana yang hak aksesnya berubah? (c) Bagaimana menghilangkan seluruh izin execute pada fileC?',
+ ans:`<ol><li><b>(a)</b> u1 hanya dapat menulis <b>fileA</b> (owner, rw-). Di fileB u1 anggota Gc → r-x (tanpa w); di fileC u1 termasuk other → ---. Pembaca fileB: <b>u1, u3</b> (group r-x) dan <b>u4</b> (other r--). u2 adalah owner dengan -wx, jadi <i>tidak</i> bisa membaca walaupun grup dan other boleh, karena hanya kelas owner yang diperiksa.</li><li><b>(b)</b> Group Gb = u2, u4. <b>u1 dan u3</b> keluar dari group, menjadi other: r-x → r-- (<b>kehilangan execute</b>). <b>u4</b> pindah dari other ke group: r-- → r-x (<b>mendapat execute</b>). u2 tetap owner, tidak berubah.</li><li><b>(c)</b> Pemilik (u3) atau root menjalankan <span class="mono">chmod a-x fileC</span> (atau <span class="mono">chmod 640 fileC</span>): rwx r-x --- (750) menjadi rw- r-- --- (640).</li></ol>`}});
+
+/* ===== render esai bundel ===== */
+['m1','m2','m3','m4','m6','m7','m8','m9','m10','f1','p1','p2','p3','p4','c1','c2','c3','m5'].forEach(k=>essay('b-'+k,k));
+
+/* preset string tambahan di simulator page replacement */
+(function(){const first=document.querySelector('#w-repl [data-ps]');if(!first)return;const box=first.parentNode;
+  [['UTS 2009/2010','1 2 3 4 2 1 5 6 2 1 2 3 7 6 3 2 1 2 3 6'],['UAS 2020/2021','7 2 3 1 2 5 3 1']].forEach(([l,s])=>{const b=document.createElement('button');b.className='b';b.textContent=l;b.onclick=()=>{const i=document.getElementById('rp-s');i.value=s;i.dispatchEvent(new Event('input'));};box.appendChild(b);});})();
+</script>
